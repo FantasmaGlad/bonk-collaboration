@@ -4,6 +4,9 @@ What was done and learned, newest first. One dated entry per working day, with t
 
 ## 2026-12-03
 
+- The documentation is published at docs.bonk-os.app: mdBook 0.5.4 pinned by checksum, built on every pull request, deployed from main. The site build is a required check.
+- No scrollbar on bonk-os.app and docs.bonk-os.app; scrolling is unchanged.
+- Every README and the footer of bonk-os.app link the team documentation.
 - bonk-collaboration created: public team documentation, MIT, mirrored to GitLab.
 - Download counter on the site lagged behind the README badge: the daily rebuild ran only when a scheduled run fell at 05:00 UTC, and GitHub started 14 of about 110 scheduled runs since November 29. The site now rebuilds whenever the counted date changes (BonkWeb 121).
 - Dependabot: cargo-deny 0.22 limits unmaintained checks to the workspace by default, which left two Iced exceptions unused and failed CI; fixed by unmaintained = "all" (Bonk 353). Compose BOM 2026.11.01 needs compileSdk 37.1; moved to 37.2 (Bonk 354).
