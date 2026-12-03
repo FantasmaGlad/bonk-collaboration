@@ -49,3 +49,11 @@
 .content table {
     border-collapse: collapse;
 }
+
+* {
+    scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
