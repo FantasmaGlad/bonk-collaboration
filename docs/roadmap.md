@@ -1,0 +1,89 @@
+# Roadmap
+
+The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](../COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [maintainer.md](maintainer.md).
+
+Order: 42 and 41, then 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
+
+## 42. Images from the survey of 2026-11-27
+
+Serve every image of the survey that Bonk can write, through catalog rules, checked and signed; no address written by hand. Beta images go to a new v3 catalog next to v2; one source expands into variants. Plan: [work/42-survey-images.md](work/42-survey-images.md).
+
+## 41. Catalog, bench and counter hardening
+
+No online key exposed to outside content, no unprotected data in the signed catalog, no duplicate between repositories. Left: catalog checked by the published Bonk, key delegation ([work/41-key-delegation.md](work/41-key-delegation.md)), English names.
+
+## 40. Every image covered
+
+One bonk write writes any bootable image by the route that boots it, chosen automatically, proved and explained, or refuses it and names the alternative. Left: vault families beyond the sixteen (Debian installer, Kali, Devuan, Alpine, openSUSE DVD, Mageia DVD), i686 ISOs of known families, DVD-only ISOs booted in BIOS from the vault. Plan: [work/40-image-coverage.md](work/40-image-coverage.md).
+
+## 29. Catalog open to all
+
+Any bootable system, modified Windows builds included, with a clear non-affiliation notice. Left: Parabola, official pages of commercial systems, site descriptions of the newer families.
+
+## 34. Command-line progress and notifications
+
+--notify on every long command, the notify setting applied by default, an activity indicator for steps without a known size.
+
+## 35. Optical disc burning
+
+Burn CD and DVD for systems only a disc boots and DVD-only images: xorriso on Linux, IMAPI2 on Windows, hdiutil on macOS, behind one Burner trait. Needs a burner and discs.
+
+## 36. Archives and virtual machine disks
+
+Read an image inside an archive or a compressed stream without a temporary file: zip, 7z, lzma, lzip, bzip2, tar. One module per format, each fuzzed and boot tested. Virtual machine disks stay out of the catalog.
+
+## 37. Vault Secure Boot (postponed)
+
+Boot the vault with Secure Boot on, each ISO by its own signed chain, through the loader of package 20 signed by an offline Bonk key. Waits for package 20 and a maintainer decision on enrollment.
+
+## 38. Mac
+
+Windows key for Intel Macs with Boot Camp drivers; macOS installer from a Mac; then from Windows or Linux if an Intel Mac boots it.
+
+## 39. Portable drives
+
+Linux live with persistence and Windows To Go, one extra choice for the user: Install or Portable.
+
+## 11. RISC-V
+
+RISC-V 64 as a vault target and as a host: GRUB riscv64-efi under QEMU, bonk and bonk-cli built, tested under qemu-riscv64 and packaged.
+
+## 13. bonk:// links and anonymity
+
+Links proved outside Xvfb on Linux, Windows and phones; Tor usable without the command line.
+
+## 14. Windows customization
+
+bonk customize windows: autounattend.xml with a local account and requirement checks; unattended install booted in CI.
+
+## 17. Version 1 features
+
+One pull request each: usbfs transport tested in CI, disk eject on every host, persistent operation log, faster writes measured against dd, bonk dos, backup and clone, several keys at once, bad block and fake capacity check, bonk hash.
+
+## 18. Fewer libraries (on need)
+
+Replace a library only when the gain is measured: direct unmount calls, minimal ext4 and NTFS, polkit without zbus. Fuzzing required.
+
+## 19. Channels and trust
+
+Winget and AUR packages updated automatically and install tested in CI; signed release tags. Google Play, Microsoft Store and Apple notarization are maintainer accounts.
+
+## 20. Bonk UEFI loader
+
+A UEFI loader written in Rust under MIT, in place of GRUB on UEFI for x86_64 and ARM64. Shares the exFAT and ISO 9660 readers with bonk-core. Every vault family booted by it in CI, then on real hardware.
+
+## 6. Chromebook
+
+Left: the window inside Crostini (software rendering, shader refusal).
+
+## 4. macOS on a real machine
+
+Left: tie the authopen descriptor to the disk by more than its size.
+
+## 7. Command line on rooted Android
+
+Enumeration through /sys/block without udev, internal storage excluded. No rooted device available.
+
+## Set aside
+
+UEFI:NTFS and GPL drivers on the Windows key; UEFI validation at boot, covered by bonk verify; file copy mode for hybrid ISOs unless a real need appears; Linux x86 32-bit beyond the archive and the bonk-cli deb.
