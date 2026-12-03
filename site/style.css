@@ -1,0 +1,51 @@
+.light {
+    --bg: #fff;
+    --fg: #000;
+    --sidebar-bg: #fff;
+    --sidebar-fg: #000;
+    --sidebar-non-existant: #555;
+    --sidebar-active: #000;
+    --sidebar-spacer: #fff;
+    --icons: #000;
+    --icons-hover: #000;
+    --links: #000;
+    --inline-code-color: #000;
+    --theme-popup-bg: #fff;
+    --theme-popup-border: #000;
+    --theme-hover: #fff;
+    --quote-bg: #fff;
+    --quote-border: #000;
+    --warning-border: #000;
+    --table-border-color: #000;
+    --table-header-bg: #fff;
+    --table-alternate-bg: #fff;
+    --searchbar-border-color: #000;
+    --searchbar-bg: #fff;
+    --searchbar-fg: #000;
+    --searchbar-shadow-color: transparent;
+    --searchresults-header-fg: #000;
+    --searchresults-border-color: #000;
+    --searchresults-li-bg: #fff;
+    --search-mark-bg: #ddd;
+}
+
+#mdbook-theme-toggle {
+    display: none;
+}
+
+.sidebar {
+    border-right: 1px solid #000;
+}
+
+.content a,
+.sidebar a {
+    text-decoration: underline;
+}
+
+.sidebar .chapter a.active {
+    font-weight: bold;
+}
+
+.content table {
+    border-collapse: collapse;
+}

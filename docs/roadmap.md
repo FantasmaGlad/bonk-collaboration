@@ -4,6 +4,31 @@ The only list of work left, for every repository. Package numbers are stable. A 
 
 Order: 42 and 41, then 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
 
+## At a glance
+
+| Package | Subject | State |
+| :--- | :--- | :--- |
+| [42](#42-images-from-the-survey-of-2026-11-27) | Images from the survey of 2026-11-27 | in progress, step 4 |
+| [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, delegation to code |
+| [40](#40-every-image-covered) | Every image covered | in progress, steps 6 and 7 |
+| [29](#29-catalog-open-to-all) | Catalog open to all | in progress |
+| [34](#34-command-line-progress-and-notifications) | Command-line progress and notifications | planned |
+| [35](#35-optical-disc-burning) | Optical disc burning | planned, needs a burner |
+| [36](#36-archives-and-compressed-images) | Archives and compressed images | planned |
+| [37](#37-vault-secure-boot-postponed) | Vault Secure Boot | postponed after 20 |
+| [38](#38-mac) | Mac | planned, needs an Intel Mac |
+| [39](#39-portable-drives) | Portable drives | planned |
+| [11](#11-risc-v) | RISC-V | planned |
+| [13](#13-bonk-links-and-anonymity) | bonk:// links and anonymity | planned |
+| [14](#14-windows-customization) | Windows customization | planned |
+| [17](#17-version-1-features) | Version 1 features | planned |
+| [18](#18-fewer-libraries-on-need) | Fewer libraries (on need) | on measured need |
+| [19](#19-channels-and-trust) | Channels and trust | waiting on accounts |
+| [20](#20-bonk-uefi-loader) | Bonk UEFI loader | planned |
+| [6](#6-chromebook) | Chromebook | waiting on hardware |
+| [4](#4-macos-on-a-real-machine) | macOS on a real machine | one item left |
+| [7](#7-command-line-on-rooted-android) | Command line on rooted Android | blocked, no rooted device |
+
 ## 42. Images from the survey of 2026-11-27
 
 Serve every image of the survey that Bonk can write, through catalog rules, checked and signed; no address written by hand. Beta images go to a new v3 catalog next to v2; one source expands into variants. Plan: [work/42-survey-images.md](work/42-survey-images.md).
@@ -28,7 +53,7 @@ Any bootable system, modified Windows builds included, with a clear non-affiliat
 
 Burn CD and DVD for systems only a disc boots and DVD-only images: xorriso on Linux, IMAPI2 on Windows, hdiutil on macOS, behind one Burner trait. Needs a burner and discs.
 
-## 36. Archives and virtual machine disks
+## 36. Archives and compressed images
 
 Read an image inside an archive or a compressed stream without a temporary file: zip, 7z, lzma, lzip, bzip2, tar. One module per format, each fuzzed and boot tested. Virtual machine disks stay out of the catalog.
 

@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  Read online: <a href="https://docs.bonk-os.app">docs.bonk-os.app</a>
+</p>
+
+<p align="center">
   <img src="docs/icons/gitlab.svg" width="16" height="16" valign="middle" alt="GitLab">&nbsp;Backup copy: <a href="https://gitlab.com/FantasmaGlad/bonk-collaboration">gitlab.com/FantasmaGlad/bonk-collaboration</a>
 </p>
 
