@@ -73,8 +73,13 @@
     line-height: 1.7;
 }
 
+.content ul {
+    padding-inline-start: 0;
+    list-style: none;
+}
+
 .content li + li {
-    margin-block-start: 0.35em;
+    margin-block-start: 0.6em;
 }
 
 .content h2,
