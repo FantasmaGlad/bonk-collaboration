@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-03.
+Last update: 2026-12-04.
 
 Bonk 0.1.7 was released on 2026-11-28. Packages, the Homebrew tap, the website and the GitLab copies follow it; SHA256SUMS is signed. The vault boots in UEFI and in BIOS. Signing keys live in protected CI environments.
 
@@ -8,9 +8,10 @@ Bonk 0.1.7 was released on 2026-11-28. Packages, the Homebrew tap, the website a
 
 1. Work package 42: images from the survey of 2026-11-27. Steps 1 and 2 done; step 4 in progress, family by family. See [work/42-survey-images.md](work/42-survey-images.md).
 2. Work package 41: catalog key delegation, decided, to code. It ships with the beta channel of package 42 in the same release if both are ready. See [work/41-key-delegation.md](work/41-key-delegation.md).
-3. After the next release: bonk-catalog checks its sources with the published bonk catalog check and drops its own conformance script; its QEMU bench calls the boot script of Bonk with the English option names.
-4. OpenSSF Best Practices questionnaire (maintainer).
-5. Work package 40, step 6: i686 ISOs of known vault families, to design; then the order of the [roadmap](roadmap.md).
+3. Work package 43: network, proxy and Tor in one module, and a proxy relay in the window and the application. Decisions first. See [work/43-network-proxy.md](work/43-network-proxy.md).
+4. After the next release: bonk-catalog checks its sources with the published bonk catalog check and drops its own conformance script; its QEMU bench calls the boot script of Bonk with the English option names.
+5. OpenSSF Best Practices questionnaire (maintainer).
+6. Work package 40, step 6: i686 ISOs of known vault families, to design; then the order of the [roadmap](roadmap.md).
 
 ## Pending decisions
 
