@@ -6,19 +6,21 @@ Priorities, in this order: fast, convenient, reliable. 64-bit first.
 
 ## Principles
 
-- Disk safety. A system disk is never offered nor written. Every write goes through a single gate that checks the target's identity again just before writing.
-- Nothing more to install. One binary, no runtime, no WebView. As few third-party libraries as possible.
-- Verified end to end. The image is checked before writing; the drive is read back and compared after.
-- No telemetry. The network is used only for the catalog and the downloads the user asks for. Bonk never hosts an image.
-- Host and target parity. Bonk runs on every system it writes drives for, in every architecture it targets, or the gap is stated.
-- Plain interface, no emoji anywhere, minimal documentation.
+Disk safety. A system disk is never offered nor written. Every write goes through a single gate that checks the target's identity again just before writing.
+
+Nothing more to install. One binary, no runtime, no WebView. As few third-party libraries as possible.
+
+Verified end to end. The image is checked before writing; the drive is read back and compared after.
+
+No telemetry. The network is used only for the catalog and the downloads the user asks for. Bonk never hosts an image.
+
+Host and target parity. Bonk runs on every system it writes drives for, in every architecture it targets, or the gap is stated.
+
+Plain interface. No emoji anywhere, and minimal documentation.
 
 ## Stack
 
-- Rust, Cargo workspace, edition 2024. The compiler version is pinned in rust-toolchain.toml and raised by Dependabot.
-- Window: Iced, wgpu rendering with a mandatory tiny-skia software fallback, light or dark theme.
-- Command line: clap.
-- Android: Kotlin and Compose over the Rust core.
+Rust, in a Cargo workspace, edition 2024; the compiler version is pinned in rust-toolchain.toml and raised by Dependabot. The window uses Iced, with wgpu rendering, a mandatory tiny-skia software fallback and a light or dark theme. The command line uses clap. The Android application uses Kotlin and Compose over the Rust core.
 
 ## Workspace
 

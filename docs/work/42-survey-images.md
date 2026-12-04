@@ -10,9 +10,11 @@ Every image of the survey that Bonk can write is harvested by a rule in bonk-cat
 
 ## Done when
 
-- Every writable line of the survey is served, or listed in the catalog rules with its reason (source not named by the publisher, no checksum nor stable address, format not read).
-- Catalog publishing green, duration measured; no existing image turned stale by the change.
-- Bonk, the application and the site show the whole catalog without a measured regression.
+Every writable line of the survey is served, or listed in the catalog rules with its reason (source not named by the publisher, no checksum nor stable address, format not read).
+
+Catalog publishing green, duration measured; no existing image turned stale by the change.
+
+Bonk, the application and the site show the whole catalog without a measured regression.
 
 ## Out of scope
 
@@ -20,9 +22,7 @@ Virtual machine and container images (D-143).
 
 ## Facts
 
-- Before the package: 135 families, 451 images.
-- Survey: 2,707 links over 108 families, all already in the catalog; no address already served; no checksum.
-- The catalog format has no beta channel and published Bonk reads strictly: an unknown value makes it reject the whole catalog.
+Before the package: 135 families, 451 images. Survey: 2,707 links over 108 families, all already in the catalog; no address already served; no checksum. The catalog format has no beta channel and published Bonk reads strictly: an unknown value makes it reject the whole catalog.
 
 ## Steps
 
@@ -36,8 +36,12 @@ Virtual machine and container images (D-143).
 
 ## Progress
 
-- Step 1: 1,251 images kept in 482 draft sources; 781 with a checksum file next to them, 259 behind a folder without a listing, 211 without a checksum found; 45 archives to read first.
-- Step 2: bonk-catalog 150, 151, 152.
-- Step 4, merged: Fedora 45 (153), Ubuntu (154), Debian (155), Rocky (156), AlmaLinux (157), CentOS (158), Ultramarine (159), OpenMandriva (160), Mageia (161), openEuler (162), Devuan (164), Kali (165), Linux Mint (166), xubuntu minimal (167), KDE neon (168), Proxmox, Clonezilla, Raspberry Pi Desktop (170), Zorin (171).
-- Set aside: deepin riscv64 (faulty checksum file), Trisquel 11 (maintenance not stated). Waiting for a vault proof: images without a partition table (Rocky riscv64, AlmaLinux live aarch64, openEuler aarch64).
-- Open questions: Fedora 44, openEuler aarch64 (see status.md).
+Step 1: 1,251 images kept in 482 draft sources; 781 with a checksum file next to them, 259 behind a folder without a listing, 211 without a checksum found; 45 archives to read first.
+
+Step 2: bonk-catalog 150, 151, 152.
+
+Step 4, merged: Fedora 45 (153), Ubuntu (154), Debian (155), Rocky (156), AlmaLinux (157), CentOS (158), Ultramarine (159), OpenMandriva (160), Mageia (161), openEuler (162), Devuan (164), Kali (165), Linux Mint (166), xubuntu minimal (167), KDE neon (168), Proxmox, Clonezilla, Raspberry Pi Desktop (170), Zorin (171).
+
+Set aside: deepin riscv64 (faulty checksum file), Trisquel 11 (maintenance not stated). Waiting for a vault proof: images without a partition table (Rocky riscv64, AlmaLinux live aarch64, openEuler aarch64).
+
+Open questions: Fedora 44, openEuler aarch64 (see status.md).

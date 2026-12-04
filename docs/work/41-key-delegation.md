@@ -20,9 +20,11 @@ A key stolen from CI can no longer sign the catalog beyond a bounded time, witho
 
 ## Transition
 
-- Release N: Bonk understands delegation; trusted-keys.txt holds the backup root and a new offline root; the current online key is no longer trusted by Bonk N.
-- For three months, two signatures: the old key for older Bonk, the publication key for Bonk N.
-- Cut date: CI stops signing with the old key. Older Bonk stop reading the catalog at most 14 days later and must be updated; the release notes and the download page say so.
+Release N: Bonk understands delegation; trusted-keys.txt holds the backup root and a new offline root; the current online key is no longer trusted by Bonk N.
+
+For three months, two signatures: the old key for older Bonk, the publication key for Bonk N.
+
+Cut date: CI stops signing with the old key. Older Bonk stop reading the catalog at most 14 days later and must be updated; the release notes and the download page say so.
 
 ## Cost
 

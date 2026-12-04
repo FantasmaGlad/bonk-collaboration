@@ -6,9 +6,11 @@ Two questions not to mix. A host is the system Bonk runs on: it needs a binary. 
 
 One binary per architecture and libc, never per distribution. The package is only a wrapper: the same aarch64 glibc binary works in a deb, an rpm or an archive on any distribution with an equal or newer glibc.
 
-- glibc is only forward compatible: the floor is fixed at build time and checked.
-- A static musl binary runs on any libc but has no window: it is built without the gui feature.
-- Never target-cpu=native nor AVX2.
+glibc is only forward compatible: the floor is fixed at build time and checked.
+
+A static musl binary runs on any libc but has no window: it is built without the gui feature.
+
+No build uses target-cpu=native nor AVX2.
 
 ## Hosts
 
@@ -24,10 +26,9 @@ The command line is the common base on every host; the window is added where it 
 
 ## Targets
 
-- x86_64 in BIOS and UEFI; Secure Boot depends on the image's loader.
-- The vault in BIOS and UEFI, ARM64 in UEFI; RISC-V 64 with package 11.
-- No Windows and no BIOS on RISC-V.
-- An architecture is offered for a system only if its publisher ships an official image for it.
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 comes with package 11. RISC-V has no Windows and no BIOS.
+
+An architecture is offered for a system only if its publisher ships an official image for it.
 
 Support levels of images: N1 boot checked at each release (Debian, Ubuntu LTS, Fedora, Arch); N2 compatible through raw write; N3 no guarantee.
 
