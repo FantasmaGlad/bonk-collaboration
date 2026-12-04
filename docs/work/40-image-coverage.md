@@ -14,10 +14,8 @@ The family goes into bonk-core vault families.json, is proved in CI with --famil
 
 ## Left
 
-- Step 6, i686 ISOs of a known family: taken for x86_64 and offered to the 64-bit UEFI GRUB, which cannot boot a 32-bit kernel. To design before coding: read the CPU from the ISO, widen IsoArch, limit the menu entry to the firmware that boots it, refuse otherwise; one rule in the core.
-- Step 6, families not covered yet:
-  - Debian installer, Kali and Devuan: the CD initrd has neither iso-scan nor losetup; the hd-media initrd is published outside the ISO;
-  - Alpine: initramfs without exFAT, udev nor an ISO option; needs Bonk code in the initramfs;
-  - openSUSE DVD and NET (linuxrc), Mageia DVD and netinstall (drakx), Q4OS CD installer;
-  - Ubuntu riscv64: package 11.
-- Step 7: DVD-only ISOs booted in BIOS from the vault, by family (P3), then on real hardware (P4).
+Step 6, i686 ISOs of a known family: they are taken for x86_64 and offered to the 64-bit UEFI GRUB, which cannot boot a 32-bit kernel. To design before coding: read the CPU from the ISO, widen IsoArch, limit the menu entry to the firmware that boots it, refuse otherwise; one rule in the core.
+
+Step 6, families not covered yet. In the Debian installer, Kali and Devuan, the CD initrd has neither iso-scan nor losetup, and the hd-media initrd is published outside the ISO. Alpine's initramfs has no exFAT, no udev and no ISO option, so it needs Bonk code in the initramfs. openSUSE DVD and NET (linuxrc), Mageia DVD and netinstall (drakx) and the Q4OS CD installer are not covered either. Ubuntu riscv64 waits for package 11.
+
+Step 7: DVD-only ISOs booted in BIOS from the vault, by family (P3), then on real hardware (P4).

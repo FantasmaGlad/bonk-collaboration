@@ -22,13 +22,7 @@ A pull request is merged only when every check of the repository passes on it: f
 
 Every fixed bug gets a regression test that failed before the fix. Every new reader of a format that comes from outside (image, archive, partition table, catalog) gets a fuzz target.
 
-Each step names the proof it reaches. A lower level never stands in for a higher one:
-
-- P0: unit tests and tables of cases.
-- P1: fuzzing of every reader of outside data, corpus kept.
-- P2: end to end on an image file or a simulated disk.
-- P3: boot under QEMU, seen on the serial console.
-- P4: real hardware, by the maintainer.
+Each step names the proof it reaches, and a lower level never stands in for a higher one. P0 is unit tests and tables of cases. P1 is fuzzing of every reader of outside data, corpus kept. P2 is end to end on an image file or a simulated disk. P3 is a boot under QEMU, seen on the serial console. P4 is real hardware, by the maintainer.
 
 Anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced as supported.
 

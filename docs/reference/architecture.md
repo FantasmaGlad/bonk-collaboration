@@ -4,12 +4,17 @@ Eight libraries and one binary. The dependency rules are checked by a test in cr
 
 ## Dependency rules
 
-- bonk-core depends on no other crate of the workspace and on no system API.
-- bonk-catalog depends on bonk-core only.
-- bonk-ops depends on bonk-core and bonk-hal, never on bonk-catalog: it has no network.
-- bonk-cli and bonk-gui do not know each other.
-- System-specific code lives in bonk-hal, behind the Platform trait. Two known exceptions: display variables in bonk-gui, accepted by the test, and bonk-android.
-- bonk-gui and bonk-android both build on bonk-ui, which holds screen state and rules without drawing.
+bonk-core depends on no other crate of the workspace and on no system API.
+
+bonk-catalog depends on bonk-core only.
+
+bonk-ops depends on bonk-core and bonk-hal, never on bonk-catalog: it has no network.
+
+bonk-cli and bonk-gui do not know each other.
+
+System-specific code lives in bonk-hal, behind the Platform trait. Two known exceptions: display variables in bonk-gui, accepted by the test, and bonk-android.
+
+bonk-gui and bonk-android both build on bonk-ui, which holds screen state and rules without drawing.
 
 ## Path of a write
 
@@ -21,10 +26,7 @@ Eight libraries and one binary. The dependency rules are checked by a test in cr
 
 ## Contracts
 
-- Error codes Exxxx by hundreds: 0 usage, 1 disks, 2 safety, 3 image, 4 write, 5 configuration, 6 service, 7 format. bonk explain gives the text.
-- Exit codes 0 to 6.
-- JSON output versioned; bonk schema prints the schemas.
-- bonk serve speaks JSON lines with a protocol version.
+Error codes Exxxx go by hundreds: 0 usage, 1 disks, 2 safety, 3 image, 4 write, 5 configuration, 6 service, 7 format; bonk explain gives the text. Exit codes run from 0 to 6. JSON output is versioned, and bonk schema prints the schemas. bonk serve speaks JSON lines with a protocol version.
 
 ## Outside the Bonk repository
 

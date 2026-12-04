@@ -4,10 +4,7 @@ Bonk writes to entire disks: a flaw can destroy data. This policy covers every B
 
 ## Report a vulnerability
 
-Report it privately, never in a public issue, a pull request or a discussion:
-
-- through a GitHub private report on the affected repository, for example [Bonk](https://github.com/FantasmaGlad/Bonk/security/advisories/new);
-- or by an encrypted mail to security@bonk-os.app.
+Report it privately, never in a public issue, a pull request or a discussion: through a GitHub private report on the affected repository, for example [Bonk](https://github.com/FantasmaGlad/Bonk/security/advisories/new), or by an encrypted mail to security@bonk-os.app.
 
 Fetch the key and check its fingerprint before encrypting:
 
@@ -30,12 +27,7 @@ The goals are an acknowledgment within 7 days, a first assessment within 30 days
 
 ## Scope
 
-- the latest release of Bonk: window, command line, Android application;
-- the image catalog and its signature, catalog.bonk-os.app;
-- the package repositories and install scripts, packages.bonk-os.app;
-- the websites, bonk-os.app and security.bonk-os.app;
-- the Homebrew tap;
-- the workflows of every repository, and their secrets.
+The latest release of Bonk (window, command line, Android application), the image catalog and its signature at catalog.bonk-os.app, the package repositories and install scripts at packages.bonk-os.app, the websites bonk-os.app and security.bonk-os.app, the Homebrew tap, and the workflows of every repository with their secrets.
 
 Out of scope: older releases, systems Bonk writes (report those to their publishers), denial of service against the hosting providers, social engineering, and findings from automated scanners with no demonstrated effect.
 

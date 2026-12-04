@@ -2,10 +2,7 @@
 
 ## Add a workflow
 
-- ASCII English name, minimal permissions, a concurrency group, timeout-minutes.
-- Actions pinned by commit SHA, with the tag in a comment.
-- actionlint and zizmor clean.
-- A line in the repository's list of workflows, saying why it exists.
+A workflow has an ASCII English name, minimal permissions, a concurrency group and timeout-minutes. Its actions are pinned by commit SHA, with the tag in a comment. actionlint and zizmor report nothing on it. The repository's list of workflows gets a line saying why it exists.
 
 ## Update a pinned action
 
