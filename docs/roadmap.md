@@ -2,12 +2,13 @@
 
 The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](../COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [maintainer.md](maintainer.md).
 
-Order: 42 and 41, then 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
+Order: 42 and 41, then 43, 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
 
 ## At a glance
 
 | Package | Subject | State |
 | :--- | :--- | :--- |
+| [43](#43-network-proxy-and-tor) | Network, proxy and Tor | planned, decisions first |
 | [42](#42-images-from-the-survey-of-2026-11-27) | Images from the survey of 2026-11-27 | in progress, step 4 |
 | [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, delegation to code |
 | [40](#40-every-image-covered) | Every image covered | in progress, steps 6 and 7 |
@@ -28,6 +29,10 @@ Order: 42 and 41, then 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 3
 | [6](#6-chromebook) | Chromebook | waiting on hardware |
 | [4](#4-macos-on-a-real-machine) | macOS on a real machine | one item left |
 | [7](#7-command-line-on-rooted-android) | Command line on rooted Android | blocked, no rooted device |
+
+## 43. Network, proxy and Tor
+
+Proxy and Tor in one network module used by every interface; classic proxies (HTTP, HTTPS, SOCKS5 with credentials) as well as Tor, plugged in by address alone; a proxy relay setting in the window and the application. Plan: [work/43-network-proxy.md](work/43-network-proxy.md).
 
 ## 42. Images from the survey of 2026-11-27
 

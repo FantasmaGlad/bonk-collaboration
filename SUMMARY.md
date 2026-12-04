@@ -16,6 +16,7 @@
 # Work
 
 - [Work in progress](docs/work/README.md)
+  - [43. Network, proxy and Tor](docs/work/43-network-proxy.md)
   - [42. Survey images](docs/work/42-survey-images.md)
   - [41. Key delegation](docs/work/41-key-delegation.md)
   - [40. Image coverage](docs/work/40-image-coverage.md)
