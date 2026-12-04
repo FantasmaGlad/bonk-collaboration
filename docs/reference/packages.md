@@ -30,10 +30,10 @@ bonk carries the window and the command line; bonk-cli carries the command line 
 
 | Key | Signs | Fingerprint |
 | :--- | :--- | :--- |
-| package key, RSA 4096 | APT, DNF, pacman and Termux repositories | 8DE680FFBE475B663E8B019A757866E34D67014B |
-| release key, ed25519 | SHA256SUMS of each release | 9F67B75803CE75260FB0D8952F20472E7865EDF1 |
-| report key, ed25519 | security.txt; encrypted reports | A782AC57321A862C2ED8F0FB34F15332E2A07A30 |
-| catalog keys, Ed25519 | catalog.json; listed in trusted-keys.txt in Bonk | see Bonk's source |
+| package, RSA 4096 | APT, DNF, pacman, Termux | 8DE680FFBE475B663E8B019A757866E34D67014B |
+| release, ed25519 | SHA256SUMS of a release | 9F67B75803CE75260FB0D8952F20472E7865EDF1 |
+| report, ed25519 | security.txt, reports | A782AC57321A862C2ED8F0FB34F15332E2A07A30 |
+| catalog, Ed25519 | catalog.json | trusted-keys.txt in Bonk |
 
 Private keys live only in protected CI environments or offline with the maintainer. Changing the package key forces every user to import it again: never renew it without a reason.
 

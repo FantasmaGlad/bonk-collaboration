@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icons/bonk.png" width="96" height="96" alt="Bonk">
+  <img src="docs/icons/bonk-collaboration.png" width="120" height="120" alt="bonk-collaboration">
 </p>
 
 <h1 align="center">bonk-collaboration</h1>
