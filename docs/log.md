@@ -4,7 +4,7 @@ What was done and learned, newest first. One dated entry per working day, with t
 
 ## 2026-12-05
 
-Hardware checklist of 0.1.8 passed on the maintainer's hardware.
+Hardware checklist of 0.1.8 passed on real hardware.
 
 Maintenance pass over the seven repositories, merged with green CI: Bonk 389 to 398 (command line, Android JNI and core split by domain, English names), BonkWeb 130 (data modules and tests split by domain), bonk-security 32, bonk-packages 63 (one script per package manager, Termux index always signed), bonk-catalog 177 (pinned keys under keys/publishers, source resolvers split). Every finding of the bulk review was checked again before it was applied.
 

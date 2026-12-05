@@ -1,6 +1,6 @@
 # Summary
 
-[Bonk team documentation](README.md)
+[Bonk documentation](README.md)
 
 # Project
 
@@ -12,7 +12,7 @@
 - [Releases](docs/releases/README.md)
   - [0.1.8](docs/releases/0.1.8.md)
 - [Repositories](docs/repositories.md)
-- [Maintainer](docs/maintainer.md)
+- [Hardware tests](docs/hardware-tests.md)
 - [Documentation map](docs/README.md)
 
 # Work
@@ -36,9 +36,8 @@
   - [Packages](docs/reference/packages.md)
   - [Downloads](docs/reference/downloads.md)
   - [Hosts contacted](docs/reference/hosts-contacted.md)
-- [Meeting notes](notes/README.md)
 
-# Team
+# Rules
 
 - [Collaboration rules](COLLABORATION.md)
 - [Contributing](CONTRIBUTING.md)

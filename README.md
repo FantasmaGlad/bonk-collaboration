@@ -5,7 +5,7 @@
 <h1 align="center">bonk-collaboration</h1>
 
 <p align="center">
-  Documentation and work tracking shared by the Bonk team.
+  Documentation and work tracking for Bonk.
 </p>
 
 <p align="center">
@@ -37,15 +37,14 @@ Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md)
 | [docs/roadmap.md](docs/roadmap.md) | work left, by work package |
 | [docs/decisions.md](docs/decisions.md) | decisions in force, one line each |
 | [docs/log.md](docs/log.md) | what was done and learned, newest first |
-| [docs/maintainer.md](docs/maintainer.md) | what only the maintainer can do |
+| [docs/hardware-tests.md](docs/hardware-tests.md) | checks waiting for real hardware |
 | [docs/work/](docs/work/) | plans of the work packages in progress |
 | [docs/procedures/](docs/procedures/) | how to do one task, one file each |
 | [docs/reference/](docs/reference/) | lasting technical facts, one file per subject |
-| [notes/](notes/) | meeting notes |
 
-## Working together
+## Changes
 
-Ask, propose or report through an issue. Change a document through a pull request, one subject each. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions and reports go through an issue, changes through a pull request, one subject each. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repositories
 

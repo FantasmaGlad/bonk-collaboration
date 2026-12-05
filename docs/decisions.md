@@ -16,7 +16,7 @@ D-79 As few libraries, host tools and third-party binaries as possible, even if 
 
 D-80 Comments: none by default; one technical English sentence when the code cannot carry the information.
 
-D-136 Everything in the repositories is in English: branches, commits, pull requests, issues, identifiers, files, workflows, jobs, data branches. Only user-facing translations stay French. Reason: an outside contributor reads one language (maintainer, 2026-11-28).
+D-136 Everything in the repositories is in English: branches, commits, pull requests, issues, identifiers, files, workflows, jobs, data branches. Only user-facing translations stay French. Reason: one language for every reader (2026-11-28).
 
 ## Access and tooling
 
@@ -28,7 +28,7 @@ D-74 Allowed commit co-authors: dependabot[bot] and github-actions[bot] only.
 
 D-121 Rust compiler pinned in rust-toolchain.toml, each new stable proposed by Dependabot after 7 days: a release is built with its CI's compiler. Dependabot in every repository.
 
-D-122 Proof levels: P0 unit tests and tables of cases; P1 fuzzing of every reader of outside data; P2 end to end on an image or a simulated disk; P3 QEMU boot in CI on the serial console; P4 real hardware by the maintainer. Each step names its level; a lower level never stands in for a higher one; anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced.
+D-122 Proof levels: P0 unit tests and tables of cases; P1 fuzzing of every reader of outside data; P2 end to end on an image or a simulated disk; P3 QEMU boot in CI on the serial console; P4 real hardware. Each step names its level; a lower level never stands in for a higher one; anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced.
 
 ## Core, disks, command line
 
@@ -128,7 +128,7 @@ D-85 Ubuntu: Bonk's iso-scan script injected into the initrd (casper does not re
 
 D-92 No arm64 CI job (no KVM runner): aarch64 QEMU boot run locally before a release that touches the vault.
 
-D-110 Vault Secure Boot postponed. When it comes: Bonk's loader signed by its own key, which starts each ISO's signed chain; key kept offline by the maintainer; reproducible loader built and attested by CI, signed offline, signature and identity checked again by CI before publishing; no online key.
+D-110 Vault Secure Boot postponed. When it comes: Bonk's loader signed by its own key, which starts each ISO's signed chain; key kept offline; reproducible loader built and attested by CI, signed offline, signature and identity checked again by CI before publishing; no online key.
 
 D-119 Vault families as data (detected files, label prefix, kernel, initrd, options with placeholders, location); the GRUB menu is written from them; served by the signed catalog, default list in Bonk; any value that would escape a menu string or the kernel line is refused.
 

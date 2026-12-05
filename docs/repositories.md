@@ -42,7 +42,7 @@ The security contact page [security.bonk-os.app](https://security.bonk-os.app): 
 
 ## bonk-collaboration
 
-This repository: team documentation and work tracking, published at [docs.bonk-os.app](https://docs.bonk-os.app).
+This repository: project documentation and work tracking, published at [docs.bonk-os.app](https://docs.bonk-os.app).
 
 [github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed to GitHub Pages from main. Required check: the site build, which also fails when a page is missing from SUMMARY.md.
 

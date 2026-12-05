@@ -1,6 +1,6 @@
 # Contributing
 
-Anyone may read this repository. Members of the Bonk team change it through pull requests to main; others propose changes through an issue first. Every change follows [COLLABORATION.md](COLLABORATION.md).
+Changes go through pull requests to main; a change of substance is proposed in an issue first. Every change follows [COLLABORATION.md](COLLABORATION.md).
 
 One subject per pull request, on a branch named docs/short-topic.
 
@@ -12,9 +12,7 @@ One fact lives in one file; the others link to it. The [documentation map](docs/
 
 A new page gets its line in [SUMMARY.md](SUMMARY.md), or the site build fails. Link to a folder, not to its README.md.
 
-A decision gets one line in [docs/decisions.md](docs/decisions.md): its number, the rule, the reason, who decided and when. The discussion stays in its issue.
-
-A meeting gets one file in [notes/](notes/), named YYYY-MM-DD-topic.md: who attended, what was decided, who does what.
+A decision gets one line in [docs/decisions.md](docs/decisions.md): its number, the rule, the reason and the date. The discussion stays in its issue.
 
 Never add a secret, password, token, local path or personal data. See [SECURITY.md](SECURITY.md).
 

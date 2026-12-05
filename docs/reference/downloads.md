@@ -22,4 +22,4 @@ A workflow of bonk-packages reads every finished day of the last 30 not yet coun
 
 ## Privacy
 
-Cloudflare sees the address, agent and path of requests, as for the site. The count reads only the path and the status, and keeps only numbers per day and per channel. Integrity is unchanged: packages are signed, formulas and manifests carry checksums, the install scripts check signature and attestation whatever the path.
+Cloudflare sees the address, user agent and path of requests, as for the site. The count reads only the path and the status, and keeps only numbers per day and per channel. Integrity is unchanged: packages are signed, formulas and manifests carry checksums, the install scripts check signature and attestation whatever the path.

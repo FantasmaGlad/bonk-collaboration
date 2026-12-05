@@ -23,7 +23,7 @@ The version of Bonk, the system and its version, the steps to reproduce, the eff
 
 ## What happens next
 
-The goals are an acknowledgment within 7 days, a first assessment within 30 days, and disclosure with the fix within 90 days. They are goals, not promises: the project has a single maintainer. You are told when the fix is released and credited in the advisory unless you ask not to be.
+The goals are an acknowledgment within 7 days, a first assessment within 30 days, and disclosure with the fix within 90 days. They are goals, not commitments. You are told when the fix is released and credited in the advisory unless you ask not to be.
 
 ## Scope
 
@@ -37,4 +37,4 @@ Good-faith research is welcome. Test only on images, virtual machines and drives
 
 ## This repository
 
-This repository is public documentation. It never holds a secret, a password, a token, a private key, a local path of a contributor's machine or personal data. If you find one, report it privately as above: it is revoked first, then removed from the history.
+This repository is public documentation. It never holds a secret, a password, a token, a private key, a local machine path or personal data. If you find one, report it privately as above: it is revoked first, then removed from the history.
