@@ -156,7 +156,6 @@ D-133 Catalog keys, one source: trusted-keys.txt in Bonk, read at compile time; 
 
 D-134 Vault GRUB assembled once, in bonk-catalog over a pure GrubInfo in bonk-core; bonk-ops stays without network.
 
-
 D-137 Catalog hardening: catalog key in a signing job that runs no repository code and receives only catalog.json, in an environment limited to main; package and release keys in their own environments. Data branches: no deletion nor force push. Freshness alarm outside GitHub.
 
 D-138 Vault families served by the catalog are read in Bonk at the tag of the latest release; no copy in bonk-catalog.
@@ -231,12 +230,9 @@ D-106 File drop under Wayland waits for Iced on winit 0.31.
 
 ## Catalog and sites
 
-
 D-89 Consumer Windows: official page only, no relay.
 
 D-93 Desktop, type, medium and published memory fields; one page per system; a writable image before a DVD.
-
-D-94 Prerendered site, factual metadata only, sitemap.xml, robots.txt, llms.txt.
 
 D-95 exFAT written by Bonk on every platform.
 
