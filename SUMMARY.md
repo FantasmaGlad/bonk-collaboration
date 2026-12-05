@@ -9,6 +9,8 @@
 - [Roadmap](docs/roadmap.md)
 - [Decisions](docs/decisions.md)
 - [Log](docs/log.md)
+- [Releases](docs/releases/README.md)
+  - [0.1.8](docs/releases/0.1.8.md)
 - [Repositories](docs/repositories.md)
 - [Maintainer](docs/maintainer.md)
 - [Documentation map](docs/README.md)

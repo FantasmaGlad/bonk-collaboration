@@ -2,15 +2,15 @@
 
 The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](../COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [maintainer.md](maintainer.md).
 
-Order: 42 and 41, then 43, 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
+Order: 42 and 43 in progress, then 41 (key delegation, step 5), 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
 
 ## At a glance
 
 | Package | Subject | State |
 | :--- | :--- | :--- |
-| [43](#43-network-proxy-and-tor) | Network, proxy and Tor | planned, decisions first |
+| [43](#43-network-proxy-and-tor) | Network, proxy and Tor | in progress, step 4 (window, Android) |
 | [42](#42-images-from-the-survey-of-2026-11-27) | Images from the survey of 2026-11-27 | in progress, step 4 |
-| [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, delegation to code |
+| [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, step 5 and delegation |
 | [40](#40-every-image-covered) | Every image covered | in progress, steps 6 and 7 |
 | [29](#29-catalog-open-to-all) | Catalog open to all | in progress |
 | [34](#34-command-line-progress-and-notifications) | Command-line progress and notifications | planned |
@@ -32,7 +32,7 @@ Order: 42 and 41, then 43, 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 2
 
 ## 43. Network, proxy and Tor
 
-Proxy and Tor in one network module used by every interface; classic proxies (HTTP, HTTPS, SOCKS5 with credentials) as well as Tor, plugged in by address alone; a proxy relay setting in the window and the application. Plan: [work/43-network-proxy.md](work/43-network-proxy.md).
+One network module, bonk-net, for the command line, the window and Android; http:// or socks5h:// proxies with credentials, or Tor, set by address alone (D-146, D-147). Left: the proxy relay setting in the window, then in the Android application, with a connection test; the website guide and bonk explain for the new errors. Plan: [work/43-network-proxy.md](work/43-network-proxy.md).
 
 ## 42. Images from the survey of 2026-11-27
 
@@ -40,7 +40,7 @@ Serve every image of the survey that Bonk can write, through catalog rules, chec
 
 ## 41. Catalog, bench and counter hardening
 
-No online key exposed to outside content, no unprotected data in the signed catalog, no duplicate between repositories. Left: catalog checked by the published Bonk, key delegation ([work/41-key-delegation.md](work/41-key-delegation.md)), English names.
+No online key exposed to outside content, no unprotected data in the signed catalog, no duplicate between repositories. Done: rulesets on proofs and counters, the separate sign job and protected environments, the freshness alarm, a bench driven by catalog identifiers, a hardened counter, sources per family, English names. Left: step 5, the catalog checked by bonk catalog check of the published Bonk in check and build, then conformance.py removed; key delegation, decided (D-141), to code ([work/41-key-delegation.md](work/41-key-delegation.md)).
 
 ## 40. Every image covered
 
@@ -80,7 +80,7 @@ RISC-V 64 as a vault target and as a host: GRUB riscv64-efi under QEMU, bonk and
 
 ## 13. bonk:// links and anonymity
 
-Links proved outside Xvfb on Linux, Windows and phones; Tor usable without the command line.
+Links proved outside Xvfb on Linux, Windows and phones. Tor without the command line is done (detection, persistent proxy setting, package 43). Left: the Tor help page and a whole image downloaded through Tor.
 
 ## 14. Windows customization
 

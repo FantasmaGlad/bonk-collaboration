@@ -40,7 +40,7 @@ D-25 Linux enumeration through /sys/block, mountinfo, /proc/swaps and the udev d
 
 D-27 Everything is available from the command line; logging through log; bonk diagnose and bonk debug are read-only.
 
-D-28 Error codes Exxxx by hundreds (0 usage, 1 disks, 2 safety, 3 image, 4 write, 5 configuration, 6 service, 7 format), bonk explain; exit codes 0 to 6; option over BONK_ variable over file over default; versioned JSON schemas.
+D-28 Error codes Exxxx by hundreds (0 usage, 1 disks, 2 safety, 3 image, 4 write, 5 configuration, 6 service, 7 format), bonk explain; exit codes 0 to 6 (1 runtime, 2 usage, 3 target refused, 4 read-back, 5 cancelled, 6 source); option over BONK_ variable over file over default; versioned JSON schemas.
 
 D-29 Raw write in bonk-core: 4 MiB blocks, cancel between blocks, SHA-256 read back, backup GPT repair.
 
@@ -66,7 +66,7 @@ D-39 GPT repair keeps the image's table address.
 
 D-40 Cache dropped before reading back.
 
-D-50 bonk-ops holds the write and its errors; Platform::current() is the single choice of system.
+D-50 bonk-ops holds the write and its errors; bonk_hal::platform::current() is the single choice of system.
 
 D-51 MBR, GPT, FAT32 and exFAT written by Bonk on BlockDevice: same bytes on every host.
 
@@ -156,7 +156,6 @@ D-133 Catalog keys, one source: trusted-keys.txt in Bonk, read at compile time; 
 
 D-134 Vault GRUB assembled once, in bonk-catalog over a pure GrubInfo in bonk-core; bonk-ops stays without network.
 
-D-135 Vulnerability exceptions in two files, one per tool (deny.toml, osv-scanner.toml); an unused cargo deny exception fails CI.
 
 D-137 Catalog hardening: catalog key in a signing job that runs no repository code and receives only catalog.json, in an environment limited to main; package and release keys in their own environments. Data branches: no deletion nor force push. Freshness alarm outside GitHub.
 
@@ -168,7 +167,7 @@ D-140 Two boot benches, no overlap: Bonk's tests the code before each release, b
 
 D-141 Catalog key delegation: only offline roots in trusted-keys.txt, a 90-day publication key certificate with an alarm 14 days before expiry, the direct root path kept as last resort; older Bonk served by the current key for three months after the delegation release, then cut; the site checks the chain too.
 
-D-142 Images from the 2026-11-27 survey: betas in a v3 catalog next to an unchanged v2, beta channel added to Bonk by a release; one source expands into variants; latest version per edition and architecture, plus lts and archive the publisher serves; mirrors only when the publisher names them.
+D-142 Images from the 2026-11-27 survey: betas in a v3 catalog next to an unchanged v2, beta channel added to Bonk by a release; one source expands into variants; latest version per edition and architecture, plus lts and archive the publisher serves; mirrors only when the publisher names them. Replaces D-88 (v2 only).
 
 D-143 Virtual machine and container images are never in the catalog nor written: they are not bootable media, or are made for a hypervisor and boot badly on a real PC, while the publisher almost always serves a raw image for hardware.
 
@@ -188,7 +187,7 @@ D-45 No paid certificate, neither Authenticode nor Developer ID; provenance by S
 
 D-48 Image links in a signed Ed25519 manifest that expires, never an API.
 
-D-49 One binary per architecture and libc, never per distribution.
+D-49 One binary per architecture and libc, never per distribution; the command line is the common base of every host.
 
 D-70 Android: native Compose over bonk-ui logic, jni 0.22.
 
@@ -232,7 +231,6 @@ D-106 File drop under Wayland waits for Iced on winit 0.31.
 
 ## Catalog and sites
 
-D-88 v2 catalog only, until v3 (D-142).
 
 D-89 Consumer Windows: official page only, no relay.
 
