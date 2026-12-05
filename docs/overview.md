@@ -45,7 +45,7 @@ These do not change without a decision in [decisions.md](decisions.md).
 
 1. A host system disk is never listed nor writable. The target's identity is checked again just before the write. Command line: --yes is required, --dry-run exists, the target is named by a stable identifier.
 2. The interface never runs as root or administrator. Only disk operations are elevated: UDisks2 and polkit, a UAC helper, authopen.
-3. No write to a real device during development or tests without the maintainer's agreement: image files, loop devices, QEMU.
+3. No write to a real device during development or tests: image files, loop devices, QEMU.
 4. The image is checked before writing and the drive read back after.
 5. No telemetry.
 6. No image is ever hosted or redistributed: official addresses and checksums only.

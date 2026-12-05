@@ -37,11 +37,13 @@ Downloads: 3 020 net, 3 993 for every release file, counted until 2026-12-03.
 
 Catalog: 135 systems, 692 images, 244 of them with a vault family, 16 vault families; GRUB 2.14 for the vault.
 
-winget: the pull request to microsoft/winget-pkgs moved to 0.1.8 and waits for a moderator. AUR: ready, registration closed.
+winget: the pull request to microsoft/winget-pkgs moved to 0.1.8 and waits for a moderator. AUR: ready, registration closed. Google Play: publishing needs targetSdk 37, which waits for an Android 17 device or emulator; 36 today.
 
 ## CI
 
 All workflows green on main; Dependabot in all seven repositories. Pull requests to main need quality (Linux), CodeQL (Rust) and zizmor.
+
+OpenSSF Scorecard alerts left: Best Practices, until its questionnaire is filled; Maintained, which closes by itself 90 days after creation; Code-Review, which needs a second reviewer; Binary-Artifacts, the Gradle wrapper, checked against Gradle's checksum in CI.
 
 ## Known defects
 

@@ -35,8 +35,10 @@ bonk carries the window and the command line; bonk-cli carries the command line 
 | report, ed25519 | security.txt, reports | A782AC57321A862C2ED8F0FB34F15332E2A07A30 |
 | catalog, Ed25519 | catalog.json | trusted-keys.txt in Bonk |
 
-Private keys live only in protected CI environments or offline with the maintainer. Changing the package key forces every user to import it again: never renew it without a reason.
+Private keys live only in protected CI environments or offline. Changing the package key forces every user to import it again: never renew it without a reason.
+
+Renewal dates: October 2027, security.txt signed again; July 2028, the report key extended; October 2030, the package key extended.
 
 ## Not automated yet
 
-AUR (bonkos-bin and bonkos-cli-bin, ready, registration closed) and winget (pull request waiting for a moderator). See [maintainer.md](../maintainer.md).
+AUR (bonkos-bin and bonkos-cli-bin, ready, registration closed) and winget (pull request waiting for a moderator). See [status.md](../status.md).

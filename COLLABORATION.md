@@ -1,6 +1,6 @@
 # Collaboration rules
 
-These rules apply to every Bonk repository. A rule here wins over habit; the maintainer's explicit decision wins over a rule here.
+These rules apply to every Bonk repository. A rule here wins over habit; a decision recorded in docs/decisions.md wins over a rule here.
 
 ## Language and writing
 
@@ -12,9 +12,9 @@ Write short, factual sentences. No filler, no superlatives, no marketing words. 
 
 One working branch at a time, named type/short-topic. Everything goes through a pull request to main; nobody commits to main directly, and nobody force pushes it.
 
-Commits follow Conventional Commits, lowercase, with a scope, in the imperative: fix(parser): reject truncated headers. Types: feat, fix, refactor, perf, test, docs, build, ci, chore, revert. The body lists the root causes fixed, the mechanisms added and the checks run. One commit is one coherent change: a refactor and a behavior change never share a commit.
+Commits follow Conventional Commits, lowercase, with a scope, in the imperative: fix(parser): reject truncated headers. Types: feat, fix, perf, test, docs, build, ci, chore, revert. The body lists the root causes fixed, the mechanisms added and the checks run. One commit is one coherent change: a restructuring and a behavior change never share a commit.
 
-After a merge, the branch is deleted on the server and locally, and the local main is brought up to date. A branch is never deleted before its pull request is merged, and unpushed work is never thrown away, without the maintainer's agreement.
+After a merge, the branch is deleted on the server and locally, and the local main is brought up to date. A branch is never deleted before its pull request is merged, and unpushed work is never thrown away.
 
 ## Pull requests
 
@@ -22,7 +22,7 @@ A pull request is merged only when every check of the repository passes on it: f
 
 Every fixed bug gets a regression test that failed before the fix. Every new reader of a format that comes from outside (image, archive, partition table, catalog) gets a fuzz target.
 
-Each step names the proof it reaches, and a lower level never stands in for a higher one. P0 is unit tests and tables of cases. P1 is fuzzing of every reader of outside data, corpus kept. P2 is end to end on an image file or a simulated disk. P3 is a boot under QEMU, seen on the serial console. P4 is real hardware, by the maintainer.
+Each step names the proof it reaches, and a lower level never stands in for a higher one. P0 is unit tests and tables of cases. P1 is fuzzing of every reader of outside data, corpus kept. P2 is end to end on an image file or a simulated disk. P3 is a boot under QEMU, seen on the serial console. P4 is real hardware.
 
 Anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced as supported.
 
@@ -66,20 +66,20 @@ Bonk runs on Linux, Windows, macOS, Android and ChromeOS. Any change that touche
 
 No secret in code, commits, logs or documentation: keys, tokens, passwords, certificates, real environment files. Secrets come from environment variables or a dedicated store; a versioned example file shows their names. Read the staged diff before every commit.
 
-No destructive or irreversible action without the maintainer's explicit agreement: deleting data, writing to a real disk or device, force pushing main, rewriting published history, an irreversible migration, publishing a release. Prefer the reversible or simulated way: image files, virtual devices, dry runs. Tests never use real data or real devices.
+No destructive or irreversible action without explicit agreement in its issue or pull request: deleting data, writing to a real disk or device, force pushing main, rewriting published history, an irreversible migration, publishing a release. Prefer the reversible or simulated way: image files, virtual devices, dry runs. Tests never use real data or real devices.
 
 Report a vulnerability privately, as described in SECURITY.md, never in a public issue.
 
-## Working with the maintainer
+## Scope and decisions
 
-Ask before a decision that is costly to undo: architecture, a major dependency, a data format, a public API, a deletion, a write to real hardware. Act directly on what is clear and reversible. Stay in scope; write improvements you notice along the way in docs/status.md. Say at once anything that changes the plan: a major bug, a wrong assumption, an underestimated cost, a legal or license constraint.
+A decision that is costly to undo is agreed in an issue before the work starts: architecture, a major dependency, a data format, a public API, a deletion, a write to real hardware. What is clear and reversible is done directly. A change stays in scope; improvements noticed along the way go to docs/status.md. Anything that changes the plan is raised at once: a major bug, a wrong assumption, an underestimated cost, a legal or license constraint.
 
 A requirement that is ambiguous, contradictory or impossible as written is raised in docs/status.md, under pending decisions, with the options and their cost. It is never settled silently.
 
 A piece of work starts with a goal, checkable completion criteria, what is out of scope, and a plan in steps that each ship on their own. Ship vertically: a step works end to end, tested, before the scope grows.
 
-A short final report says what changed, how it was checked, and what remains or blocks. No narrative of the steps.
+A pull request description says what changed, how it was checked, and what remains or blocks.
 
 ## Keeping this documentation current
 
-Work is finished only when its documentation is. Before handing over: the work file in docs/work/ says what is done, what is left and what blocks; docs/status.md is current; a structural decision has its line in docs/decisions.md; docs/log.md has a dated entry with the checks run.
+Work is finished only when its documentation is: the work file in docs/work/ says what is done, what is left and what blocks; docs/status.md is current; a structural decision has its line in docs/decisions.md; docs/log.md has a dated entry with the checks run.

@@ -1,6 +1,6 @@
 # Roadmap
 
-The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](../COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [maintainer.md](maintainer.md).
+The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](../COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [hardware-tests.md](hardware-tests.md).
 
 Order: 42 and 43 in progress, then 41 (key delegation, step 5), 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
 
@@ -64,7 +64,7 @@ Read an image inside an archive or a compressed stream without a temporary file:
 
 ## 37. Vault Secure Boot (postponed)
 
-Boot the vault with Secure Boot on, each ISO by its own signed chain, through the loader of package 20 signed by an offline Bonk key. Waits for package 20 and a maintainer decision on enrollment.
+Boot the vault with Secure Boot on, each ISO by its own signed chain, through the loader of package 20 signed by an offline Bonk key. Waits for package 20 and a decision on enrollment.
 
 ## 38. Mac
 
@@ -96,7 +96,7 @@ Replace a library only when the gain is measured: direct unmount calls, minimal 
 
 ## 19. Channels and trust
 
-Winget and AUR packages updated automatically and install tested in CI; signed release tags. Google Play, Microsoft Store and Apple notarization are maintainer accounts.
+Winget and AUR packages updated automatically and install tested in CI; signed release tags. Google Play, Microsoft Store and Apple notarization need publisher accounts.
 
 ## 20. Bonk UEFI loader
 
