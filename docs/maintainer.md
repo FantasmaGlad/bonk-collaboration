@@ -62,13 +62,13 @@ Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
 AUR: registration closed; packages bonkos-bin and bonkos-cli-bin ready.
 
-Winget: pull request open on microsoft/winget-pkgs, waiting for a moderator; later versions go in the same folder.
+Winget: pull request open on microsoft/winget-pkgs, moved to 0.1.8, waiting for a moderator; each release moves the same pull request.
 
 Fill in the OpenSSF Best Practices questionnaire; it closes a Scorecard alert.
 
 Other Scorecard alerts: Maintained closes by itself after 90 days; Code-Review needs a second reviewer; Binary-Artifacts concerns the Gradle wrapper, checked against Gradle's checksum in CI.
 
-Publish on Google Play; targetSdk 37 needs an Android 17 device or emulator.
+Publish on Google Play: move targetSdk to 37 once an Android 17 device or emulator is available; 36 today.
 
 Choose the contact address for licenses and sort the platforms.
 

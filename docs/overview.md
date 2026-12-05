@@ -30,7 +30,8 @@ Rust, in a Cargo workspace, edition 2024; the compiler version is pinned in rust
 | bonk-core | pure code over a BlockDevice trait: partition tables, FAT32, exFAT, BIOS boot code, ISO 9660, UDF, WIM, write, read back, GPT repair, image analysis, route choice, vault |
 | bonk-hal | safety filter and the Platform trait: enumeration, raw access, unmount, privileges; all system-specific code |
 | bonk-ops | the single write gate and the stable error codes; no network |
-| bonk-catalog | resumable downloads, proxy, Tor, signed catalog, vault GRUB assembly |
+| bonk-net | the single network route: http and socks5h proxies, Tor detection, HTTP client |
+| bonk-catalog | resumable downloads through bonk-net, signed catalog, vault GRUB assembly |
 | bonk-cli | commands, text and JSON output, the bonk serve service, the elevated helper |
 | bonk-ui | screen state and rules, shared by the window and Android |
 | bonk-gui | the Iced window; writes through a bonk write subprocess |

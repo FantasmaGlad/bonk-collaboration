@@ -22,7 +22,7 @@ Virtual machine and container images (D-143).
 
 ## Facts
 
-Before the package: 135 families, 451 images. Survey: 2,707 links over 108 families, all already in the catalog; no address already served; no checksum. The catalog format has no beta channel and published Bonk reads strictly: an unknown value makes it reject the whole catalog.
+Before the package: 135 families, 451 images (692 on 2026-12-05). Survey: 2,707 links over 108 families, all already in the catalog; no address already served; no checksum. The catalog format has no beta channel and published Bonk reads strictly: an unknown value makes it reject the whole catalog.
 
 ## Steps
 
