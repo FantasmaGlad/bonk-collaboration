@@ -29,18 +29,7 @@ Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md)
 
 ## Contents
 
-| Path | Content |
-| :--- | :--- |
-| [docs/overview.md](docs/overview.md) | what Bonk is, how it is built, the rules that do not change |
-| [docs/repositories.md](docs/repositories.md) | every repository, what it holds, how it is protected |
-| [docs/status.md](docs/status.md) | current state, known problems, what is not verified |
-| [docs/roadmap.md](docs/roadmap.md) | work left, by work package |
-| [docs/decisions.md](docs/decisions.md) | decisions in force, one line each |
-| [docs/log.md](docs/log.md) | what was done and learned, newest first |
-| [docs/hardware-tests.md](docs/hardware-tests.md) | checks waiting for real hardware |
-| [docs/work/](docs/work/) | plans of the work packages in progress |
-| [docs/procedures/](docs/procedures/) | how to do one task, one file each |
-| [docs/reference/](docs/reference/) | lasting technical facts, one file per subject |
+The [documentation map](docs/README.md) lists every file and what it owns.
 
 ## Changes
 
