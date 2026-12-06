@@ -30,7 +30,9 @@ D-146: bonk-net owns the route; http:// and socks5h:// accepted, socks5:// and s
 
 ## Progress
 
-2026-12-06: step 5 merged. bonk explain E3008 and E3009 now name a silent proxy or Tor as a cause and point to bonk network check. The user guide has a Proxy and Tor section: schemes, the window's proxy relay, setting the proxy from standard input, --proxy and BONK_PROXY ahead of the setting, the pause, bonk network check, and Tor. The guide only quotes commands of the published release, so the Android proxy relay and the site's commands.json follow at the next release. Two end criteria stay open: one reader for the proxy setting (the command line and Android each read it), and one inventory test per network feature.
+2026-12-06: the two open end criteria are met. The command line and Android read the proxy setting through one function in bonk-ops (Bonk 416), and an architecture test fails if any code outside bonk-net opens a connection, or calls the bonk-net client without being listed with what it fetches (Bonk 417). Left for the next release: the Android sentence in the guide and the site's commands.json, then the package closes.
+
+2026-12-06: step 5 merged. bonk explain E3008 and E3009 now name a silent proxy or Tor as a cause and point to bonk network check. The user guide has a Proxy and Tor section: schemes, the window's proxy relay, setting the proxy from standard input, --proxy and BONK_PROXY ahead of the setting, the pause, bonk network check, and Tor. The guide only quotes commands of the published release, so the Android proxy relay and the site's commands.json follow at the next release.
 
 2026-12-06: Android slice F merged: the settings page of the app sets, tests, pauses and removes the proxy. The setting lives in a private config.json in the app storage, in the same format as on a computer, and the address being tested never leaves Rust. Step 4 is done.
 
