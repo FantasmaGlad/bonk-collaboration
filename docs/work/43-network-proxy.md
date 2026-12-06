@@ -1,7 +1,7 @@
 # Work package 43: network, proxy and Tor
 
-Status: in progress, step 5.
-Branches: one per pull request; next: step 5, documentation.
+Status: in progress, step 5 done except what waits for the next release.
+Branches: one per pull request; next: at the next release, the Android guide sentence and commands.json on the site.
 Started: 2026-12-04.
 
 ## Goal
@@ -26,9 +26,11 @@ D-146: bonk-net owns the route; http:// and socks5h:// accepted, socks5:// and s
 2. Move proxy and Tor code into bonk-net without behavior change (P0, tests unchanged). Done (Bonk 371).
 3. Schemes, the proxy setting and the command line, with route tests (P0, P2). Done (Bonk 372; Tor detection reworked in 373).
 4. Window and Android: proxy relay setting, connection test, English and French texts (P2). Engine and command line (Bonk 374), https proxies (403, D-148), the window (404), certificates without network lookups (406, D-149), proxy pause (407), Android route chosen in Rust with the catalog and logos fetched by Rust (408), images downloaded by Rust (409), the write-from-address download and the vault GRUB fetched by Rust (412), the configuration file store shared with Android (413) and the Android proxy relay setting (414) merged. Done.
-5. Documentation: user guide, bonk explain for the new errors, this repository.
+5. Documentation: user guide (BonkWeb 138), bonk explain for the network errors (Bonk 415), this repository. Done, except the Android proxy relay in the guide, which waits for the next release.
 
 ## Progress
+
+2026-12-06: step 5 merged. bonk explain E3008 and E3009 now name a silent proxy or Tor as a cause and point to bonk network check. The user guide has a Proxy and Tor section: schemes, the window's proxy relay, setting the proxy from standard input, --proxy and BONK_PROXY ahead of the setting, the pause, bonk network check, and Tor. The guide only quotes commands of the published release, so the Android proxy relay and the site's commands.json follow at the next release. Two end criteria stay open: one reader for the proxy setting (the command line and Android each read it), and one inventory test per network feature.
 
 2026-12-06: Android slice F merged: the settings page of the app sets, tests, pauses and removes the proxy. The setting lives in a private config.json in the app storage, in the same format as on a computer, and the address being tested never leaves Rust. Step 4 is done.
 
