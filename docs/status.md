@@ -57,7 +57,9 @@ Vault: the Ubuntu iso-scan script injected into the initrd must be checked at ea
 
 Links under packages.bonk-os.app/download/ are HTML redirect pages; curl -L receives the page.
 
-French names left: five Kotlin test names in ProtocolTest.kt, and the .validateur suffix of partial downloads, to rename while still reading the old one. Kept on purpose: oui and non accepted by bonk config set, French texts of the tests of the French interface.
+Android catalog: an image meant for the vault has no Download button, while its note says to download it; the window offers one. The screen protocol has a single id that carries both write and download. Fix: a download-only field.
+
+French name left: the .validateur suffix of partial downloads, to rename while still reading the old one. Kept on purpose: oui and non accepted by bonk config set, French texts of the tests of the French interface.
 
 Android CI has no Gradle cache; resolving the Compose Gradle plugin sometimes fails on the runner (again on 2026-12-06, cleared by a rerun). Fix: gradle/actions/setup-gradle, pinned.
 
@@ -65,7 +67,9 @@ Tests: the workspace suite failed twice on one test (name not captured) on 2026-
 
 ## Debt: one rule, data driven
 
-Interfaces: the "ready to write" rule written three times and already diverging (bonk-ui, bonk-gui, bonk-android); "image without hash" and "free space" copied in Kotlin; desktop and media labels hard coded; fallback taxonomy copied in Bonk and in the website.
+Interfaces: "image without hash" and "free space" copied in Kotlin; desktop and media labels in a table in bonk-ui instead of the catalog; fallback taxonomy copied in Bonk and in the website; the bonk list, info, write, verify and repair-gpt shortcuts repeat the help of bonk disk.
+
+Core: the hybrid route reads the FAT boot sector more loosely than the FAT reader; sharing them changes which images the hybrid route accepts, to decide with a set of real images. EFI loader names are listed twice; they join when RISC-V boot is added.
 
 Website: catalog vocabularies, local logos, the command model, release artifacts and the Tails storage requirement are written by hand; to serve from the catalog and the release.
 
