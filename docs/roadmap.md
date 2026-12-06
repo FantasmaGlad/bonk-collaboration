@@ -19,7 +19,7 @@ Order: 42 and 43 in progress, then 41 (key delegation, step 5), 40, 29, then 34 
 | [37](#37-vault-secure-boot-postponed) | Vault Secure Boot | postponed after 20 |
 | [38](#38-mac) | Mac | planned, needs an Intel Mac |
 | [39](#39-portable-drives) | Portable drives | planned |
-| [11](#11-risc-v) | RISC-V | planned |
+| [11](#11-risc-v) | RISC-V | in progress, step 2 |
 | [13](#13-bonk-links-and-anonymity) | bonk:// links and anonymity | planned |
 | [14](#14-windows-customization) | Windows customization | planned |
 | [17](#17-version-1-features) | Version 1 features | planned |
