@@ -12,7 +12,7 @@
   <a href="docs/status.md">Status</a>,
   <a href="docs/roadmap.md">Roadmap</a>,
   <a href="docs/decisions.md">Decisions</a>,
-  <a href="COLLABORATION.md">Rules</a>
+  <a href="docs/COLLABORATION.md">Rules</a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Start here
 
-Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). The roadmap lists the work left; the log says what changed lately. [COLLABORATION.md](COLLABORATION.md) holds the rules every change follows, in every repository.
+Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). The roadmap lists the work left; the log says what changed lately. [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
 
 ## Contents
 
@@ -44,19 +44,29 @@ Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md)
 
 ## Changes
 
-Questions and reports go through an issue, changes through a pull request, one subject each. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions and reports go through an issue, changes through a pull request, one subject each. See [CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
-## Repositories
+## License
+
+MIT: [LICENSE](LICENSE). Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md).
+
+## Related repositories
 
 | Repository | Content |
 | :--- | :--- |
 | <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="Bonk">&nbsp;**[Bonk](https://github.com/FantasmaGlad/Bonk)** | application |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="BonkWeb">&nbsp;**[BonkWeb](https://github.com/FantasmaGlad/BonkWeb)** | website, [bonk-os.app](https://bonk-os.app) |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-catalog">&nbsp;**[bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog)** | image catalog, [catalog.bonk-os.app](https://catalog.bonk-os.app) |
-| <img src="docs/icons/linux.svg" width="20" height="20" valign="middle" alt="bonk-packages">&nbsp;**[bonk-packages](https://github.com/FantasmaGlad/bonk-packages)** | package repositories, [packages.bonk-os.app](https://packages.bonk-os.app) |
-| <img src="docs/icons/homebrew.svg" width="20" height="20" valign="middle" alt="homebrew-bonk">&nbsp;**[homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk)** | Homebrew tap, [bonk-os.app/install](https://bonk-os.app/install/) |
-| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-security">&nbsp;**[bonk-security](https://github.com/FantasmaGlad/bonk-security)** | security site, [security.bonk-os.app](https://security.bonk-os.app) |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="BonkWeb">&nbsp;**[BonkWeb](https://github.com/FantasmaGlad/BonkWeb)** | website |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-catalog">&nbsp;**[bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog)** | image catalog |
+| <img src="docs/icons/linux.svg" width="20" height="20" valign="middle" alt="bonk-packages">&nbsp;**[bonk-packages](https://github.com/FantasmaGlad/bonk-packages)** | package repositories |
+| <img src="docs/icons/homebrew.svg" width="20" height="20" valign="middle" alt="homebrew-bonk">&nbsp;**[homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk)** | Homebrew tap |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-security">&nbsp;**[bonk-security](https://github.com/FantasmaGlad/bonk-security)** | security site |
 
-## License
+## Related websites
 
-MIT: [LICENSE](LICENSE). Report a vulnerability as described in [SECURITY.md](SECURITY.md).
+| Site | Content |
+| :--- | :--- |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="bonk-os.app">&nbsp;**[bonk-os.app](https://bonk-os.app)** | website, downloads and guide |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="catalog.bonk-os.app">&nbsp;**[catalog.bonk-os.app](https://catalog.bonk-os.app)** | image catalog |
+| <img src="docs/icons/linux.svg" width="20" height="20" valign="middle" alt="packages.bonk-os.app">&nbsp;**[packages.bonk-os.app](https://packages.bonk-os.app)** | package repositories |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="security.bonk-os.app">&nbsp;**[security.bonk-os.app](https://security.bonk-os.app)** | security reports |
+| <img src="docs/icons/bonk.png" width="20" height="20" valign="middle" alt="docs.bonk-os.app">&nbsp;**[docs.bonk-os.app](https://docs.bonk-os.app)** | project documentation and work tracking |

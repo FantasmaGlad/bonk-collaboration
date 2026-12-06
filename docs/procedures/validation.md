@@ -27,7 +27,7 @@ Repeat the last command for i686-pc-windows-gnu and x86_64-apple-darwin. For And
 
 Workflows: actionlint and zizmor on .github, no finding.
 
-Boot code: after a change under crates/bonk-core/src/boot, run boot/assemble.sh and check that git diff shows nothing; the BIOS boot workflow must pass.
+Boot code: after a change under crates/bonk-core/src/boot, run crates/bonk-core/boot/assemble.sh and check that git diff shows nothing; the BIOS boot workflow must pass.
 
 Image analysis: a change to the analysis code is replayed on the test image corpus; the classification stays the same or the change is explained in the pull request.
 

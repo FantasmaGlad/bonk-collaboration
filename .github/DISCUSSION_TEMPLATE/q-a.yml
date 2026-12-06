@@ -1,0 +1,13 @@
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where you looked
+      description: The page you expected to hold the answer.
