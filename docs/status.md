@@ -31,7 +31,7 @@ Local link speed (Wi-Fi) during a write: outside the write progress package, to 
 
 ## Online
 
-Releases on GitHub: v0.1.9, v0.1.8, v0.1.7, and v0.1.0 kept as the website's test release. GitLab: v0.1.7, v0.1.8 and v0.1.9. Releases and tags are never deleted.
+Releases on GitHub: v0.1.9, v0.1.8, v0.1.7, and v0.1.0 kept as the website's test release. GitLab: v0.1.8 and v0.1.9, the latest two. GitHub releases and all tags are never deleted.
 
 Downloads: 3 020 net, 3 993 for every release file, counted until 2026-12-03.
 
