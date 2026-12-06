@@ -6,3 +6,6 @@ contact_links:
   - name: Report a bug in Bonk
     url: https://github.com/FantasmaGlad/Bonk/issues/new/choose
     about: Bugs of the application go to its repository.
+  - name: Ask a question about Bonk
+    url: https://github.com/FantasmaGlad/Bonk/discussions/new?category=q-a
+    about: Usage and help, in the Bonk discussions.

@@ -40,6 +40,6 @@
 
 # Rules
 
-- [Collaboration rules](COLLABORATION.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
+- [Collaboration rules](docs/COLLABORATION.md)
+- [Contributing](docs/CONTRIBUTING.md)
+- [Security](docs/SECURITY.md)
