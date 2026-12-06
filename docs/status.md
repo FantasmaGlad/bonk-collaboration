@@ -2,14 +2,15 @@
 
 Last update: 2026-12-06.
 
-Bonk 0.1.9 was released on 2026-12-06: https proxies, proxy relay and pause in the window, certificates checked without network lookups, Android network through Rust. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed. The hardware checklist for 0.1.9 passed on real hardware on 2026-12-06. See [releases/0.1.9.md](releases/0.1.9.md).
+Bonk 0.1.10 was released on 2026-12-06: proxy relay in the Android settings, Android downloads of write sources and vault GRUB through Rust, FAT short names with punctuation, write held during a vault action, Orbot on Android. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed. The hardware checklist for 0.1.10 is not run yet. See [releases/0.1.10.md](releases/0.1.10.md).
 
 ## Next
 
 1. Work package 42: images from the survey of 2026-11-27. Steps 1 and 2 done; step 4 merged the RPM, Debian and Ubuntu families; independents, BSD, Arch, openSUSE and Windows remain, then archives and catalog v3. See [work/42-survey-images.md](work/42-survey-images.md).
-2. Work package 43: network, proxy and Tor. Steps 1 to 3 done; step 4: engine and command line, https proxies, the window, certificates without network lookups, proxy pause, and Android slices B to D (route chosen in Rust, catalog, logos and images fetched by Rust) merged. Android slices E and F remain, then step 5. See [work/43-network-proxy.md](work/43-network-proxy.md).
+2. Work package 43: network, proxy and Tor. Steps 1 to 3 done; step 4: engine and command line, https proxies, the window, certificates without network lookups, proxy pause, and all Android slices (route chosen in Rust, every download by Rust, proxy relay in the settings) merged; step 5 merged. Released in 0.1.9 and 0.1.10; the website guide follows (BonkWeb 144), then the package closes. See [work/43-network-proxy.md](work/43-network-proxy.md).
 3. Work package 41, step 5: bonk-catalog checks its sources with bonk catalog check from 0.1.8, then drops its own conformance script. Catalog key delegation is decided, to code. See [work/41-key-delegation.md](work/41-key-delegation.md).
 4. Work package 40, step 6: i686 ISOs of known vault families, to design.
+5. Work package 11: RISC-V. Step 1 done: release targets come from one table (Bonk 420). Next, riscv64 builds.
 
 ## Pending decisions
 
@@ -31,13 +32,13 @@ Local link speed (Wi-Fi) during a write: outside the write progress package, to 
 
 ## Online
 
-Releases on GitHub: v0.1.9, v0.1.8, v0.1.7, and v0.1.0 kept as the website's test release. GitLab: v0.1.8 and v0.1.9, the latest two. GitHub releases and all tags are never deleted.
+Releases on GitHub: v0.1.10, v0.1.9, v0.1.8, v0.1.7, and v0.1.0 kept as the website's test release. GitLab: v0.1.9 and v0.1.10, the latest two. GitHub releases and all tags are never deleted.
 
 Downloads: 3 020 net, 3 993 for every release file, counted until 2026-12-03.
 
 Catalog: 135 systems, 692 images, 244 of them with a vault family, 16 vault families; GRUB 2.14 for the vault.
 
-winget: the pull request to microsoft/winget-pkgs moved to 0.1.9 and waits for a moderator. AUR: ready, registration closed. Google Play: publishing needs targetSdk 37, which waits for an Android 17 device or emulator; 36 today.
+winget: the pull request to microsoft/winget-pkgs moved to 0.1.10 and waits for a moderator. AUR: ready, registration closed. Google Play: publishing needs targetSdk 37, which waits for an Android 17 device or emulator; 36 today.
 
 ## CI
 
