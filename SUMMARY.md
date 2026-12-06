@@ -10,6 +10,7 @@
 - [Decisions](docs/decisions.md)
 - [Log](docs/log.md)
 - [Releases](docs/releases/README.md)
+  - [0.1.9](docs/releases/0.1.9.md)
   - [0.1.8](docs/releases/0.1.8.md)
 - [Repositories](docs/repositories.md)
 - [Hardware tests](docs/hardware-tests.md)

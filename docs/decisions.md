@@ -30,6 +30,8 @@ D-121 Rust compiler pinned in rust-toolchain.toml, each new stable proposed by D
 
 D-122 Proof levels: P0 unit tests and tables of cases; P1 fuzzing of every reader of outside data; P2 end to end on an image or a simulated disk; P3 QEMU boot in CI on the serial console; P4 real hardware. Each step names its level; a lower level never stands in for a higher one; anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced.
 
+D-145 Project documentation is public in bonk-collaboration, under MIT like Bonk, in English; rules shared by every repository live in COLLABORATION.md; each change to a shared fact updates it.
+
 ## Core, disks, command line
 
 D-23 BlockDevice in bonk-core (aligned access, typed errors, MemoryDevice); FileDevice in bonk-hal.
@@ -225,6 +227,14 @@ D-100 Android: downloaded image saved in Download through MediaStore (10 and lat
 D-103 Incognito through a Tor client already running; an unreachable Tor never falls back to direct.
 
 D-104 Incognito at startup only with a Tor that answers; --no-verify never in the window.
+
+D-146 bonk-net alone owns the network route: proxy, Tor and HTTP client. socks5h:// and http:// accepted with credentials; socks5://, socks4:// and socks4a:// refused, since they resolve names on the machine or carry no credentials. Incognito comes first and excludes the saved proxy. HTTPS_PROXY and ALL_PROXY ignored: only the proxy setting or BONK_PROXY decides. Configuration file readable by its owner only; password masked in every output; an unreachable proxy is an error, never a direct connection.
+
+D-147 A proxy password never goes in a process argument, only on standard input (bonk config set with no value). bonk-net builds the address from three fields: address, user, password; credentials of 255 bytes at most (RFC 1929). Secrets are wiped on drop; the configuration is written under an exclusive lock; the connection test is bonk network check. A window started with --proxy is refused; an invalid proxy setting opens the window with the network closed.
+
+D-148 https:// proxies accepted: CONNECT inside TLS, the proxy certificate checked like a site's; credentials, destination and CONNECT line never in clear. A proxy without TLS or with an untrusted certificate gives E3010, never a direct connection. The window splits a pasted address with credentials into the three fields and corrects socks5:// to socks5h:// with a notice; an unsaved address is tested through BONK_PROXY in the child process environment, never as an argument.
+
+D-149 Android network through bonk-net: catalog, logos and images, with the schemes, errors and no-direct rule of the desktop; the proxy setting lives in the application's private configuration, backups off. Certificates are checked without network requests on every target, by webpki against the system roots; online revocation is dropped, since the platform verifier asked OCSP and CRL servers directly, outside the proxy and Tor. Content integrity rests on the catalog signature and each image's hash. Android refuses cleartext traffic. Proxy pause: the address is kept, the route goes direct and shows the proxy as paused; --proxy and BONK_PROXY still apply.
 
 D-106 File drop under Wayland waits for Iced on winit 0.31.
 
