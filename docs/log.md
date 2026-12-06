@@ -4,11 +4,11 @@ What was done and learned, newest first. One dated entry per working day, with t
 
 ## 2026-12-06
 
-Bonk 0.1.9 released: 42 files, SHA256SUMS signature and Sigstore attestation checked, QEMU boots green (34 jobs), GitLab copy signed, packages, tap and winget pull request at 0.1.9. See [releases/0.1.9.md](releases/0.1.9.md).
+Bonk 0.1.9 released: 42 files, SHA256SUMS signature and Sigstore attestation checked, QEMU boots green (34 jobs), GitLab copy signed, packages, tap and winget pull request at 0.1.9. See [releases/0.1.9.md](releases/0.1.9.md). Hardware checklist passed on real hardware.
 
 Android slice D merged (Bonk 409): images downloaded by Rust into a descriptor opened by the application, checked against the signed hash; tested on an emulator directly, through a SOCKS5 relay, with the relay cut and with a cancel. Not tested on a real phone.
 
-Maintenance pass: the download transfer loop moved to its own module (Bonk 411); gitleaks over the seven histories found only public key fingerprints and a test key; lychee: 518 of 527 links answer, the one failure is the mailto link of bonk-os.app rewritten by Cloudflare email obfuscation, which needs JavaScript.
+Maintenance pass: the download transfer loop moved to its own module (Bonk 411); gitleaks over the seven histories found only public key fingerprints and a test key; lychee: 518 of 527 links answer, the one failure was the mailto link of bonk-os.app rewritten by Cloudflare email obfuscation, which needs JavaScript; the obfuscation is now off for the zone, since the address is public in security.txt and SECURITY.md.
 
 ## 2026-12-05
 
