@@ -2,7 +2,7 @@
 
 Last update: 2026-12-06.
 
-Bonk 0.1.9 was released on 2026-12-06: https proxies, proxy relay and pause in the window, certificates checked without network lookups, Android network through Rust. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed. The hardware checklist for 0.1.9 is not done yet. See [releases/0.1.9.md](releases/0.1.9.md).
+Bonk 0.1.9 was released on 2026-12-06: https proxies, proxy relay and pause in the window, certificates checked without network lookups, Android network through Rust. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed. The hardware checklist for 0.1.9 passed on real hardware on 2026-12-06. See [releases/0.1.9.md](releases/0.1.9.md).
 
 ## Next
 
