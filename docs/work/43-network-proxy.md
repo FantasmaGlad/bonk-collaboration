@@ -1,12 +1,12 @@
 # Work package 43: network, proxy and Tor
 
 Status: in progress, step 4.
-Branches: one per pull request; next: the window, then Android (D-147).
+Branches: one per pull request; next: Android slice E (D-149).
 Started: 2026-12-04.
 
 ## Goal
 
-Proxy and Tor live in one network crate, bonk-net, used as is by the command line, the window and Android. A user plugs in an http:// or socks5h:// proxy, with credentials if needed, or Tor, by giving only its address, in the window as on the command line, and every network feature goes through that one route.
+Proxy and Tor live in one network crate, bonk-net, used as is by the command line, the window and Android. A user plugs in an http://, https:// or socks5h:// proxy, with credentials if needed, or Tor, by giving only its address, in the window as on the command line, and every network feature goes through that one route.
 
 ## Done when
 
@@ -18,16 +18,18 @@ Installing Tor or a proxy client. Reading the system proxy silently.
 
 ## Decisions
 
-D-146: bonk-net owns the route; http:// and socks5h:// accepted, https://, socks5:// and socks4:// refused; Incognito comes first and excludes the proxy; HTTPS_PROXY and ALL_PROXY ignored; the address lives in the proxy setting or BONK_PROXY. D-147: the password never goes on a command line, only on standard input; three pull requests: engine and command line, window, Android.
+D-146: bonk-net owns the route; http:// and socks5h:// accepted, socks5:// and socks4:// refused; Incognito comes first and excludes the proxy; HTTPS_PROXY and ALL_PROXY ignored; the address lives in the proxy setting or BONK_PROXY. D-147: the password never goes on a command line, only on standard input; three pull requests: engine and command line, window, Android.
 
 ## Steps
 
 1. Inventory of every network feature, and the decisions above. Done.
 2. Move proxy and Tor code into bonk-net without behavior change (P0, tests unchanged). Done (Bonk 371).
 3. Schemes, the proxy setting and the command line, with route tests (P0, P2). Done (Bonk 372; Tor detection reworked in 373).
-4. Window and Android: proxy relay setting, connection test, English and French texts (P2). Engine and command line merged (Bonk 374); window and Android left.
+4. Window and Android: proxy relay setting, connection test, English and French texts (P2). Engine and command line (Bonk 374), https proxies (403, D-148), the window (404), certificates without network lookups (406, D-149), proxy pause (407), Android route chosen in Rust with the catalog and logos fetched by Rust (408), images downloaded by Rust (409) merged; Android slices E and F left.
 5. Documentation: user guide, bonk explain for the new errors, this repository.
 
 ## Progress
+
+2026-12-06: Android slices B to D merged and released in 0.1.9.
 
 2026-12-04: steps 1 to 3 done; step 4, first pull request merged. Next, the window: a proxy relay section (address, user, masked password, encoded by bonk-net), the password passed to bonk config set proxy on standard input, a test through bonk network check, Incognito first, and a window started with --proxy refused. Then Android, in its own pull request.
