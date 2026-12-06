@@ -1,7 +1,7 @@
 # Work package 43: network, proxy and Tor
 
-Status: in progress, step 4.
-Branches: one per pull request; next: Android slice F (D-149).
+Status: in progress, step 5.
+Branches: one per pull request; next: step 5, documentation.
 Started: 2026-12-04.
 
 ## Goal
@@ -25,10 +25,12 @@ D-146: bonk-net owns the route; http:// and socks5h:// accepted, socks5:// and s
 1. Inventory of every network feature, and the decisions above. Done.
 2. Move proxy and Tor code into bonk-net without behavior change (P0, tests unchanged). Done (Bonk 371).
 3. Schemes, the proxy setting and the command line, with route tests (P0, P2). Done (Bonk 372; Tor detection reworked in 373).
-4. Window and Android: proxy relay setting, connection test, English and French texts (P2). Engine and command line (Bonk 374), https proxies (403, D-148), the window (404), certificates without network lookups (406, D-149), proxy pause (407), Android route chosen in Rust with the catalog and logos fetched by Rust (408), images downloaded by Rust (409), the write-from-address download and the vault GRUB fetched by Rust (412) merged; Android slice F left.
+4. Window and Android: proxy relay setting, connection test, English and French texts (P2). Engine and command line (Bonk 374), https proxies (403, D-148), the window (404), certificates without network lookups (406, D-149), proxy pause (407), Android route chosen in Rust with the catalog and logos fetched by Rust (408), images downloaded by Rust (409), the write-from-address download and the vault GRUB fetched by Rust (412), the configuration file store shared with Android (413) and the Android proxy relay setting (414) merged. Done.
 5. Documentation: user guide, bonk explain for the new errors, this repository.
 
 ## Progress
+
+2026-12-06: Android slice F merged: the settings page of the app sets, tests, pauses and removes the proxy. The setting lives in a private config.json in the app storage, in the same format as on a computer, and the address being tested never leaves Rust. Step 4 is done.
 
 2026-12-06: Android slice E merged: Kotlin no longer opens any connection, and a unit test fails if one comes back. Free space for an address download is now read from the app cache, without asking Android to clear system caches first.
 
