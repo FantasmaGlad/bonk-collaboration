@@ -16,7 +16,7 @@ No telemetry. The network is used only for the catalog and the downloads the use
 
 Host and target parity. Bonk runs on every system it writes drives for, in every architecture it targets, or the gap is stated.
 
-Plain interface. No emoji anywhere, and minimal documentation.
+Plain interface: text and vector icons.
 
 ## Stack
 
@@ -58,12 +58,4 @@ These do not change without a decision in [decisions.md](decisions.md).
 
 ## Hosts
 
-| Host | Elevation | Status |
-| :--- | :--- | :--- |
-| Linux | UDisks2, polkit | published |
-| Windows | UAC helper | published |
-| macOS | authopen | published |
-| Android | USB without root | published, ARM64 and x86_64 |
-| ChromeOS | Crostini and the Android application | published |
-
-Every published host is validated on real hardware. Platform detail: [reference/platforms.md](reference/platforms.md).
+Bonk is published for Linux, Windows, macOS, Android and ChromeOS. Every published host is validated on real hardware: see [status.md](status.md). Builds and system floors are on [reference/platforms.md](reference/platforms.md).

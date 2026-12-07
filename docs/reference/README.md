@@ -1,6 +1,6 @@
 # Reference
 
-Lasting technical facts, one file per subject. A fact here is checked against the code or the service before it is written, with its date when it can change.
+Lasting technical facts, one file per subject.
 
 | File | Subject |
 | :--- | :--- |

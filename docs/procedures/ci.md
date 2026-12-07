@@ -20,7 +20,7 @@ gh pr checks NUMBER
 gh run view RUN_ID --log-failed
 ```
 
-Read the log before running again. A flaky outside service (package mirror, Gradle portal) is named in the pull request when a rerun is used.
+Read the log before running again.
 
 ## Economy
 

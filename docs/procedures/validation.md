@@ -1,13 +1,10 @@
 # Validation
 
-Run in the Bonk repository before opening a pull request. Every line must pass; CI runs the same checks.
+Run in the Bonk repository before opening a pull request. The checks every pull request must pass are listed in Bonk's [CONTRIBUTING.md](https://github.com/FantasmaGlad/Bonk/blob/main/docs/CONTRIBUTING.md); CI runs them and the checks below.
+
+Release build:
 
 ```bash
-cargo fmt --all --check
-cargo clippy --workspace --all-targets --locked \
-  -- -D warnings
-cargo test --workspace --locked
-cargo deny check
 cargo build --workspace --release --locked
 ```
 
