@@ -4,12 +4,12 @@ Last update: 2026-12-07.
 
 Bonk 0.1.10 was released on 2026-12-06: proxy relay in the Android settings, Android downloads of write sources and vault GRUB through Rust, FAT short names with punctuation, write held during a vault action, Orbot on Android. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed. The hardware checklist for 0.1.10 is not run yet. See [releases/0.1.10.md](releases/0.1.10.md).
 
-Merged on main since 0.1.10, not released: bonk hash and bonk backup; --notify on every long command; images read from a zip archive and from vhd, qcow2 and vmdk disks, with --entry on write and verify; Linux riscv64 builds and packages; riscv64 ISOs recognized by the vault; pacman packages for Arch Linux ARM; a download whose server stops sending fails after 60 seconds. The website's command model does not describe the new commands and options yet, and its test requires every command of a release.
+Merged on main since 0.1.10, not released: bonk hash and bonk backup; --notify on every long command; images read from a zip archive and from vhd, vhdx, qcow2 and vmdk disks, with --entry on write and verify; Linux riscv64 builds and packages; riscv64 ISOs recognized by the vault; pacman packages for Arch Linux ARM; a download whose server stops sending fails after 60 seconds. The website's command model does not describe the new commands and options yet, and its test requires every command of a release.
 
 ## Next
 
 1. Work package 42: images from the survey of 2026-11-27. Steps 1 and 2 done; step 4 merged the RPM, Debian and Ubuntu families; independents, BSD, Arch, openSUSE and Windows remain, then archives and catalog v3. See [work/42-survey-images.md](work/42-survey-images.md).
-2. Work package 36: archives and virtual machine disks. zip, vhd, qcow2 and vmdk merged (Bonk 450, 451, 452, 454); vhdx, bzip2 and 7z remain. See [work/36-archives.md](work/36-archives.md).
+2. Work package 36: archives and virtual machine disks. zip, vhd, qcow2, vmdk and vhdx merged (Bonk 450, 451, 452, 454, 455); bzip2 and 7z remain. See [work/36-archives.md](work/36-archives.md).
 3. Work package 11: RISC-V. Builds, packages and the website entry merged; the vault recognizes riscv64 ISOs and booted Ubuntu 26.04.1 under emulation. Left: a release that carries the files, the README columns, GRUB riscv64-efi in the catalog. See [work/11-riscv.md](work/11-riscv.md).
 4. Work package 17: version 1 features. bonk hash and bonk backup merged; bonk clone is next, to scope first. See [work/17-version-1.md](work/17-version-1.md).
 5. Work package 34: command-line notifications. Step 1 merged; step 2 waits for a decision below. See [work/34-notifications.md](work/34-notifications.md).
@@ -100,4 +100,4 @@ RISC-V: every test is emulated (QEMU); nothing ran on RISC-V hardware.
 
 bonk backup: never run on a real drive; the refusal of a destination located on the saved drive is not checked under Windows. bonk hash: throughput of a release build not measured. --notify on the new commands: not tried on a desktop.
 
-Archives and virtual machine disks: zip archives made by Python zipfile and Info-ZIP only, none above 4 GiB, none made by Windows or macOS; vhd, qcow2 and vmdk files made by qemu-img only, none from Hyper-V, Azure, VirtualBox or VMware; qcow2 subclusters are refused, not read; no QEMU boot of an image taken from any of these formats.
+Archives and virtual machine disks: zip archives made by Python zipfile and Info-ZIP only, none above 4 GiB, none made by Windows or macOS; vhd, vhdx, qcow2 and vmdk files made by qemu-img only, none from Hyper-V, Azure, VirtualBox or VMware; no vhdx with 4 KiB logical sectors; qcow2 subclusters are refused, not read; no QEMU boot of an image taken from any of these formats.

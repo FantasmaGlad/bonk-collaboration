@@ -4,7 +4,7 @@ What was done and learned, newest first. One dated entry per working day, with t
 
 ## 2026-12-07
 
-Package 36, archives and virtual machine disks: bonk write and bonk verify read the image of a zip archive (Bonk 450), and the disk of a vhd (451), qcow2 (452) and vmdk (454) file, by position and without a temporary file; --entry names the image when an archive holds several. Each reader has a fuzz target; the fuzz job now shares 40 minutes between its targets. Checks: 1037 tests, clippy; every output compared by SHA-256 with qemu-img convert -O raw, or with the image put into the archive. Not done: files from Hyper-V or VMware, a QEMU boot of the output.
+Package 36, archives and virtual machine disks: bonk write and bonk verify read the image of a zip archive (Bonk 450), and the disk of a vhd (451), qcow2 (452), vmdk (454) and vhdx (455) file, by position and without a temporary file; --entry names the image when an archive holds several. Each reader has a fuzz target; the fuzz job now shares 40 minutes between its targets. Checks: 1043 tests, clippy; every output compared by SHA-256 with qemu-img convert -O raw, or with the image put into the archive. Not done: files from Hyper-V or VMware, a QEMU boot of the output.
 
 Package 17: bonk hash (Bonk 443) gives SHA-256, SHA-512, SHA-1 and MD5 in one read; MD5 and SHA-1 are never used to verify. bonk backup (Bonk 448) copies a whole drive to a raw image file, drive opened read only and never unmounted, file never overwritten, read back against the SHA-256 of the bytes read; new error code E4006. Not done: a real drive.
 

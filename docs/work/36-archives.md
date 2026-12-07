@@ -1,6 +1,6 @@
 # Work package 36: archives and virtual machine disks
 
-Status: in progress; zip, vhd, qcow2 and vmdk done, vhdx next.
+Status: in progress; zip, vhd, qcow2, vmdk and vhdx done, bzip2 next.
 Branches: one per format.
 Started: 2026-12-07.
 
@@ -28,6 +28,8 @@ qcow2 versions 2 and 3 are read through the L1 and L2 tables, with deflate and z
 
 vmdk: a sparse extent in one file, monolithicSparse or streamOptimized, read through its grain directory and tables, compressed grains included; the directory is taken from the footer when the header points there. Refused: a text descriptor alone, several extents, a parent disk.
 
+vhdx, fixed or dynamic: the current header is the valid copy with the highest sequence number, a damaged copy of a header or of the region table is skipped (CRC-32C); the block table is read with its sector bitmap entries skipped, absent blocks as zeros. Refused: a disk that was not closed, whose log waits to be replayed; a differencing disk; a required region or metadata item that is not known.
+
 Refusals carry E3002. --entry on an image that is not an archive is a usage error.
 
 ## Steps
@@ -36,7 +38,7 @@ Refusals carry E3002. --entry on an image that is not an archive is a usage erro
 2. vhd, fixed and dynamic (Bonk 451). Done, P2.
 3. qcow2 (Bonk 452). Done, P2.
 4. vmdk (Bonk 454). Done, P2.
-5. vhdx.
+5. vhdx (Bonk 455). Done, P2.
 6. bzip2.
 7. 7z, LZMA and LZMA2 only.
 
@@ -44,4 +46,6 @@ Refusals carry E3002. --entry on an image that is not an archive is a usage erro
 
 2026-12-07: steps 1 to 4 merged, each with a fuzz target (P1). Outputs compared by SHA-256: zip archives from Python zipfile (deflate, stored, forced ZIP64) and Info-ZIP (with data descriptor; encrypted, refused) against the image put in; four vhd, ten qcow2 and three vmdk files from qemu-img 11.0.3 against qemu-img convert -O raw. 1037 tests. The fuzz job shares 40 minutes between its targets instead of five minutes each.
 
-Not done: an archive above 4 GiB; files made by Windows, macOS, Hyper-V, Azure, VirtualBox or VMware; the vmdk layout was checked on qemu-img files, not against VMware's specification; a QEMU boot of an output (P3). The window and Android have no entry choice.
+2026-12-07: step 5 merged with its fuzz target. Six vhdx files from qemu-img (dynamic and fixed, blocks of 1, 8 and 32 MiB, 512-byte sectors) against qemu-img convert -O raw. 1043 tests. A block address that overflowed is now an error, with its test.
+
+Not done: an archive above 4 GiB; a vhdx with 4 KiB logical sectors; files made by Windows, macOS, Hyper-V, Azure, VirtualBox or VMware; the vmdk layout was checked on qemu-img files, not against VMware's specification; a QEMU boot of an output (P3). The window and Android have no entry choice.

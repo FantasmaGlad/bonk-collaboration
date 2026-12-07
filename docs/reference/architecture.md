@@ -20,7 +20,7 @@ bonk-gui and bonk-android both build on bonk-ui, which holds screen state and ru
 
 1. With --image, the signed catalog gives the address and the checksum.
 2. An address is downloaded into the cache, after the target and the confirmation are checked.
-3. The write job opens the image once, through its reader when it is compressed, inside a zip archive or a virtual machine disk (vhd, qcow2, vmdk), analyzes it, chooses the route (raw, Windows extraction, hybrid, or a refusal that names the alternative), and checks the checksum.
+3. The write job opens the image once, through its reader when it is compressed, inside a zip archive or a virtual machine disk (vhd, vhdx, qcow2, vmdk), analyzes it, chooses the route (raw, Windows extraction, hybrid, or a refusal that names the alternative), and checks the checksum.
 4. The target is opened with the right elevation (UDisks2, UAC helper, authopen), unmounted, its identity checked again.
 5. Write in 4 MiB blocks, flushed every 16 MiB so the progress follows the drive and not the system cache, read back with the cache dropped, GPT repair, read the table again.
 
