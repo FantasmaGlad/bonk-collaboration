@@ -112,7 +112,7 @@ D-112 DVD-only ISOs: vault for AlmaLinux and Rocky Linux, hybrid write for NixOS
 
 D-117 Every image has a proved route or a refusal that names the alternative; hybrid extended to proved x86_64 ISOs, UEFI only stated in the note. BIOS for DVD-only ISOs: the BIOS vault first, a second stage only on a measured need.
 
-D-144 Archives and compressions: Bonk reads any wrapper that carries a single bootable image, as a stream, without a temporary file: gzip, xz and zstd; zip from the next release; 7z, lzma, lzip, bzip2 and tar planned, one module per format, bzip2 decoder written in Bonk. An image in a format published Bonk cannot read is served only in v3.
+D-144 Archives and compressions: Bonk reads any wrapper that carries a single bootable image, as a stream, without a temporary file: gzip, xz, zstd and zip; 7z, lzma, lzip, bzip2 and tar planned, one module per format, bzip2 decoder written in Bonk. An image in a format published Bonk cannot read is served only in v3.
 
 ## Vault
 

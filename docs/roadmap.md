@@ -6,27 +6,18 @@ The one plan of the work ahead, for every repository, in the order it runs. Each
 
 | Rank | Subject | Next step |
 | :--- | :--- | :--- |
-| 1 | [Next release](#next-release) | command reference of the website, then the release |
-| 2 | [More images in the catalog](#more-images-in-the-catalog) | independents, BSD, Arch, openSUSE, Windows |
-| 3 | [Catalog key delegation](#catalog-key-delegation) | chain check in Bonk |
-| 4 | [Every image covered](#every-image-covered) | i686 ISOs, then more vault families |
-| 5 | [Archives and virtual machine disks](#archives-and-virtual-machine-disks) | bzip2, then 7z |
-| 6 | [Command-line progress and notifications](#command-line-progress-and-notifications) | setting applied by default |
-| 7 | [Version 1 features](#version-1-features) | bonk clone |
-| 8 | [One rule, one source](#one-rule-one-source) | vocabularies served by the catalog |
-| 9 | [RISC-V](#risc-v) | GRUB riscv64-efi in the catalog |
-| 10 | [User guide](#user-guide) to [Bonk UEFI loader](#bonk-uefi-loader) | in the order of this page |
-| 11 | [Vault Secure Boot](#vault-secure-boot) | after the Bonk UEFI loader |
-| 12 | [FreeBSD host](#freebsd-host) | entry among the hosts |
-| 13 | [Chromebook window](#chromebook-window), [macOS descriptor](#macos-descriptor), [command line on rooted Android](#command-line-on-rooted-android) | on dedicated hardware |
-
-## Next release
-
-The first release built from the single table of release targets, with the Arch Linux ARM and RISC-V packages and everything merged since 0.1.10 (see [status.md](status.md)).
-
-Before the tag: the website's command reference describes bonk hash, bonk backup, --notify, --entry and the archive and disk formats.
-
-After the tag: install tests for aarch64 and riscv64 in the package repository, the Arch Linux ARM and RISC-V download entries of the website and the READMEs checked against the published files, the release page of this documentation, and the hardware checklist of [hardware-tests.md](hardware-tests.md).
+| 1 | [More images in the catalog](#more-images-in-the-catalog) | independents, BSD, Arch, openSUSE, Windows |
+| 2 | [Catalog key delegation](#catalog-key-delegation) | chain check in Bonk |
+| 3 | [Every image covered](#every-image-covered) | i686 ISOs, then more vault families |
+| 4 | [Archives and virtual machine disks](#archives-and-virtual-machine-disks) | bzip2, then 7z |
+| 5 | [Command-line progress and notifications](#command-line-progress-and-notifications) | setting applied by default |
+| 6 | [Version 1 features](#version-1-features) | bonk clone |
+| 7 | [One rule, one source](#one-rule-one-source) | vocabularies served by the catalog |
+| 8 | [RISC-V](#risc-v) | GRUB riscv64-efi in the catalog |
+| 9 | [User guide](#user-guide) to [Bonk UEFI loader](#bonk-uefi-loader) | in the order of this page |
+| 10 | [Vault Secure Boot](#vault-secure-boot) | after the Bonk UEFI loader |
+| 11 | [FreeBSD host](#freebsd-host) | entry among the hosts |
+| 12 | [Chromebook window](#chromebook-window), [macOS descriptor](#macos-descriptor), [command line on rooted Android](#command-line-on-rooted-android) | on dedicated hardware |
 
 ## More images in the catalog
 
@@ -116,7 +107,7 @@ RISC-V 64 as a host and as a vault target. Windows, BIOS and Android on RISC-V a
 
 Merged: bonk, with the window in software rendering, and bonk-cli built for Linux riscv64 (glibc 2.27, and a static musl bonk-cli); deb and rpm packages; repositories and install.sh that derive the architecture from the packages; the website entry, shown once a release carries the files; riscv64 ISOs recognized by the vault. Ubuntu 26.04.1 riscv64 boots from the vault to its installer under QEMU 10 with the RVA23 profile.
 
-Steps ahead: the next release publishes the files; GRUB riscv64-efi published by the catalog; the QEMU bench for riscv64; Ubuntu riscv64 images in the catalog. RISC-V is validated under emulation and joins the validated platforms after a run on RISC-V hardware.
+Published since 0.1.11. Steps ahead: install tests for riscv64 and Arch Linux ARM in the package repository; GRUB riscv64-efi published by the catalog; the QEMU bench for riscv64; Ubuntu riscv64 images in the catalog. RISC-V is validated under emulation and joins the validated platforms after a run on RISC-V hardware.
 
 To decide: publishing GRUB riscv64-efi changes the build identifier, so every vault is offered an update; publish after the emulated proof, or after the hardware run.
 
