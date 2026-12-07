@@ -12,8 +12,8 @@ Release notes: English, for the people who use Bonk. What changes for them, in s
 4. Check the draft: same file list as the previous release apart from the version; attestations with gh attestation verify.
 5. Write the release notes from the pull requests merged since the previous tag. Never a generic text.
 6. Publishing starts the distribution workflow: Scoop, Homebrew, AUR and winget manifests attached, then the signed copy on GitLab.
-7. Package repositories, the tap and the site follow within the hour.
-8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the site's version and links, the GitLab release and its signature.
+7. Package repositories, the tap, the Gentoo overlay and the site follow within the hour.
+8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the overlay ebuilds, the site's version and links, the GitLab release and its signature.
 
 GitHub releases and tags are never deleted: they tie each version to its source, attestations and download counts.
 

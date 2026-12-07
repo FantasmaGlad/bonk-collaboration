@@ -30,4 +30,4 @@ Error codes Exxxx go by hundreds: 0 usage, 1 disks, 2 safety, 3 image, 4 write, 
 
 ## Outside the Bonk repository
 
-bonk-catalog publishes the signed manifest; bonk-packages, homebrew-bonk, BonkWeb and bonk-security serve packages and pages. See [repositories.md](../repositories.md).
+bonk-catalog publishes the signed manifest; bonk-packages, homebrew-bonk, bonk-overlay, BonkWeb and bonk-security serve packages and pages. See [repositories.md](../repositories.md).

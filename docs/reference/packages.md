@@ -8,14 +8,15 @@
 | bonk-packages | stateless scripts, rebuilt from the two latest releases | packages.bonk-os.app |
 | bonk-catalog | image sources, logos, generator, public keys | catalog.bonk-os.app |
 | homebrew-bonk | formulas for bonk and bonk-cli | tap fantasmaglad/bonk |
+| bonk-overlay | ebuilds bonk-bin, bonk-cli-bin and the live bonk | Portage repository bonk |
 
 ## Published tree
 
 | Path | For |
 | :--- | :--- |
 | debian/ | APT, amd64, arm64, i386 and riscv64, signed InRelease |
-| rpm/ and rpm/bonk.repo | DNF and zypper, x86_64, aarch64 and riscv64 |
-| arch/x86_64, arch/aarch64 | pacman |
+| rpm/ and rpm/bonk.repo | DNF and zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
+| arch/x86_64, arch/aarch64, arch/pentium4 | pacman |
 | termux/ | pkg under Termux, aarch64 and x86_64 |
 | scoop/bonk.json | Scoop |
 | download/ | stable address of each file of the latest release |

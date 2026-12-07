@@ -2,7 +2,7 @@
 
 Last update: 2026-12-07.
 
-Bonk 0.1.11 was released on 2026-12-07. Packages, the Homebrew tap and the GitLab copy follow it; SHA256SUMS is signed and the build is attested. See [releases/0.1.11.md](releases/0.1.11.md).
+Bonk 0.1.12 was released on 2026-12-07. Packages, the Homebrew tap, the Gentoo overlay and the GitLab copy follow it; SHA256SUMS is signed and the build is attested. See [releases/0.1.12.md](releases/0.1.12.md).
 
 The work ahead and its order are on [roadmap.md](roadmap.md).
 
@@ -20,17 +20,17 @@ Every published platform is tested and validated on real hardware, in addition t
 
 ## Online
 
-The latest release is v0.1.11, on GitHub and on GitLab, which keeps the latest two. GitHub releases and tags are never deleted.
+The latest release is v0.1.12, on GitHub and on GitLab, which keeps the latest two. GitHub releases and tags are never deleted.
 
 Downloads are counted each day as described in [reference/downloads.md](reference/downloads.md); the current total is at [bonk-os.app/api/downloads.json](https://bonk-os.app/api/downloads.json).
 
 Catalog: 135 systems, 692 images, 244 of them with a vault family; 16 vault families at the tag of the latest release; GRUB 2.14 for the vault.
 
-Channels: the package repositories and the Homebrew tap follow each release, see [reference/packages.md](reference/packages.md). The winget package is under review at microsoft/winget-pkgs.
+Channels: the package repositories, the Homebrew tap and the Gentoo overlay follow each release, see [reference/packages.md](reference/packages.md). The winget package is under review at microsoft/winget-pkgs.
 
 ## CI
 
-Dependabot runs in all seven repositories. Pull requests to Bonk need quality (Linux), CodeQL (Rust) and zizmor. QEMU boots run on 34 jobs for each release: Windows, Linux in BIOS, UEFI and Secure Boot, and the vault. Windows Defender scans the Windows files of each published release on x86_64 and ARM64 and runs the programs under real-time protection; a detection fails the run.
+Dependabot runs in all eight repositories. Pull requests to Bonk need quality (Linux), CodeQL (Rust) and zizmor. QEMU boots run on 34 jobs for each release: Windows, Linux in BIOS, UEFI and Secure Boot, and the vault. Windows Defender scans the Windows files of each published release on x86_64 and ARM64 and runs the programs under real-time protection; a detection fails the run.
 
 ## Known limits
 

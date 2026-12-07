@@ -1,8 +1,8 @@
 # Repositories
 
-Seven public repositories on GitHub, each copied to GitLab by its mirror workflow. GitHub is the source; the GitLab copies have no issues nor merge requests, and a push made there is overwritten.
+Eight public repositories on GitHub, each copied to GitLab by its mirror workflow. GitHub is the source; the GitLab copies have no issues nor merge requests, and a push made there is overwritten.
 
-Every main branch is protected, administrators included: force push and deletion are blocked, and a pull request is required except on homebrew-bonk, where a bot pushes the formulas. Each repository runs zizmor and actionlint on its workflows, and Dependabot every Monday with a seven-day cooldown.
+Every main branch is protected, administrators included: force push and deletion are blocked, and a pull request is required except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds. Each repository runs zizmor and actionlint on its workflows, and Dependabot every Monday with a seven-day cooldown.
 
 ## Bonk
 
@@ -33,6 +33,12 @@ Signed APT, DNF, zypper, pacman and Termux repositories, install scripts and the
 The Homebrew tap: `brew install fantasmaglad/bonk/bonk`.
 
 [github.com/FantasmaGlad/homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk), view-only license. Formulas are taken from the latest release every hour.
+
+## bonk-overlay
+
+The Gentoo overlay: `emerge sys-apps/bonk-bin`.
+
+[github.com/FantasmaGlad/bonk-overlay](https://github.com/FantasmaGlad/bonk-overlay), view-only license. The ebuilds of bonk-bin and bonk-cli-bin are taken from the latest release every hour and installed in a Gentoo container before they are published; the live ebuild builds the main branch.
 
 ## bonk-security
 
