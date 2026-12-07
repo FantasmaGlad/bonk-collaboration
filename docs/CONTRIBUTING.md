@@ -10,7 +10,7 @@ Write plain English in short sentences and short sections, with no bold in runni
 
 One fact lives in one file; the others link to it. The [documentation map](./) says which file holds what.
 
-A new page gets its line in [SUMMARY.md](../SUMMARY.md), or the site build fails. Link to a folder, not to its README.md.
+A new page gets its line in [site/pages.txt](../site/pages.txt), or the site build fails. Link to a folder, not to its README.md.
 
 A decision gets one line in [decisions.md](decisions.md): its number, the rule, the reason and the date. The discussion stays in its issue.
 
