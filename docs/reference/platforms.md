@@ -16,7 +16,7 @@ No build uses target-cpu=native nor AVX2.
 
 | Host | Builds | Floor |
 | :--- | :--- | :--- |
-| Linux | x86_64, aarch64, i686 (glibc), musl; riscv64 from the next release | glibc 2.17; 2.27 on riscv64 |
+| Linux | x86_64, aarch64, i686, riscv64 (glibc), musl | glibc 2.17; 2.27 on riscv64 |
 | Windows | x86_64, ARM64, x86 | Windows 10 |
 | macOS | ARM64, Intel, universal .dmg | macOS 12 |
 | Android | ARM64, x86_64 APK; Termux | Android 8 |
