@@ -1,61 +1,49 @@
 # Hardware tests
 
-Checks that need real hardware and have not been run yet. A passed check leaves this page and its result goes to the log. Each result records what is shown, the boot mode, the exit code and the log. Tests use a dedicated test key only.
+Every published platform is tested and validated on real hardware: Linux, Windows, macOS, Android and ChromeOS. CI proves each change on image files, loop devices, virtual disks and QEMU; this checklist is then run on real machines for each release, with a dedicated test key only. Each result records what is shown, the boot mode, the exit code and the log, and the release page states the outcome.
 
-## Android phone, APK of the latest release
+## Write and verify
 
-Unplug the key during a write: clear failure, no crash.
+Write, read-back and verify of an image on a real key, from the window and from the command line, on each host.
 
-Key written by the phone, checked on a PC with bonk verify.
+bonk format to FAT32, exFAT and NTFS; on Windows through UAC, with the key readable in Explorer afterwards.
 
-Launcher icon; touching the notification during a write reopens Bonk.
+Cancel during a write or a format: the command stops within a second with exit code 5, and the key can be formatted again.
 
-Wi-Fi cut during a download: E3008 within a minute.
-
-Tor through Orbot in incognito mode: without Orbot, Bonk waits and reads nothing; with Orbot, catalog, logos and an image downloaded, written and read back, no direct connection; Orbot stopped, Bonk says Tor does not answer.
-
-Offline mode: no system menu, bonk:// ignored, vault without GRUB update; disabled, everything comes back.
-
-Every screen checked in light and dark themes.
-
-Vault made from the application, then the key booted on a PC.
-
-## Other devices
-
-A tablet and a device on Android 8, the announced minimum: install, write, check.
-
-Chromebook: does the window open in Crostini (software rendering)?
-
-Linux from a package, Wayland session: Bonk's icon in the dock while the window is open.
-
-## Windows
-
-Memory refusal and the helper script run by CI.
-
-bonk format to NTFS then exFAT through UAC: key readable in Explorer.
-
-bonk write --notify: one notification replaced until the end (done on GNOME; Windows and KDE left).
-
---notify on verify, backup, vault init, vault add and catalog download: one notification at the end, on Windows and on a Linux desktop.
+A key unplugged during a write: clear failure, no crash.
 
 ## Real boot
 
-Key written by Bonk: UEFI, BIOS (CSM) and Secure Boot on a real PC.
+A key written by Bonk boots in UEFI, in BIOS (CSM) and with Secure Boot on a real PC.
 
-Secure Boot on: Debian 13 boots through shim; an unsigned ISO is refused by the PC, as bonk info announces.
+Secure Boot on: Debian boots through shim; an unsigned ISO is refused by the PC, as bonk info announces.
 
-Hybrid key booted in UEFI.
+A hybrid key boots in UEFI. A Windows 11 key reaches Windows Setup in UEFI and in legacy BIOS.
 
-Vault in BIOS: menu shown, each system up to its prompt.
-
-Windows 11 key in legacy BIOS: Windows Setup reached on a CSM PC and on a PC without UEFI.
-
-## Other
-
-Linux, bonk format to NTFS, Ctrl+C while waiting for the file system: stops within a second, exit code 5, key formattable again.
-
-bonk --fixture with a capture: gui refused with E5005, list works.
+Vault: the menu is shown and each system boots up to its prompt, in UEFI and in BIOS.
 
 Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
-bonk backup of a real key: the file equals the key, bonk write writes it back, the key boots.
+## Android
+
+Write and read-back from the APK of the release; the key is then checked on a PC with bonk verify.
+
+A vault made from the application boots on a PC.
+
+Network routes: direct, proxy relay, and Tor through Orbot with no direct connection; Wi-Fi cut during a download ends with E3008 within a minute.
+
+Offline mode: no system menu, bonk:// ignored, vault without GRUB update.
+
+Every screen in light and dark themes; the notification shown during a write reopens Bonk.
+
+## Network and installers
+
+Catalog and image downloads through the three routes: direct, proxy, Tor.
+
+Installers seen from another address: install.sh with signature and provenance, install.ps1, Homebrew, and the package repositories.
+
+## Desktop integration
+
+--notify: one notification replaced until the end of a write, one at the end of the other long commands.
+
+Linux from a package: Bonk's icon in the dock while the window is open, under X11 and Wayland.

@@ -4,7 +4,7 @@ Changes go through pull requests to main; a change of substance is proposed in a
 
 One subject per pull request, on a branch named type/short-topic.
 
-Commit messages read type(scope): what changed, with the type that fits the change. The scope is the file or folder: status, roadmap, decisions, log, procedures, reference, work.
+Commit messages read type(scope): what changed, with the type that fits the change. The scope is the file or folder: status, roadmap, decisions, procedures, reference.
 
 Write plain English in short sentences and short sections, with no bold in running text and no decoration.
 

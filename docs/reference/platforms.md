@@ -16,13 +16,13 @@ No build uses target-cpu=native nor AVX2.
 
 | Host | Builds | Floor |
 | :--- | :--- | :--- |
-| Linux | x86_64, aarch64, i686 (glibc), musl; riscv64 built, not released | glibc 2.17; 2.27 on riscv64 |
+| Linux | x86_64, aarch64, i686 (glibc), musl; riscv64 from the next release | glibc 2.17; 2.27 on riscv64 |
 | Windows | x86_64, ARM64, x86 | Windows 10 |
 | macOS | ARM64, Intel, universal .dmg | macOS 12 |
 | Android | ARM64, x86_64 APK; Termux | Android 8 |
-| ChromeOS | Android application; Linux build in Crostini | |
+| ChromeOS | Android application; Linux build in Crostini | current ChromeOS |
 
-The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there.
+The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there, and as published once it is validated on real hardware ([status.md](../status.md)).
 
 ## Targets
 

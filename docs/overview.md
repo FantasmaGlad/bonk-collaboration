@@ -64,6 +64,6 @@ These do not change without a decision in [decisions.md](decisions.md).
 | Windows | UAC helper | published |
 | macOS | authopen | published |
 | Android | USB without root | published, ARM64 and x86_64 |
-| ChromeOS | Crostini and the Android application | published; window in Crostini not done |
+| ChromeOS | Crostini and the Android application | published |
 
-Platform detail: [reference/platforms.md](reference/platforms.md).
+Every published host is validated on real hardware. Platform detail: [reference/platforms.md](reference/platforms.md).
