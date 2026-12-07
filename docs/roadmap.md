@@ -107,7 +107,7 @@ RISC-V 64 as a host and as a vault target. Windows, BIOS and Android on RISC-V a
 
 Merged: bonk, with the window in software rendering, and bonk-cli built for Linux riscv64 (glibc 2.27, and a static musl bonk-cli); deb and rpm packages; repositories and install.sh that derive the architecture from the packages; the website entry, shown once a release carries the files; riscv64 ISOs recognized by the vault. Ubuntu 26.04.1 riscv64 boots from the vault to its installer under QEMU 10 with the RVA23 profile.
 
-Published since 0.1.11. Steps ahead: install tests for riscv64 and Arch Linux ARM in the package repository; GRUB riscv64-efi published by the catalog; the QEMU bench for riscv64; Ubuntu riscv64 images in the catalog. RISC-V is validated under emulation and joins the validated platforms after a run on RISC-V hardware.
+Published since 0.1.11, and installed from the package repositories at each publication. Steps ahead: GRUB riscv64-efi published by the catalog; the QEMU bench for riscv64; Ubuntu riscv64 images in the catalog. RISC-V is validated under emulation and joins the validated platforms after a run on RISC-V hardware.
 
 To decide: publishing GRUB riscv64-efi changes the build identifier, so every vault is offered an update; publish after the emulated proof, or after the hardware run.
 
