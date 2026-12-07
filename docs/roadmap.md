@@ -14,7 +14,7 @@ Order: 42, 36, 11, 17 and 34 in progress, then 41 (key delegation), 40, 29, then
 | [29](#29-catalog-open-to-all) | Catalog open to all | in progress |
 | [34](#34-command-line-progress-and-notifications) | Command-line progress and notifications | in progress, step 2 |
 | [35](#35-optical-disc-burning) | Optical disc burning | planned, needs a burner |
-| [36](#36-archives-and-virtual-machine-disks) | Archives and virtual machine disks | in progress, vhdx next |
+| [36](#36-archives-and-virtual-machine-disks) | Archives and virtual machine disks | in progress, bzip2 next |
 | [37](#37-vault-secure-boot-postponed) | Vault Secure Boot | postponed after 20 |
 | [38](#38-mac) | Mac | planned, needs an Intel Mac |
 | [39](#39-portable-drives) | Portable drives | planned |
@@ -55,7 +55,7 @@ Burn CD and DVD for systems only a disc boots and DVD-only images: xorriso on Li
 
 ## 36. Archives and virtual machine disks
 
-Write an image delivered inside an archive or a virtual machine disk, without converting it first: zip, 7z, bzip2, vhd, vhdx, qcow2, vmdk. One module per format, recognized by its signature, each fuzzed. Done: zip, vhd, qcow2, vmdk. Left: vhdx, bzip2, 7z, and a QEMU boot of an image taken from each format. Plan: [work/36-archives.md](work/36-archives.md).
+Write an image delivered inside an archive or a virtual machine disk, without converting it first: zip, 7z, bzip2, vhd, vhdx, qcow2, vmdk. One module per format, recognized by its signature, each fuzzed. Done: zip, vhd, qcow2, vmdk, vhdx. Left: bzip2, 7z, and a QEMU boot of an image taken from each format. Plan: [work/36-archives.md](work/36-archives.md).
 
 ## 37. Vault Secure Boot (postponed)
 
