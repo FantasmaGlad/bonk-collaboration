@@ -26,6 +26,8 @@ Each step names the proof it reaches, and a lower level never stands in for a hi
 
 Anything that writes a boot sector, a partition table or a signature needs P3 before merge and P4 before it is announced as supported.
 
+A pull request description says what changed, how it was checked, and what remains or blocks.
+
 ## Code hygiene
 
 Small functions: about 50 lines at most, one responsibility each. Split to lower complexity (nesting, local variables, mixed levels of abstraction), never to reach a line count. A flat exhaustive match or a straight sequence that already delegates each step may be longer. A long test becomes a table of cases.
@@ -40,7 +42,7 @@ Data drives. Lists, choices, filters and labels that depend on content come from
 
 No dead code: no unused function, module, style, script or dependency, and no versioned duplicate (v1, v2, legacy, old, new). The pull request that replaces code removes the old code. A name that designates an outside format or standard is fine.
 
-A touched file or function that breaks these rules is split in the same pull request, or recorded as debt in docs/status.md if the split is out of scope.
+A touched file or function that breaks these rules is split in the same pull request, or recorded in an issue if the split is out of scope.
 
 ## Comments
 
@@ -50,9 +52,9 @@ Not allowed: paraphrase of the code, descriptive file headers, banners or separa
 
 ## Engineering
 
-No claim without proof. A diagnosis rests on facts anyone can check: logs, source code, real requests, command output, official documentation. Say what is verified, what is deduced and what is assumed. Versions, platform APIs and vendor policies change: check them at the source.
+A diagnosis rests on facts anyone can check: logs, source code, command output, official documentation.
 
-Fix the root cause. No patch that hides an error: no silent catch, no unwrap or ignore to quiet the compiler, no disabled test. When the real fix is out of scope, make the minimal fix and record the root cause as debt in docs/status.md.
+Fix the root cause. No patch that hides an error: no silent catch, no unwrap or ignore to quiet the compiler, no disabled test. When the real fix is out of scope, make the minimal fix and record the root cause in an issue.
 
 Readable, decoupled, strongly typed code. Simplicity before generality: no abstraction without two real uses. As few third-party libraries and tools as possible; every new dependency is justified in the pull request (need, alternatives, maintenance, license, weight).
 
@@ -66,20 +68,6 @@ Bonk runs on Linux, Windows, macOS, Android and ChromeOS. Any change that touche
 
 No secret in code, commits, logs or documentation: keys, tokens, passwords, certificates, real environment files. Secrets come from environment variables or a dedicated store; a versioned example file shows their names. Read the staged diff before every commit.
 
-No destructive or irreversible action without explicit agreement in its issue or pull request: deleting data, writing to a real disk or device, force pushing main, rewriting published history, an irreversible migration, publishing a release. Prefer the reversible or simulated way: image files, virtual devices, dry runs. Tests never use real data or real devices.
+Tests never use real data or real devices.
 
 Report a vulnerability privately, as described in SECURITY.md, never in a public issue.
-
-## Scope and decisions
-
-A decision that is costly to undo is agreed in an issue before the work starts: architecture, a major dependency, a data format, a public API, a deletion, a write to real hardware. What is clear and reversible is done directly. A change stays in scope; improvements noticed along the way go to docs/roadmap.md. Anything that changes the plan is raised at once: a major bug, a wrong assumption, an underestimated cost, a legal or license constraint.
-
-A requirement that is ambiguous, contradictory or impossible as written is raised in docs/roadmap.md, under its package, with the options and their cost. It is never settled silently.
-
-A piece of work starts with a goal, checkable completion criteria, what is out of scope, and a plan in steps that each ship on their own. Ship vertically: a step works end to end, tested, before the scope grows.
-
-A pull request description says what changed, how it was checked, and what remains or blocks.
-
-## Keeping this documentation current
-
-Work is finished only when its documentation is: its package in docs/roadmap.md says what is merged, what is ahead and what waits for a decision; docs/status.md is current; a structural decision has its line in docs/decisions.md; a release has its page with the checks run.

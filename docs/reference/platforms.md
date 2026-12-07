@@ -26,12 +26,6 @@ The command line is the common base on every host; the window is added where it 
 
 ## Targets
 
-x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 in UEFI once the catalog publishes its GRUB (package 11). RISC-V has no Windows and no BIOS.
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 in UEFI once the catalog publishes its GRUB. RISC-V has no Windows and no BIOS.
 
 An architecture is offered for a system only if its publisher ships an official image for it.
-
-Support levels of images: N1 boot checked at each release (Debian, Ubuntu LTS, Fedora, Arch); N2 compatible through raw write; N3 no guarantee.
-
-## Non-functional requirements
-
-Write speed at least 90 percent of dd with 4 MiB blocks; a smooth window during a write; a binary of 25 MB at most; update of Bonk by notification only.

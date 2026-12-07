@@ -1,6 +1,6 @@
 # Decisions
 
-Decisions in force, one line each. Numbers are stable and quoted elsewhere; a gap in the numbers is a decision that was replaced or concerns only private tooling. A new decision takes the next free number and states the rule and its reason. Discussion happens in an issue labeled decision.
+Decisions in force, one line each. Numbers are stable and quoted elsewhere; a missing number is a decision that was replaced. A new decision takes the next free number and states the rule and its reason. Discussion happens in an issue labeled decision.
 
 ## Foundation
 
@@ -112,11 +112,13 @@ D-112 DVD-only ISOs: vault for AlmaLinux and Rocky Linux, hybrid write for NixOS
 
 D-117 Every image has a proved route or a refusal that names the alternative; hybrid extended to proved x86_64 ISOs, UEFI only stated in the note. BIOS for DVD-only ISOs: the BIOS vault first, a second stage only on a measured need.
 
+D-144 Archives and compressions: Bonk reads any wrapper that carries a single bootable image, as a stream, without a temporary file: gzip, xz and zstd; zip from the next release; 7z, lzma, lzip, bzip2 and tar planned, one module per format, bzip2 decoder written in Bonk. An image in a format published Bonk cannot read is served only in v3.
+
 ## Vault
 
 D-06 The vault boots with Secure Boot disabled; no third-party shim.
 
-D-76 GRUB 2 built by CI from source, as separate files; later a UEFI loader in Rust (package 20).
+D-76 GRUB 2 built by CI from source, as separate files; later a UEFI loader in Rust.
 
 D-77 exFAT partition written by Bonk.
 
@@ -124,11 +126,11 @@ D-81 MBR by default, exFAT first, ESP at the end; GPT with --table gpt.
 
 D-82 GRUB checked by its GPG signature, published by the signed catalog, weekly watch.
 
-D-83 One GRUB per architecture, menu filtered by grub_cpu; Bonk ships for Linux RISC-V 64.
+D-83 One GRUB per architecture, menu filtered by grub_cpu; Bonk is built for Linux RISC-V 64.
 
 D-85 Ubuntu: Bonk's iso-scan script injected into the initrd (casper does not read exFAT); to review at each casper version.
 
-D-92 No arm64 CI job (no KVM runner): aarch64 QEMU boot run locally before a release that touches the vault.
+D-92 The aarch64 vault boot is checked under QEMU before a release that touches the vault.
 
 D-110 Vault Secure Boot postponed. When it comes: Bonk's loader signed by its own key, which starts each ISO's signed chain; key kept offline; reproducible loader built and attested by CI, signed offline, signature and identity checked again by CI before publishing; no online key.
 
@@ -146,33 +148,11 @@ D-127 Windows installs with a solid install.esd above 4 GiB are removed from the
 
 D-128 A vault family that needs new Bonk code is served only after the release that carries that code.
 
-D-129 Independence from GitHub: every repository and every Bonk release copied to gitlab.com; each release there carries SHA256SUMS signed by a dedicated release key, checkable without GitHub. GitHub stays the source.
-
-D-130 Install scripts check SHA256SUMS against the release key signature when gpg is present, and the Sigstore attestation through gh or cosign; a missing tool gives a warning that says what is still checked, never a silent failure.
-
 D-131 Vault family paths may hold one wildcard in the file name, for a kernel named by its version; it must match exactly one file.
-
-D-132 Downloads counted without telemetry, one total: GitHub release files and the packages served by packages.bonk-os.app through the Cloudflare proxy without cache; daily count in bonk-packages, the only source of the site's badge and of api/downloads.json. GitHub releases are never deleted.
-
-D-133 Catalog keys, one source: trusted-keys.txt in Bonk, read at compile time; the site reads it from Bonk's main at build time.
 
 D-134 Vault GRUB assembled once, in bonk-catalog over a pure GrubInfo in bonk-core; bonk-ops stays without network.
 
-D-137 Catalog hardening: catalog key in a signing job that runs no repository code and receives only catalog.json, in an environment limited to main; package and release keys in their own environments. Data branches: no deletion nor force push. Freshness alarm outside GitHub.
-
 D-138 Vault families served by the catalog are read in Bonk at the tag of the latest release; no copy in bonk-catalog.
-
-D-139 Release name: Bonk X.Y.Z (YYYY-MM-DD), UTC day of the release; tag vX.Y.Z and package versions unchanged.
-
-D-140 Two boot benches, no overlap: Bonk's tests the code before each release, bonk-catalog's proves the published binary and feeds the catalog's boot fields; both take their images from the signed catalog.
-
-D-141 Catalog key delegation: only offline roots in trusted-keys.txt, a 90-day publication key certificate with an alarm 14 days before expiry, the direct root path kept as last resort; older Bonk served by the current key for three months after the delegation release, then cut; the site checks the chain too.
-
-D-142 Images from the 2026-11-27 survey: betas in a v3 catalog next to an unchanged v2, beta channel added to Bonk by a release; one source expands into variants; latest version per edition and architecture, plus lts and archive the publisher serves; mirrors only when the publisher names them. Replaces D-88 (v2 only).
-
-D-143 Virtual machine and container images are never in the catalog nor written: they are not bootable media, or are made for a hypervisor and boot badly on a real PC, while the publisher almost always serves a raw image for hardware.
-
-D-144 Archives and compressions: Bonk reads any wrapper that carries a single bootable image, as a stream, without a temporary file: gzip, xz, zstd already; zip, 7z, lzma, lzip, bzip2 and tar to add, one module per format, bzip2 decoder written in Bonk. An image in a format published Bonk cannot read is served only in v3.
 
 ## Platforms and distribution
 
@@ -210,6 +190,14 @@ D-111 Portable drives as an option: Windows To Go and Linux with persistence.
 
 D-123 macOS: the .dmg carries only the graphical application; the bonk command comes from Homebrew or the install script.
 
+D-129 Independence from GitHub: every repository and every Bonk release copied to gitlab.com; each release there carries SHA256SUMS signed by a dedicated release key, checkable without GitHub. GitHub stays the source.
+
+D-130 Install scripts check SHA256SUMS against the release key signature when gpg is present, and the Sigstore attestation through gh or cosign; a missing tool gives a warning that says what is still checked, never a silent failure.
+
+D-132 Downloads counted without telemetry, one total: GitHub release files and the packages served by packages.bonk-os.app through the Cloudflare proxy without cache; daily count in bonk-packages, the only source of the site's badge and of api/downloads.json. GitHub releases are never deleted.
+
+D-139 Release name: Bonk X.Y.Z (YYYY-MM-DD), UTC day of the release; tag vX.Y.Z and package versions unchanged.
+
 ## Interface
 
 D-26 Outlines at 21:1, selection by a thicker outline, palette shared with the site.
@@ -228,6 +216,8 @@ D-103 Incognito through a Tor client already running; an unreachable Tor never f
 
 D-104 Incognito at startup only with a Tor that answers; --no-verify never in the window.
 
+D-106 File drop under Wayland waits for Iced on winit 0.31.
+
 D-146 bonk-net alone owns the network route: proxy, Tor and HTTP client. socks5h:// and http:// accepted with credentials; socks5://, socks4:// and socks4a:// refused, since they resolve names on the machine or carry no credentials. Incognito comes first and excludes the saved proxy. HTTPS_PROXY and ALL_PROXY ignored: only the proxy setting or BONK_PROXY decides. Configuration file readable by its owner only; password masked in every output; an unreachable proxy is an error, never a direct connection.
 
 D-147 A proxy password never goes in a process argument, only on standard input (bonk config set with no value). bonk-net builds the address from three fields: address, user, password; credentials of 255 bytes at most (RFC 1929). Secrets are wiped on drop; the configuration is written under an exclusive lock; the connection test is bonk network check. A window started with --proxy is refused; an invalid proxy setting opens the window with the network closed.
@@ -235,8 +225,6 @@ D-147 A proxy password never goes in a process argument, only on standard input 
 D-148 https:// proxies accepted: CONNECT inside TLS, the proxy certificate checked like a site's; credentials, destination and CONNECT line never in clear. A proxy without TLS or with an untrusted certificate gives E3010, never a direct connection. The window splits a pasted address with credentials into the three fields and corrects socks5:// to socks5h:// with a notice; an unsaved address is tested through BONK_PROXY in the child process environment, never as an argument.
 
 D-149 Android network through bonk-net: catalog, logos and images, with the schemes, errors and no-direct rule of the desktop; the proxy setting lives in the application's private configuration, backups off. Certificates are checked without network requests on every target, by webpki against the system roots; online revocation is dropped, since the platform verifier asked OCSP and CRL servers directly, outside the proxy and Tor. Content integrity rests on the catalog signature and each image's hash. Android refuses cleartext traffic. Proxy pause: the address is kept, the route goes direct and shows the proxy as paused; --proxy and BONK_PROXY still apply.
-
-D-106 File drop under Wayland waits for Iced on winit 0.31.
 
 ## Catalog and sites
 
@@ -263,3 +251,15 @@ D-115 Date and logo read from the publisher; without a published date, out of th
 D-116 READMEs carry no decorative symbol.
 
 D-118 Boot proofs written by bonk-catalog's weekly bench on its proofs data branch, read by publishing; published Bonk, checksum and attestation checked; last successful boot kept, a failure opens an issue.
+
+D-133 Catalog keys, one source: trusted-keys.txt in Bonk, read at compile time; the site reads it from Bonk's main at build time.
+
+D-137 Catalog hardening: catalog key in a signing job that runs no repository code and receives only catalog.json, in an environment limited to main; package and release keys in their own environments. Data branches: no deletion nor force push. Freshness alarm outside GitHub.
+
+D-140 Two boot benches, no overlap: Bonk's tests the code before each release, bonk-catalog's proves the published binary and feeds the catalog's boot fields; both take their images from the signed catalog.
+
+D-141 Catalog key delegation: only offline roots in trusted-keys.txt, a 90-day publication key certificate with an alarm 14 days before expiry, the direct root path kept as last resort; older Bonk served by the current key for three months after the delegation release, then cut; the site checks the chain too.
+
+D-142 More images in the catalog: betas in a v3 catalog next to an unchanged v2, beta channel added to Bonk by a release; one source expands into variants; latest version per edition and architecture, plus lts and archive the publisher serves; mirrors only when the publisher names them.
+
+D-143 Virtual machine and container images are never in the catalog: they are not bootable media, or are made for a hypervisor and boot badly on a real PC, while the publisher almost always serves a raw image for hardware.

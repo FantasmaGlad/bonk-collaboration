@@ -17,4 +17,4 @@ bonk write --simulate drive.img \
   --image IMAGE_ID --size BYTES --yes
 ```
 
-A new image enters without a boot proof; the weekly bench proves one image per family and type.
+The weekly bench boots one image per family and type.
