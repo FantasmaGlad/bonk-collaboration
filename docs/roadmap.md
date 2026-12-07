@@ -173,4 +173,4 @@ Enumeration through /sys/block without udev, internal storage excluded.
 
 ## Set aside
 
-UEFI:NTFS and GPL drivers on the Windows key; UEFI validation at boot, covered by bonk verify; file copy mode for hybrid ISOs; Linux x86 32-bit beyond the archive and the bonk-cli deb.
+UEFI:NTFS and GPL drivers on the Windows key; UEFI validation at boot, covered by bonk verify; file copy mode for hybrid ISOs; Linux x86 32-bit without SSE2.
