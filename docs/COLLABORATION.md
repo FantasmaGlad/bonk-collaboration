@@ -72,9 +72,9 @@ Report a vulnerability privately, as described in SECURITY.md, never in a public
 
 ## Scope and decisions
 
-A decision that is costly to undo is agreed in an issue before the work starts: architecture, a major dependency, a data format, a public API, a deletion, a write to real hardware. What is clear and reversible is done directly. A change stays in scope; improvements noticed along the way go to docs/status.md. Anything that changes the plan is raised at once: a major bug, a wrong assumption, an underestimated cost, a legal or license constraint.
+A decision that is costly to undo is agreed in an issue before the work starts: architecture, a major dependency, a data format, a public API, a deletion, a write to real hardware. What is clear and reversible is done directly. A change stays in scope; improvements noticed along the way go to docs/roadmap.md. Anything that changes the plan is raised at once: a major bug, a wrong assumption, an underestimated cost, a legal or license constraint.
 
-A requirement that is ambiguous, contradictory or impossible as written is raised in docs/status.md, under pending decisions, with the options and their cost. It is never settled silently.
+A requirement that is ambiguous, contradictory or impossible as written is raised in docs/roadmap.md, under its package, with the options and their cost. It is never settled silently.
 
 A piece of work starts with a goal, checkable completion criteria, what is out of scope, and a plan in steps that each ship on their own. Ship vertically: a step works end to end, tested, before the scope grows.
 
@@ -82,4 +82,4 @@ A pull request description says what changed, how it was checked, and what remai
 
 ## Keeping this documentation current
 
-Work is finished only when its documentation is: the work file in docs/work/ says what is done, what is left and what blocks; docs/status.md is current; a structural decision has its line in docs/decisions.md; docs/log.md has a dated entry with the checks run.
+Work is finished only when its documentation is: its package in docs/roadmap.md says what is merged, what is ahead and what waits for a decision; docs/status.md is current; a structural decision has its line in docs/decisions.md; a release has its page with the checks run.

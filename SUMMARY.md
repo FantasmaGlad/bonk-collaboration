@@ -8,7 +8,6 @@
 - [Status](docs/status.md)
 - [Roadmap](docs/roadmap.md)
 - [Decisions](docs/decisions.md)
-- [Log](docs/log.md)
 - [Releases](docs/releases/README.md)
   - [0.1.10](docs/releases/0.1.10.md)
   - [0.1.9](docs/releases/0.1.9.md)
@@ -17,17 +16,8 @@
 - [Hardware tests](docs/hardware-tests.md)
 - [Documentation map](docs/README.md)
 
-# Work
+# Procedures and reference
 
-- [Work in progress](docs/work/README.md)
-  - [42. Survey images](docs/work/42-survey-images.md)
-  - [41. Key delegation](docs/work/41-key-delegation.md)
-  - [40. Image coverage](docs/work/40-image-coverage.md)
-  - [36. Archives and disks](docs/work/36-archives.md)
-  - [34. Notifications](docs/work/34-notifications.md)
-  - [17. Version 1 features](docs/work/17-version-1.md)
-  - [11. RISC-V](docs/work/11-riscv.md)
-  - [Template](docs/work/template.md)
 - [Procedures](docs/procedures/README.md)
   - [Validation](docs/procedures/validation.md)
   - [CI](docs/procedures/ci.md)

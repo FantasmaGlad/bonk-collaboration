@@ -25,7 +25,7 @@
 
 ## Start here
 
-Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). The roadmap lists the work left; the log says what changed lately. [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
+Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). The roadmap is the one ordered plan of the work ahead; each release has its page. [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
 
 ## Contents
 
