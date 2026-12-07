@@ -7,7 +7,7 @@ Release notes: English, for the people who use Bonk. What changes for them, in s
 ## Steps
 
 1. Raise the version in the workspace Cargo.toml, Cargo.lock and fuzz/Cargo.lock; pull request; CI green; merge.
-2. Run the QEMU boot workflow on main by hand: it does not run on every merge.
+2. Dispatch the QEMU boot workflow on main: it does not run on every merge.
 3. Push the tag vX.Y.Z on the merged commit. The binaries workflow checks the tagged commit first (format, lint, tests, CodeQL); a failure stops everything. It then builds every target, the packages and the SBOM, and creates a draft release with SHA256SUMS.
 4. Check the draft: same file list as the previous release apart from the version; attestations with gh attestation verify.
 5. Write the release notes from the pull requests merged since the previous tag. Never a generic text.

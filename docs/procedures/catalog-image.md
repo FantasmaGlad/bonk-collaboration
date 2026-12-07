@@ -1,7 +1,7 @@
 # Add an image to the catalog
 
 1. Check the admission rules: [reference/catalog-rules.md](../reference/catalog-rules.md).
-2. Add or extend a source in bonk-catalog/sources/images, in the file of its family: the publisher's folder, its checksum file and a file name pattern. Use variants for editions and architectures. Never write an image address by hand.
+2. Add or extend a source in bonk-catalog/sources/images, in the file of its family: the publisher's folder, its checksum file and a file name pattern. Use variants for editions and architectures. Never hard-code an image address.
 3. Read the image header (MBR, GPT) by a range request: an image without a partition table does not enter until a vault route is proved.
 4. Run the tests and a source check:
 

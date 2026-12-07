@@ -16,7 +16,7 @@ No build uses target-cpu=native nor AVX2.
 
 | Host | Builds | Floor |
 | :--- | :--- | :--- |
-| Linux | x86_64, aarch64, i686 (glibc), musl, riscv64 planned | glibc 2.17 |
+| Linux | x86_64, aarch64, i686 (glibc), musl; riscv64 built, not released | glibc 2.17; 2.27 on riscv64 |
 | Windows | x86_64, ARM64, x86 | Windows 10 |
 | macOS | ARM64, Intel, universal .dmg | macOS 12 |
 | Android | ARM64, x86_64 APK; Termux | Android 8 |
@@ -26,7 +26,7 @@ The command line is the common base on every host; the window is added where it 
 
 ## Targets
 
-x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 comes with package 11. RISC-V has no Windows and no BIOS.
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 in UEFI once the catalog publishes its GRUB (package 11). RISC-V has no Windows and no BIOS.
 
 An architecture is offered for a system only if its publisher ships an official image for it.
 

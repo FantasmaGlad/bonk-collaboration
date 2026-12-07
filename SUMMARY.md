@@ -20,10 +20,13 @@
 # Work
 
 - [Work in progress](docs/work/README.md)
-  - [43. Network, proxy and Tor](docs/work/43-network-proxy.md)
   - [42. Survey images](docs/work/42-survey-images.md)
   - [41. Key delegation](docs/work/41-key-delegation.md)
   - [40. Image coverage](docs/work/40-image-coverage.md)
+  - [36. Archives and disks](docs/work/36-archives.md)
+  - [34. Notifications](docs/work/34-notifications.md)
+  - [17. Version 1 features](docs/work/17-version-1.md)
+  - [11. RISC-V](docs/work/11-riscv.md)
   - [Template](docs/work/template.md)
 - [Procedures](docs/procedures/README.md)
   - [Validation](docs/procedures/validation.md)
