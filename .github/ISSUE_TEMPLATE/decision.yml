@@ -1,5 +1,5 @@
 name: Decision
-description: A choice the team has to make.
+description: A choice to settle before the work starts.
 labels: [decision]
 body:
   - type: textarea

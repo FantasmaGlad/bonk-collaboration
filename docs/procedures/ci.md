@@ -6,7 +6,7 @@ A workflow has an ASCII English name, minimal permissions, a concurrency group a
 
 ## Update a pinned action
 
-Dependabot proposes it every Monday after a seven-day cooldown. By hand:
+Dependabot proposes it every Monday after a seven-day cooldown. To find the tag and its commit directly:
 
 ```bash
 gh api repos/OWNER/REPO/releases/latest --jq .tag_name

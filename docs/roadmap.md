@@ -2,27 +2,26 @@
 
 The only list of work left, for every repository. Package numbers are stable. A package ships through one or more pull requests, each step reaches the proof level it names (P0 to P4, see [COLLABORATION.md](COLLABORATION.md)), and a file in [work/](work/) follows it while it runs. A finished package leaves this file; its remaining hardware tests go to [hardware-tests.md](hardware-tests.md).
 
-Order: 42 and 43 in progress, then 41 (key delegation, step 5), 40, 29, then 34 to 36, 38, 39, 11, 13, 14 and 17 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
+Order: 42, 36, 11, 17 and 34 in progress, then 41 (key delegation), 40, 29, then 35, 38, 39, 13, 14 and 18 to 20. 37 is postponed until after 20. 6, 4 and 7 come last: they wait on hardware.
 
 ## At a glance
 
 | Package | Subject | State |
 | :--- | :--- | :--- |
-| [43](#43-network-proxy-and-tor) | Network, proxy and Tor | in progress, step 4 (window, Android) |
 | [42](#42-images-from-the-survey-of-2026-11-27) | Images from the survey of 2026-11-27 | in progress, step 4 |
-| [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, step 5 and delegation |
+| [41](#41-catalog-bench-and-counter-hardening) | Catalog, bench and counter hardening | in progress, key delegation |
 | [40](#40-every-image-covered) | Every image covered | in progress, steps 6 and 7 |
 | [29](#29-catalog-open-to-all) | Catalog open to all | in progress |
-| [34](#34-command-line-progress-and-notifications) | Command-line progress and notifications | planned |
+| [34](#34-command-line-progress-and-notifications) | Command-line progress and notifications | in progress, step 2 |
 | [35](#35-optical-disc-burning) | Optical disc burning | planned, needs a burner |
-| [36](#36-archives-and-compressed-images) | Archives and compressed images | planned |
+| [36](#36-archives-and-virtual-machine-disks) | Archives and virtual machine disks | in progress, vhdx next |
 | [37](#37-vault-secure-boot-postponed) | Vault Secure Boot | postponed after 20 |
 | [38](#38-mac) | Mac | planned, needs an Intel Mac |
 | [39](#39-portable-drives) | Portable drives | planned |
-| [11](#11-risc-v) | RISC-V | in progress, step 2 |
+| [11](#11-risc-v) | RISC-V | in progress, waits for a release |
 | [13](#13-bonk-links-and-anonymity) | bonk:// links and anonymity | planned |
 | [14](#14-windows-customization) | Windows customization | planned |
-| [17](#17-version-1-features) | Version 1 features | planned |
+| [17](#17-version-1-features) | Version 1 features | in progress, bonk clone next |
 | [18](#18-fewer-libraries-on-need) | Fewer libraries (on need) | on measured need |
 | [19](#19-channels-and-trust) | Channels and trust | waiting on accounts |
 | [20](#20-bonk-uefi-loader) | Bonk UEFI loader | planned |
@@ -30,17 +29,13 @@ Order: 42 and 43 in progress, then 41 (key delegation, step 5), 40, 29, then 34 
 | [4](#4-macos-on-a-real-machine) | macOS on a real machine | one item left |
 | [7](#7-command-line-on-rooted-android) | Command line on rooted Android | blocked, no rooted device |
 
-## 43. Network, proxy and Tor
-
-One network module, bonk-net, for the command line, the window and Android; http:// or socks5h:// proxies with credentials, or Tor, set by address alone (D-146, D-147). Left: the proxy relay setting in the window, then in the Android application, with a connection test; the website guide and bonk explain for the new errors. Plan: [work/43-network-proxy.md](work/43-network-proxy.md).
-
 ## 42. Images from the survey of 2026-11-27
 
-Serve every image of the survey that Bonk can write, through catalog rules, checked and signed; no address written by hand. Beta images go to a new v3 catalog next to v2; one source expands into variants. Plan: [work/42-survey-images.md](work/42-survey-images.md).
+Serve every image of the survey that Bonk can write, through catalog rules, checked and signed; no hard-coded address. Beta images go to a new v3 catalog next to v2; one source expands into variants. Plan: [work/42-survey-images.md](work/42-survey-images.md).
 
 ## 41. Catalog, bench and counter hardening
 
-No online key exposed to outside content, no unprotected data in the signed catalog, no duplicate between repositories. Done: rulesets on proofs and counters, the separate sign job and protected environments, the freshness alarm, a bench driven by catalog identifiers, a hardened counter, sources per family, English names. Left: step 5, the catalog checked by bonk catalog check of the published Bonk in check and build, then conformance.py removed; key delegation, decided (D-141), to code ([work/41-key-delegation.md](work/41-key-delegation.md)).
+No online key exposed to outside content, no unprotected data in the signed catalog, no duplicate between repositories. Done: rulesets on proofs and counters, the separate sign job and protected environments, the freshness alarm, a bench driven by catalog identifiers, a hardened counter, sources per family, English names. The catalog is checked by bonk catalog check of the published Bonk, and conformance.py is removed (bonk-catalog 183). Left: key delegation, decided (D-141), to code ([work/41-key-delegation.md](work/41-key-delegation.md)).
 
 ## 40. Every image covered
 
@@ -52,15 +47,15 @@ Any bootable system, modified Windows builds included, with a clear non-affiliat
 
 ## 34. Command-line progress and notifications
 
---notify on every long command, the notify setting applied by default, an activity indicator for steps without a known size.
+Done: --notify on every long command (Bonk 449). Left: the notify setting applied by default, which waits for a decision, and an activity indicator for steps without a known size. Plan: [work/34-notifications.md](work/34-notifications.md).
 
 ## 35. Optical disc burning
 
 Burn CD and DVD for systems only a disc boots and DVD-only images: xorriso on Linux, IMAPI2 on Windows, hdiutil on macOS, behind one Burner trait. Needs a burner and discs.
 
-## 36. Archives and compressed images
+## 36. Archives and virtual machine disks
 
-Read an image inside an archive or a compressed stream without a temporary file: zip, 7z, lzma, lzip, bzip2, tar. One module per format, each fuzzed and boot tested. Virtual machine disks stay out of the catalog.
+Write an image delivered inside an archive or a virtual machine disk, without converting it first: zip, 7z, bzip2, vhd, vhdx, qcow2, vmdk. One module per format, recognized by its signature, each fuzzed. Done: zip, vhd, qcow2, vmdk. Left: vhdx, bzip2, 7z, and a QEMU boot of an image taken from each format. Plan: [work/36-archives.md](work/36-archives.md).
 
 ## 37. Vault Secure Boot (postponed)
 
@@ -76,7 +71,7 @@ Linux live with persistence and Windows To Go, one extra choice for the user: In
 
 ## 11. RISC-V
 
-RISC-V 64 as a vault target and as a host: GRUB riscv64-efi under QEMU, bonk and bonk-cli built, tested under qemu-riscv64 and packaged.
+RISC-V 64 as a vault target and as a host. Done: bonk and bonk-cli built, tested under QEMU and packaged; riscv64 ISOs recognized by the vault, Ubuntu booted under emulation. Left: a release that carries the files, GRUB riscv64-efi published by the catalog, the QEMU bench. Plan: [work/11-riscv.md](work/11-riscv.md).
 
 ## 13. bonk:// links and anonymity
 
@@ -88,7 +83,7 @@ bonk customize windows: autounattend.xml with a local account and requirement ch
 
 ## 17. Version 1 features
 
-One pull request each: usbfs transport tested in CI, disk eject on every host, persistent operation log, faster writes measured against dd, bonk dos, backup and clone, several keys at once, bad block and fake capacity check, bonk hash.
+One pull request each. Done: bonk hash, bonk backup. Left: usbfs transport tested in CI, disk eject on every host, persistent operation log, faster writes measured against dd, bonk dos, bonk clone, several keys at once, bad block and fake capacity check. Plan: [work/17-version-1.md](work/17-version-1.md).
 
 ## 18. Fewer libraries (on need)
 

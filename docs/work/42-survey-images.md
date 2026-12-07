@@ -6,7 +6,7 @@ Started: 2026-12-03. Decisions: D-142 to D-144.
 
 ## Goal
 
-Every image of the survey that Bonk can write is harvested by a rule in bonk-catalog/sources, checked, signed and served to Bonk, the application and the site. No address is written by hand, no admission rule is relaxed. Adding an image needs only data.
+Every image of the survey that Bonk can write is harvested by a rule in bonk-catalog/sources, checked, signed and served to Bonk, the application and the site. No address is hard-coded, no admission rule is relaxed. Adding an image needs only data.
 
 ## Done when
 

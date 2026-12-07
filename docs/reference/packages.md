@@ -41,4 +41,4 @@ Renewal dates: October 2027, security.txt signed again; July 2028, the report ke
 
 ## Not automated yet
 
-AUR (bonkos-bin and bonkos-cli-bin, ready, registration closed) and winget (pull request waiting for a moderator). See [status.md](../status.md).
+AUR (bonkos-bin and bonkos-cli-bin, ready, registration closed) and winget (pull request open at microsoft/winget-pkgs). See [status.md](../status.md).

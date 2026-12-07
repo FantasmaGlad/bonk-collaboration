@@ -36,6 +36,8 @@ bonk format to NTFS then exFAT through UAC: key readable in Explorer.
 
 bonk write --notify: one notification replaced until the end (done on GNOME; Windows and KDE left).
 
+--notify on verify, backup, vault init, vault add and catalog download: one notification at the end, on Windows and on a Linux desktop.
+
 ## Real boot
 
 Key written by Bonk: UEFI, BIOS (CSM) and Secure Boot on a real PC.
@@ -55,3 +57,5 @@ Linux, bonk format to NTFS, Ctrl+C while waiting for the file system: stops with
 bonk --fixture with a capture: gui refused with E5005, list works.
 
 Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
+
+bonk backup of a real key: the file equals the key, bonk write writes it back, the key boots.

@@ -15,7 +15,7 @@ A key stolen from CI can no longer sign the catalog beyond a bounded time, witho
 3. Certificate: catalog.cert, canonical JSON with schema_version, key, not_before and not_after, and catalog.cert.sig, signed by a root. Published next to the catalog and versioned in bonk-catalog.
 4. Check in Bonk, one implementation for every interface: catalog.json.sig signed by a root is accepted; otherwise catalog.json.dsig signed by the publication key is accepted when the certificate is signed by a root, valid now, and at most 90 days long. Expiry, sequence and entries are checked as today.
 5. Publishing signs with the publication key, checks the whole chain, and raises an alarm 14 days before the certificate expires.
-6. Renewal: an offline script makes the new key and signs its certificate with a root read from offline media; the passphrase is typed by hand.
+6. Renewal: an offline script makes the new key and signs its certificate with a root read from offline media; the passphrase is typed at the prompt.
 7. Leak of the publication key: new key and certificate at once. The stolen key stays valid until its certificate expires; the lifetime is the exposure window.
 
 ## Transition
