@@ -7,7 +7,8 @@ Every repository is copied to [gitlab.com/FantasmaGlad](https://gitlab.com/Fanta
 After a release is published, the distribution workflow downloads it, checks SHA256SUMS and each file's attestation, signs the sums with the release key, and creates the same release on GitLab. If that job fails, run it again for the tag:
 
 ```bash
-gh workflow run distribution -f tag=vX.Y.Z
+gh workflow run distribution \
+  --repo FantasmaGlad/Bonk -f tag=vX.Y.Z
 ```
 
 ## Check a download without GitHub

@@ -1,6 +1,3 @@
-What changes and why:
+What changed, and how it was checked.
 
-Files that hold the same fact and were updated too:
-
-- [ ] One subject in this pull request.
-- [ ] No secret, password, token, local path or personal data.
+This pull request holds one subject and no secret, password, token, local path or personal data.

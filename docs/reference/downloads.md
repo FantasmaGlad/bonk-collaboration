@@ -10,15 +10,17 @@ Downloads are counted without telemetry: nothing is sent by Bonk. One total, com
 | packages.bonk-os.app repositories | Cloudflare, by path | deb, rpm, pacman and Termux packages |
 | redirected channels | Cloudflare, by path | Homebrew, install scripts, Scoop, site buttons |
 
-The highest count seen per file is kept, so a deleted release keeps its downloads. An update counts as a download: nothing tells it apart from a first install. CI installs from the public address count too.
+GitHub drops the counts of a deleted release, so the highest count read for each file is kept. An update counts as a download: nothing tells it apart from a first install. CI installs from the public address count too.
 
 ## Paths
 
-packages.bonk-os.app/dl/CHANNEL/TAG/FILE answers with a 302 redirect to the GitHub release file. Channels: site, readme, homebrew, script, scoop. AUR and winget keep the GitHub address.
+packages.bonk-os.app/dl/CHANNEL/TAG/FILE answers with a 302 redirect to the GitHub release file, and the count reads its channel: site, readme, homebrew, script or scoop. The AUR and winget manifests attached to each release keep the GitHub address.
+
+packages.bonk-os.app/download/FILE/, with the version left out of the file name, is the stable address of that file in the latest release. It is an HTML page that redirects: a browser follows it, while curl -L receives the page.
 
 ## Daily count
 
-A workflow of bonk-packages reads every finished day of the last 30 not yet counted, and the GitHub releases, then writes the results to a data branch. A missed day is caught on the next run; a counted day is never counted again. The site rebuilds when the counted date changes.
+A workflow of bonk-packages reads every finished day of the last 30 that has not been counted, and the GitHub releases, then writes the results to a data branch. A missed day is caught on the next run; a counted day is never counted again. The site rebuilds when the counted date changes.
 
 ## Privacy
 

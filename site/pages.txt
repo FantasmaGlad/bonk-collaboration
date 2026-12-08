@@ -3,7 +3,6 @@ Bonk documentation: README.md
 # Project
 Overview: docs/overview.md
 Status: docs/status.md
-Roadmap: docs/roadmap.md
 Decisions: docs/decisions.md
 Releases: docs/releases/README.md
   0.1.13: docs/releases/0.1.13.md
@@ -29,6 +28,9 @@ Reference: docs/reference/README.md
   Catalog rules: docs/reference/catalog-rules.md
   Packages: docs/reference/packages.md
   Downloads: docs/reference/downloads.md
+  Write: docs/reference/write.md
+  Vault: docs/reference/vault.md
+  Network: docs/reference/network.md
   Hosts contacted: docs/reference/hosts-contacted.md
 
 # Rules

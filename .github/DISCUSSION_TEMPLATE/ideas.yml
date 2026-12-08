@@ -10,4 +10,4 @@ body:
     id: repository
     attributes:
       label: Repository
-      description: Where it would land, for example Bonk or BonkWeb.
+      description: The repository it concerns, for example Bonk or BonkWeb.

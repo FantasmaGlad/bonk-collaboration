@@ -1,6 +1,6 @@
 # Releases
 
-One page per published release of Bonk: the published notes and the checks it passed. Newest first.
+One page per published release of Bonk: the published notes, the pull requests it includes and its automated checks. Newest first.
 
 [0.1.13](0.1.13.md), 2026-12-08.
 

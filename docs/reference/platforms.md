@@ -1,6 +1,6 @@
 # Platforms
 
-Two questions not to mix. A host is the system Bonk runs on: it needs a binary. A target is the image Bonk writes: it needs a bootable image and the right write mode, no binary.
+A host is the system Bonk runs on, and needs a binary. A target is the system Bonk writes to a drive, and needs a bootable image and the right write mode, not a binary.
 
 ## Build principle
 
@@ -8,7 +8,7 @@ One binary per architecture and libc, never per distribution. The package is onl
 
 glibc is only forward compatible: the floor is fixed at build time and checked.
 
-A static musl binary runs on any libc but has no window: it is built without the gui feature.
+A build without default features leaves out the gui feature, and with it the window: that build is the bonk-cli product. A static musl binary runs on any libc and is always built without the window.
 
 No build uses target-cpu=native nor AVX2.
 
@@ -19,13 +19,15 @@ No build uses target-cpu=native nor AVX2.
 | Linux | x86_64, aarch64, i686, riscv64 (glibc), musl | glibc 2.17; 2.27 on riscv64; SSE2 on i686 |
 | Windows | x86_64, ARM64, x86 | Windows 10 |
 | macOS | ARM64, Intel (x86_64), universal; one .dmg each | macOS 12; Intel Macs up to macOS 26, their last |
-| Android | ARM64, x86_64 APK; Termux | Android 8 |
-| ChromeOS | Android application; Linux build in Crostini | current ChromeOS |
+| Android | one APK per CPU, ARM64 and x86_64; Termux | Android 8 |
+| ChromeOS | Android application; Linux build in Crostini | the Android and Linux floors above |
 
-The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there, and as published once it is validated on real hardware ([status.md](../status.md)).
+The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there. The validation of each host is on [status.md](../status.md).
+
+--notify shows each step and the end of a long command in the system's notifications, on Linux and Windows.
 
 ## Targets
 
-x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. The vault boots in BIOS and UEFI, ARM64 in UEFI, and RISC-V 64 in UEFI once the catalog publishes its GRUB. RISC-V has no Windows and no BIOS.
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. RISC-V has no Windows and no BIOS. The vault boots in BIOS and UEFI on x86_64 and in UEFI on ARM64; the catalog serves no GRUB for RISC-V, so no vault boots there ([vault.md](vault.md)).
 
 An architecture is offered for a system only if its publisher ships an official image for it.
