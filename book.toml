@@ -12,6 +12,7 @@ preferred-dark-theme = "light"
 git-repository-url = "https://github.com/FantasmaGlad/bonk-collaboration"
 edit-url-template = "https://github.com/FantasmaGlad/bonk-collaboration/edit/main/{path}"
 site-url = "/"
+cname = "docs.bonk-os.app"
 theme = "site/theme"
 additional-css = ["site/style.css"]
 no-section-label = true
