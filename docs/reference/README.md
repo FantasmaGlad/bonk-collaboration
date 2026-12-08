@@ -9,4 +9,7 @@ Lasting technical facts, one file per subject.
 | [catalog-rules.md](catalog-rules.md) | which images enter the catalog, and why some do not |
 | [packages.md](packages.md) | package repositories, tap, keys and what they sign |
 | [downloads.md](downloads.md) | how downloads are counted without telemetry |
-| [hosts-contacted.md](hosts-contacted.md) | the only network hosts Bonk contacts |
+| [write.md](write.md) | image formats read, raw write, Windows key, format |
+| [vault.md](vault.md) | the multi-ISO drive: layout, GRUB, families |
+| [network.md](network.md) | the network route: proxies, credentials, Tor, certificates |
+| [hosts-contacted.md](hosts-contacted.md) | hosts named in Bonk's code |

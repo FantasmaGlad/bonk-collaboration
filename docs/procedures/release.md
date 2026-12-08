@@ -10,23 +10,13 @@ Release notes: English, for the people who use Bonk. What changes for them, in s
 2. Dispatch the QEMU boot workflow on main: it does not run on every merge.
 3. Push the tag vX.Y.Z on the merged commit. The binaries workflow checks the tagged commit first (format, lint, tests, CodeQL); a failure stops everything. It then builds every target, the packages and the SBOM, and creates a draft release with SHA256SUMS.
 4. Check the draft: same file list as the previous release apart from the version; attestations with gh attestation verify.
-5. Write the release notes from the pull requests merged since the previous tag. Never a generic text.
+5. Write the release notes from the pull requests merged since the previous tag, one note for each change a user sees.
 6. Publishing starts the distribution workflow: Scoop, Homebrew, AUR and winget manifests attached, then the signed copy on GitLab.
 7. Package repositories, the tap, the Gentoo overlay and the site follow within the hour.
 8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the overlay ebuilds, the site's version and links, the GitLab release and its signature.
 
-GitHub releases and tags are never deleted: they tie each version to its source, attestations and download counts.
+Tags are never deleted; every release from 0.1.7 stays on GitHub. They tie each version to its source, attestations and download counts.
 
-## Hardware checklist
+## Hardware checks
 
-Run before publishing. A failure blocks the release or becomes a limit written in the release notes.
-
-| Check | Expected |
-| :--- | :--- |
-| Debian netinst written by bonk write | boots in UEFI, UEFI with Secure Boot, BIOS |
-| Windows 11 key, automatic mode, MBR | installer reached in UEFI with Secure Boot and in BIOS |
-| Vault with a Debian live ISO | GRUB menu, Debian live boots |
-| Window: list, write, cancel on Linux and Windows | no system disk, key offered, clean cancel |
-| Android application writes an image | read back identical on a PC with bonk verify |
-| bonk format FAT32 and exFAT | readable by each host tried |
-| Key unplugged during a write | clear failure E4001, no crash |
+The checks run on real hardware are listed in [hardware-tests.md](../hardware-tests.md). A failure blocks the release or becomes a limit written in the release notes.

@@ -2,7 +2,7 @@
 
 ## Add a workflow
 
-A workflow has an ASCII English name, minimal permissions, a concurrency group and timeout-minutes. Its actions are pinned by commit SHA, with the tag in a comment. actionlint and zizmor report nothing on it. The repository's list of workflows gets a line saying why it exists.
+A workflow has an ASCII English name, minimal permissions, a concurrency group and timeout-minutes. Its actions are pinned by commit SHA, with the tag in a comment. actionlint and zizmor report nothing on it.
 
 ## Update a pinned action
 
@@ -22,6 +22,10 @@ gh run view RUN_ID --log-failed
 
 Read the log before running again.
 
-## Economy
+## When workflows run
 
 Linux runs on every pull request; Windows and macOS when system code changes; the full matrix on Monday and on demand; binaries at tags and on Monday.
+
+## Packages
+
+The Linux packages a Bonk job installs are listed in .github/linux-packages.txt, including those the runner image already has. A tool missing in CI fails the job, never skips a check.

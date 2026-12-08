@@ -1,16 +1,16 @@
 # Hardware tests
 
-Every published platform is tested and validated on real hardware: Linux, Windows, macOS, Android and ChromeOS. CI proves each change on image files, loop devices, virtual disks and QEMU; this checklist is then run on real machines for each release, with a dedicated test key only. Each result records what is shown, the boot mode, the exit code and the log, and the release page states the outcome.
+The checks below run on real machines, with a dedicated test key only. CI checks each change on image files, loop devices and virtual disks, and QEMU boot tests run before each release. Each result records what is shown, the boot mode, the exit code and the log. The validation of each host is on [status.md](status.md).
 
 ## Write and verify
 
-Write, read-back and verify of an image on a real key, from the window and from the command line, on each host.
+Write, read-back and verify of an image on a real key, from the window and from the command line, on each host. The window never offers the system disk and offers the key.
 
-bonk format to FAT32, exFAT and NTFS; on Windows through UAC, with the key readable in Explorer afterwards.
+bonk format to FAT32, exFAT and NTFS; the key is readable afterwards by each host tried, and on Windows the format goes through UAC.
 
 Cancel during a write or a format: the command stops within a second with exit code 5, and the key can be formatted again.
 
-A key unplugged during a write: clear failure, no crash.
+A key unplugged during a write: failure E4001, no crash.
 
 ## Real boot
 
@@ -18,9 +18,9 @@ A key written by Bonk boots in UEFI, in BIOS (CSM) and with Secure Boot on a rea
 
 Secure Boot on: Debian boots through shim; an unsigned ISO is refused by the PC, as bonk info announces.
 
-A hybrid key boots in UEFI. A Windows 11 key reaches Windows Setup in UEFI and in legacy BIOS.
+A hybrid key boots in UEFI. A Windows 11 key written in automatic mode, with its default MBR table, reaches Windows Setup in UEFI with Secure Boot and in legacy BIOS.
 
-Vault: the menu is shown and each system boots up to its prompt, in UEFI and in BIOS.
+Vault, with a Debian live ISO among others: the GRUB menu is shown and each system boots up to its prompt, in UEFI and in BIOS.
 
 Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
@@ -40,7 +40,7 @@ Every screen in light and dark themes; the notification shown during a write reo
 
 Catalog and image downloads through the three routes: direct, proxy, Tor.
 
-Installers seen from another address: install.sh with signature and provenance, install.ps1, Homebrew, and the package repositories.
+Installers run from a public address other than the one that publishes, as a new user runs them: install.sh with signature and provenance, install.ps1, Homebrew, and the package repositories. This covers GitHub's limits on requests without an account and the counted download redirects.
 
 ## Desktop integration
 

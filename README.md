@@ -10,7 +10,6 @@
 
 <p align="center">
   <a href="docs/status.md">Status</a>,
-  <a href="docs/roadmap.md">Roadmap</a>,
   <a href="docs/decisions.md">Decisions</a>,
   <a href="docs/COLLABORATION.md">Rules</a>
 </p>
@@ -25,7 +24,7 @@
 
 ## Start here
 
-Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). The roadmap is the one ordered plan of the work ahead; each release has its page. [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
+Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). Each release has its page under [docs/releases/](docs/releases/). [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
 
 ## Contents
 

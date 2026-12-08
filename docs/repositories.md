@@ -8,7 +8,9 @@ Every main branch is protected, administrators included: force push and deletion
 
 The application: window, command line, Android application, boot code, vault.
 
-[github.com/FantasmaGlad/Bonk](https://github.com/FantasmaGlad/Bonk), MIT. Required checks: Linux quality job, CodeQL, zizmor. Other workflows: native and cross builds, fuzzing, QEMU boot tests, BIOS boot code, dependencies (cargo deny), Android, binaries and release, packages, SBOM, distribution.
+[github.com/FantasmaGlad/Bonk](https://github.com/FantasmaGlad/Bonk), MIT. Required checks: ci result, CodeQL (Rust), zizmor and actionlint. Other workflows: native and cross builds, fuzzing, QEMU boot tests, BIOS boot code, dependencies (cargo deny), Android, binaries and release, packages, SBOM, distribution, and a Windows Defender scan.
+
+QEMU boot tests run before each release: Windows, Linux in BIOS, UEFI and Secure Boot, and the vault. Windows Defender scans the Windows files of each published release on x86_64 and ARM64 and runs the programs under real-time protection; a detection fails the run.
 
 ## BonkWeb
 

@@ -1,6 +1,6 @@
 # Hosts contacted
 
-Bonk's code names three hosts and connects to one of them. A test reads the production Rust and the Android Kotlin and refuses any http or https address whose host is not in the known list.
+Bonk's code names three hosts and connects to one of them. The test only_known_hosts_are_written_in_the_code, in crates/bonk/tests/architecture.rs, reads the production Rust and the Android Kotlin and refuses any http or https address whose host is not in the known list.
 
 | Host | Use |
 | :--- | :--- |

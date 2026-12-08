@@ -12,4 +12,4 @@ body:
     id: where
     attributes:
       label: Where you looked
-      description: The file you expected to hold the answer.
+      description: The page you expected to hold the answer.

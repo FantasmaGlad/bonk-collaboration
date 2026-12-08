@@ -1,5 +1,5 @@
 name: Decision
-description: A choice to settle before the work starts.
+description: A rule to adopt or change, with its options and their cost.
 labels: [decision]
 body:
   - type: textarea
