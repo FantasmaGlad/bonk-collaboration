@@ -2,7 +2,7 @@
 
 Eight public repositories on GitHub, each copied to GitLab by its mirror workflow. GitHub is the source; the GitLab copies have no issues nor merge requests, and a push made there is overwritten.
 
-Every main branch is protected, administrators included: force push and deletion are blocked, and a pull request is required except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds. Each repository runs zizmor and actionlint on its workflows, and Dependabot every Monday with a seven-day cooldown.
+Every main branch is protected, administrators included: force push and deletion are blocked, and a pull request is required except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds. Each repository runs zizmor and actionlint on its workflows, reported by every pull request, and Dependabot every Monday with a seven-day cooldown.
 
 ## Bonk
 
@@ -16,19 +16,19 @@ QEMU boot tests run before each release: Windows, Linux in BIOS, UEFI and Secure
 
 The website [bonk-os.app](https://bonk-os.app): downloads, the catalog of systems, install guides, commands.
 
-[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), view-only license. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required check: the site build and tests.
+[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), view-only license. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required checks: the site build and tests, and actionlint.
 
 ## bonk-catalog
 
 The signed catalog of the system images Bonk writes, [catalog.bonk-os.app](https://catalog.bonk-os.app). No image is hosted.
 
-[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours. Required check: sources and generator. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
+[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours. Required checks: sources and generator, CodeQL (Python) and actionlint. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
 
 ## bonk-packages
 
 Signed APT, DNF, zypper, pacman and Termux repositories, install scripts and the Scoop manifest, [packages.bonk-os.app](https://packages.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required check: the build. The publish workflow installs the packages for real in six Linux images and on Windows. A daily job counts downloads on a data branch.
+[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: the build and actionlint. The publish workflow installs the packages for real in six Linux images and on Windows. A daily job counts downloads on a data branch.
 
 ## homebrew-bonk
 
@@ -38,7 +38,7 @@ The Homebrew tap: `brew install fantasmaglad/bonk/bonk`.
 
 ## bonk-overlay
 
-The Gentoo overlay: `emerge sys-apps/bonk-bin`.
+The Gentoo overlay: `emerge --autounmask sys-apps/bonk-bin`.
 
 [github.com/FantasmaGlad/bonk-overlay](https://github.com/FantasmaGlad/bonk-overlay), view-only license. The ebuilds of bonk-bin and bonk-cli-bin are taken from the latest release every hour and installed in a Gentoo container before they are published; the live ebuild builds the main branch.
 
@@ -46,13 +46,13 @@ The Gentoo overlay: `emerge sys-apps/bonk-bin`.
 
 The security contact page [security.bonk-os.app](https://security.bonk-os.app): policy, public key, signed security.txt.
 
-[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Required check: key fingerprint and security.txt signature.
+[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Required checks: key fingerprint and security.txt signature, and actionlint.
 
 ## bonk-collaboration
 
 This repository: project documentation, published at [docs.bonk-os.app](https://docs.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed to GitHub Pages from main. Required check: the site build, which also fails when a page is missing from site/pages.txt.
+[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed to GitHub Pages from main. Required checks: the site build, which also fails when a page is missing from site/pages.txt, and actionlint.
 
 ## GitLab copies
 
