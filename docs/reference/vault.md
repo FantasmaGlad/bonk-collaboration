@@ -8,7 +8,7 @@ The data partition comes first, in exFAT written by Bonk and labeled BonkVault; 
 
 ## GRUB
 
-The vault boots GRUB 2.14, released on 2026-01-14. bonk-catalog builds it from the GNU source archive, after checking its signature with gpgv, and serves it in the signed catalog with the source and its signature. A weekly job watches for a new GRUB release. The catalog serves GRUB for UEFI on x86_64 and aarch64, and for BIOS; it serves none for RISC-V, so no vault boots on RISC-V.
+The vault boots GRUB 2.14, released on 2026-01-14. bonk-catalog builds it from the GNU source archive, after checking its signature with gpgv, and serves it in the signed catalog with the source and its signature. A weekly job watches for a new GRUB release. The catalog serves GRUB for UEFI on x86_64, aarch64 and riscv64, and for BIOS.
 
 The menu lists first the ISOs made for the architecture GRUB runs on (grub_cpu).
 
