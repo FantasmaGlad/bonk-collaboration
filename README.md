@@ -29,7 +29,7 @@ Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md)
 
 ## Contents
 
-The [documentation map](docs/README.md) lists every file and what it owns.
+The [documentation map](docs/) lists every file and what it owns.
 
 ## Changes
 
