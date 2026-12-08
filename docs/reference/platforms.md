@@ -18,7 +18,7 @@ No build uses target-cpu=native nor AVX2.
 | :--- | :--- | :--- |
 | Linux | x86_64, aarch64, i686, riscv64 (glibc), musl | glibc 2.17; 2.27 on riscv64; SSE2 on i686 |
 | Windows | x86_64, ARM64, x86 | Windows 10 |
-| macOS | ARM64, Intel, universal .dmg | macOS 12 |
+| macOS | ARM64, Intel (x86_64), universal; one .dmg each | macOS 12; Intel Macs up to macOS 26, their last |
 | Android | ARM64, x86_64 APK; Termux | Android 8 |
 | ChromeOS | Android application; Linux build in Crostini | current ChromeOS |
 

@@ -2,6 +2,8 @@
 
 One page per published release of Bonk: the published notes and the checks it passed. Newest first.
 
+[0.1.13](0.1.13.md), 2026-12-08.
+
 [0.1.12](0.1.12.md), 2026-12-07.
 
 [0.1.11](0.1.11.md), 2026-12-07.

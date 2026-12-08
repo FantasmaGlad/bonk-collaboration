@@ -16,7 +16,7 @@
 | :--- | :--- |
 | debian/ | APT, amd64, arm64, i386 and riscv64, signed InRelease |
 | rpm/ and rpm/bonk.repo | DNF and zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
-| arch/x86_64, arch/aarch64, arch/pentium4 | pacman |
+| arch/x86_64, arch/aarch64, arch/pentium4, arch/riscv64 | pacman |
 | termux/ | pkg under Termux, aarch64 and x86_64 |
 | scoop/bonk.json | Scoop |
 | download/ | stable address of each file of the latest release |
