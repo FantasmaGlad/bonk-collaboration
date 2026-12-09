@@ -28,6 +28,6 @@ The command line is the common base on every host; the window is added where it 
 
 ## Targets
 
-x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. RISC-V has no Windows and no BIOS. The vault boots in BIOS and UEFI on x86_64 and in UEFI on ARM64; the catalog serves no GRUB for RISC-V, so no vault boots there ([vault.md](vault.md)).
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. RISC-V has no Windows and no BIOS. The vault boots in BIOS and UEFI on x86_64 and in UEFI on ARM64 and RISC-V, RISC-V under QEMU emulation only ([vault.md](vault.md)).
 
 An architecture is offered for a system only if its publisher ships an official image for it.

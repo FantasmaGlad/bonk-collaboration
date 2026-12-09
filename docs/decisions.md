@@ -40,6 +40,8 @@ The vault boots with Secure Boot disabled, without a third-party shim. Its GRUB 
 
 The aarch64 vault boot is checked with boot-qemu.py --arch aarch64 before each release that touches the vault, outside CI, since the hosted runners offer no arm64 machine with KVM.
 
+The riscv64 GRUB image is published after a boot under qemu-system-riscv64 -M virt with the edk2 firmware, since the project has no RISC-V machine or runner.
+
 A vault family that needs a change to Bonk's code is served by the catalog only after the release that carries that code. A published Bonk could not boot it otherwise.
 
 Two boot benches run without overlap. Bonk's bench tests the code before each release; the weekly bench of bonk-catalog proves the published binary on images of the signed catalog and feeds the catalog's boot fields. One answers whether the code boots, the other whether the published Bonk boots a given image.
