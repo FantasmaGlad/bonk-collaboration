@@ -13,3 +13,4 @@ Lasting technical facts, one file per subject.
 | [vault.md](vault.md) | the multi-ISO drive: layout, GRUB, families |
 | [network.md](network.md) | the network route: proxies, credentials, Tor, certificates |
 | [hosts-contacted.md](hosts-contacted.md) | hosts named in Bonk's code |
+| [security-model.md](security-model.md) | guarantees, limits, trust boundaries, threats, common weaknesses |

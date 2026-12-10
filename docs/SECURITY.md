@@ -1,6 +1,6 @@
 # Security
 
-Bonk writes to entire disks: a flaw can destroy data. This policy covers every Bonk repository and service.
+Bonk writes to entire disks: a flaw can destroy data. This policy covers every Bonk repository and service. What Bonk guarantees and how is on the [security model](reference/security-model.md).
 
 ## Report a vulnerability
 
