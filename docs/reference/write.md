@@ -14,6 +14,8 @@ Bytes after a compressed stream that do not start another frame of it make the r
 
 An image given by its address needs its checksum, with --sha256 or --sha256-file. The target and the confirmation are checked before the download starts. Downloads resume, and the cache is keyed by the checksum; bonk cache lists the cached images and cleans them.
 
+An image taken from the catalog with its signed checksum is downloaded no further than its signed size, by the command line, the window and the Android application: beyond it, the partial file is emptied and the download fails with E3008. An address given by hand has no signed size.
+
 ## Raw write
 
 The image is written in blocks of 4 MiB, and a cancel stops between two blocks. MBR, GPT, FAT32 and exFAT are written by Bonk's own code over the BlockDevice trait, so every host writes the same bytes.
