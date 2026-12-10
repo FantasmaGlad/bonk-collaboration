@@ -24,7 +24,7 @@
 
 ## Start here
 
-Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). Each release has its page under [docs/releases/](docs/releases/). [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
+Read [docs/overview.md](docs/overview.md), then [docs/status.md](docs/status.md). Release notes are published with each release on [GitHub](https://github.com/FantasmaGlad/Bonk/releases). [COLLABORATION.md](docs/COLLABORATION.md) holds the rules every change follows, in every repository.
 
 ## Contents
 

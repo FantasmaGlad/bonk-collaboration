@@ -8,7 +8,6 @@ One fact lives in one file; the others link to it.
 | [repositories.md](repositories.md) | every repository, its content and protection |
 | [status.md](status.md) | what is published, validated platforms, known limits |
 | [decisions.md](decisions.md) | decisions in force, by subject |
-| [releases/](releases/) | one page per published release: notes, pull requests and automated checks |
 | [hardware-tests.md](hardware-tests.md) | checklist run on real hardware |
 | [procedures/](procedures/) | how to do one task, one file each |
 | [reference/](reference/) | lasting technical facts, one file per subject |

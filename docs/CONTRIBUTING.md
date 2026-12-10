@@ -4,7 +4,7 @@ A change starts as an issue; its pull request to main is accepted once the issue
 
 One subject per pull request, on a branch named type/short-topic.
 
-Commit messages read type(scope): what changed, with the type that fits the change. The scope is the file or folder: status, decisions, releases, procedures, reference.
+Commit messages read type(scope): what changed, with the type that fits the change. The scope is the file or folder: status, decisions, procedures, reference.
 
 Writing follows [COLLABORATION.md](COLLABORATION.md#language-and-writing). One fact lives in one file; the others link to it, and the [documentation map](./) says which file holds what.
 
