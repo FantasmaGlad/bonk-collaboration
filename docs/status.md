@@ -2,7 +2,7 @@
 
 Last update: 2026-12-08.
 
-Bonk 0.1.13 was released on 2026-12-08, on GitHub and on GitLab, which keeps the latest two releases. Packages, the Homebrew tap and the Gentoo overlay follow it; SHA256SUMS is signed and the build is attested. See [releases/0.1.13.md](releases/0.1.13.md). Tags are never deleted; every release from 0.1.7 stays on GitHub.
+Bonk 0.1.13 was released on 2026-12-08, on GitHub and on GitLab, which keeps the latest two releases. Packages, the Homebrew tap and the Gentoo overlay follow it; SHA256SUMS is signed and the build is attested. Its notes are on the [release page](https://github.com/FantasmaGlad/Bonk/releases/tag/v0.1.13). Tags are never deleted; every release from 0.1.7 stays on GitHub.
 
 ## Platforms
 
