@@ -4,6 +4,8 @@ Home: README.md
 Overview: docs/overview.md
 Status: docs/status.md
 Decisions: docs/decisions.md
+Governance: docs/governance.md
+Roadmap: docs/roadmap.md
 Repositories: docs/repositories.md
 Hardware tests: docs/hardware-tests.md
 Documentation map: docs/README.md
@@ -25,6 +27,7 @@ Reference: docs/reference/README.md
   Vault: docs/reference/vault.md
   Network: docs/reference/network.md
   Hosts contacted: docs/reference/hosts-contacted.md
+  Security model: docs/reference/security-model.md
 
 # Rules
 Collaboration rules: docs/COLLABORATION.md

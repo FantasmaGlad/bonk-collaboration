@@ -10,7 +10,7 @@ Writing follows [COLLABORATION.md](COLLABORATION.md#language-and-writing). One f
 
 A new page gets its line in `site/pages.txt`, or the site build fails. Link to a folder, not to its README.md.
 
-A decision is one paragraph in [decisions.md](decisions.md), under its category: the rule, then its reason. The discussion stays in its issue.
+A decision is one paragraph in [decisions.md](decisions.md), under its category: the rule, then its reason. The discussion stays in its issue. Who decides is on [governance.md](governance.md).
 
 No secret, password, token, local path or personal data enters this repository. See [SECURITY.md](SECURITY.md).
 
