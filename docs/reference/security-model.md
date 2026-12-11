@@ -80,7 +80,7 @@ The CWE Top 25 of 2025, in its order. A weakness that needs a component Bonk doe
 
 | Weakness | Name and scope | Countermeasure |
 | :--- | :--- | :--- |
-| CWE-79 | cross-site scripting: websites | static files, no user content stored or echoed by a server; Content-Security-Policy on bonk-os.app |
+| CWE-79 | cross-site scripting: websites | static files, no user content stored or echoed by a server; Content-Security-Policy on every site ([hardening](#hardening)) |
 | CWE-89 | SQL injection: not applicable | Bonk and its sites use no SQL database |
 | CWE-352 | cross-site request forgery: websites, bonk:// | the sites hold no session and change no state; a bonk:// link selects an image and writes nothing |
 | CWE-862 | missing authorization: disk access | a raw disk is opened only through the system's own authorization: polkit, UAC, authopen |
@@ -106,6 +106,14 @@ The CWE Top 25 of 2025, in its order. A weakness that needs a component Bonk doe
 | CWE-639 | authorization bypass through a user-controlled key: not applicable | no multi-user resource is addressed by a key |
 | CWE-770 | allocation without limits: readers, downloads | sizes bounded before allocation; downloads stop at the signed size; responses read under a limit; identifiers of 128 bytes, proxy addresses of 2048 bytes, credentials of 255 bytes at most |
 
+## Hardening
+
+Release builds keep integer overflow checks (overflow-checks in Cargo.toml).
+
+The build workflow reads the headers of every executable it produces. It refuses a Linux executable that is not position independent, lacks full RELRO or has an executable stack, the static musl ones included, and a Windows executable without ASLR, DEP or Control Flow Guard (.github/workflows/build.yml).
+
+The sites bonk-os.app, packages.bonk-os.app, docs.bonk-os.app and security.bonk-os.app send Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options: nosniff and X-Frame-Options. catalog.bonk-os.app serves the signed catalog read by Bonk, and no page.
+
 ## Verification
 
-Every pull request runs the tests, clippy with warnings as errors, CodeQL, zizmor and actionlint. Readers of outside formats are fuzzed in CI. A drive written by Bonk is booted under QEMU in BIOS, UEFI and Secure Boot before each release ([../procedures/ci.md](../procedures/ci.md)), and the checks of [../hardware-tests.md](../hardware-tests.md) run on real hardware.
+Every pull request runs the tests, clippy with warnings as errors, CodeQL, zizmor and actionlint. Readers of outside formats are fuzzed in CI. Line coverage is measured every week, with a floor of 80 %, and the linux-x86_64 release executable is built twice and compared. A drive written by Bonk is booted under QEMU in BIOS, UEFI and Secure Boot before each release ([../procedures/ci.md](../procedures/ci.md)), and the checks of [../hardware-tests.md](../hardware-tests.md) run on real hardware.

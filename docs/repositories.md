@@ -8,7 +8,7 @@ Every main branch is protected, administrators included: force push and deletion
 
 The application: window, command line, Android application, boot code, vault.
 
-[github.com/FantasmaGlad/Bonk](https://github.com/FantasmaGlad/Bonk), MIT. Required checks: ci result, CodeQL (Rust), zizmor and actionlint. Other workflows: native and cross builds, fuzzing, QEMU boot tests, BIOS boot code, dependencies (cargo deny), Android, binaries and release, packages, SBOM, distribution, and a Windows Defender scan.
+[github.com/FantasmaGlad/Bonk](https://github.com/FantasmaGlad/Bonk), MIT. Required checks: ci result, CodeQL (Rust), zizmor and actionlint. Other workflows: native and cross builds, fuzzing, QEMU boot tests, BIOS boot code, dependencies (cargo deny), line coverage, repeatable build, Android, binaries and release, packages, SBOM, distribution, and a Windows Defender scan.
 
 QEMU boot tests run before each release: Windows, Linux in BIOS, UEFI and Secure Boot, and the vault. Windows Defender scans the Windows files of each published release on x86_64 and ARM64 and runs the programs under real-time protection; a detection fails the run.
 
@@ -46,13 +46,13 @@ The Gentoo overlay: `emerge --autounmask sys-apps/bonk-bin`.
 
 The security contact page [security.bonk-os.app](https://security.bonk-os.app): policy, public key, signed security.txt.
 
-[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Required checks: key fingerprint and security.txt signature, and actionlint.
+[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Static files on GitHub Pages behind Cloudflare. Required checks: key fingerprint and security.txt signature, and actionlint.
 
 ## bonk-collaboration
 
 This repository: project documentation, published at [docs.bonk-os.app](https://docs.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed to GitHub Pages from main. Required checks: the site build, which also fails when a page is missing from site/pages.txt, and actionlint.
+[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed from main to GitHub Pages, behind Cloudflare. Required checks: the site build, which also fails when a page is missing from site/pages.txt, and actionlint.
 
 ## GitLab copies
 
