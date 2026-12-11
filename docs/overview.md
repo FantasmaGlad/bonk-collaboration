@@ -54,4 +54,4 @@ These do not change without a decision in [decisions.md](decisions.md).
 
 ## Hosts
 
-Bonk is published for Linux, Windows, macOS, Android, ChromeOS and FreeBSD. The validation of each host is on [status.md](status.md). Builds and system floors are on [reference/platforms.md](reference/platforms.md).
+The hosts Bonk is published for, their builds and their system floors are on [reference/platforms.md](reference/platforms.md). The validation of each host is on [status.md](status.md).

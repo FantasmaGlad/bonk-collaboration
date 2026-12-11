@@ -60,7 +60,7 @@ Validate at the boundaries (user input, network, files, system calls) and handle
 
 ## Platforms
 
-Bonk runs on Linux, Windows, macOS, Android, ChromeOS and FreeBSD. Any change that touches the system (files, disks, processes, privileges, network, hardware, windowing) is checked and implemented for every host, or the host left out is named in the pull request and in [status.md](status.md). Platform code lives behind a common interface.
+Bonk runs on the hosts of [reference/platforms.md](reference/platforms.md#hosts). Any change that touches the system (files, disks, processes, privileges, network, hardware, windowing) is checked and implemented for every host, or the host left out is named in the pull request and in [status.md](status.md). Platform code lives behind a common interface.
 
 ## Security
 
