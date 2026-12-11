@@ -38,7 +38,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | User | commands, paths, addresses, settings | command line parsed by clap into typed values; --yes required to write; a setting never authorizes a write |
 | Web page | a bonk://install/ID link | the link carries a catalog identifier, checked as lowercase ASCII of 128 bytes at most; the window opens with the image chosen and writes nothing |
 | Network | catalog, checksum files, images | TLS 1.2 or 1.3 through rustls, system trusted roots; signature and checksum checked on what was received; every response read under a size limit |
-| Catalog | manifest fields | signature first, then a strict parse: https addresses only, relative paths without .. for vault files, plain file names, 64 hexadecimal digits per checksum |
+| Catalog | manifest fields | signature first, then a strict parse: https addresses only, http admitted for an onion mirror, relative paths without .. for vault files, plain file names, 64 hexadecimal digits per checksum |
 | Image file | partition tables, ISO 9660, UDF, WIM, zip, vhd, vhdx, qcow2, vmdk, compressed streams | readers in bonk-core, which forbids unsafe code; sizes and offsets bounded before any allocation; one fuzz target per reader |
 | Elevated side | one disk handle | Bonk never starts elevated; UDisks2 and polkit, authopen or the UAC helper open the one disk asked for; the helper filters the disk again and serves only that disk; image readers never run elevated |
 | Target disk | sectors written, sectors read back | exclusive open, unmount, identity checked again, read back compared |
@@ -86,7 +86,7 @@ The CWE Top 25 of 2025, in its order. A weakness that needs a component Bonk doe
 | CWE-862 | missing authorization: disk access | a raw disk is opened only through the system's own authorization: polkit, UAC, authopen |
 | CWE-787 | out-of-bounds write: readers, FAT32 and exFAT writers | Rust bounds checks; unsafe code forbidden in bonk-core, bonk-net, bonk-catalog and bonk-ops |
 | CWE-22 | path traversal: catalog, archives, downloads | catalog paths must be relative without .. or a drive letter; a download name is one plain path segment; the cache is keyed by checksum; files of an ISO are written into the FAT32 that Bonk creates on the target, never onto the host |
-| CWE-416 | use after free: all code | Rust ownership; unsafe code limited to system and JNI calls in bonk-hal, bonk-gui and bonk-android |
+| CWE-416 | use after free: all code | Rust ownership; unsafe code limited to system and JNI calls in bonk-hal, bonk-optical, bonk-gui and bonk-android |
 | CWE-125 | out-of-bounds read: readers | Rust bounds checks; sizes and offsets bounded before use; fuzzing |
 | CWE-78 | OS command injection: host tools | tools run by argument vector, without a shell; the one PowerShell script takes only numbers and a filesystem name from a closed list, and the label through an environment variable |
 | CWE-94 | code injection: catalog, links | no value from outside is evaluated as code; a link or a catalog entry is data, checked field by field |
@@ -110,7 +110,7 @@ The CWE Top 25 of 2025, in its order. A weakness that needs a component Bonk doe
 
 Release builds keep integer overflow checks (overflow-checks in Cargo.toml).
 
-The build workflow reads the headers of every executable it produces. It refuses a Linux executable that is not position independent, lacks full RELRO or has an executable stack, the static musl ones included, and a Windows executable without ASLR, DEP or Control Flow Guard (.github/workflows/build.yml).
+The build workflow reads the headers of every executable it produces. It refuses a Linux or FreeBSD executable that is not position independent, lacks full RELRO or has an executable stack, the static musl ones included, and a Windows executable without ASLR, DEP or Control Flow Guard (.github/workflows/build.yml).
 
 The sites bonk-os.app, packages.bonk-os.app, docs.bonk-os.app and security.bonk-os.app send Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options: nosniff and X-Frame-Options. catalog.bonk-os.app serves the signed catalog read by Bonk, and no page.
 

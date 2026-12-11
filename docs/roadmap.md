@@ -6,8 +6,7 @@ What Bonk intends to add during 2027, and what it does not intend to do. The tab
 
 | Subject | Intended result |
 | :--- | :--- |
-| Optical discs | bonk burn writes an image to a CD, DVD or BD on every host, through one MMC engine written in Rust and no host tool; the disc is read back and compared, as a key is |
-| FreeBSD | FreeBSD as a host: command line, window, key writing, packages |
+| Optical discs | bonk burn, published on Linux, burns a CD, DVD or BD on every other host through the same MMC engine, with no host tool |
 | Catalog coverage | every image of the catalog has a route proved by a boot under QEMU, or a refusal that names the alternative; i686 ISO files and more families boot from the vault |
 | Catalog signature | an offline root key signs a short-lived signing key, so a signing key is replaced without a release of Bonk |
 | Archives | bzip2 and 7z sources read in place, like gzip, xz, zstd and zip |
@@ -17,7 +16,7 @@ What Bonk intends to add during 2027, and what it does not intend to do. The tab
 | Portable keys | a key that runs a system and keeps its data: Linux live with persistence, Windows To Go |
 | Mac | a Windows key for Intel Macs, and a macOS installer key |
 | Windows setup | bonk customize windows writes an answer file for an unattended installation |
-| Channels | winget and AUR packages, built from the files of the release; signed release tags |
+| Channels | winget and AUR packages, built from the files of the release |
 | UEFI loader | a loader written in Rust replaces GRUB in UEFI on x86_64 and ARM64; GRUB stays for BIOS |
 
 ## Not planned

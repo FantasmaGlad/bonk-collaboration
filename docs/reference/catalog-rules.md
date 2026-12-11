@@ -6,7 +6,7 @@ The catalog format is defined by the reader in Bonk (crates/bonk-catalog/src/man
 
 1. Any bootable system: a distribution, a modified build of another system, a rescue compilation, a paid system. A third-party build carries a non-affiliation notice, the not_affiliated_with field, shown by the window, the Android application and the website.
 2. Source of the author: a file served by its author or by a mirror the author names. Published checksum, or one computed once and stated as such. No third-party relay. An image behind an account or a payment gets its official page only, never written.
-3. Bootable from a key: otherwise listed, never written, unless a route is proved under QEMU (vault, hybrid).
+3. Bootable from a key: otherwise listed, never written, unless a route is proved under QEMU (vault, hybrid). The media field of an image names what it is made for: usb, sd or optical.
 4. Logo: always the official logo, its source recorded in icon_source, a 96 px square PNG. Without a square logo, the icon of the official installer. Never invented.
 5. Release date read from the publisher: a system whose publisher gives none stays out.
 6. Desktop confirmed at the source or left empty, never guessed; minimum memory only when the publisher states it.

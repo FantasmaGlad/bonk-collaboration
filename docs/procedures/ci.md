@@ -24,7 +24,7 @@ Read the log before running again.
 
 ## When workflows run
 
-Linux runs on every pull request; Windows and macOS when system code changes; the full matrix on Monday and on demand; binaries at tags and on Monday.
+Linux and FreeBSD, in a virtual machine, run on every pull request that changes the code or its build; Windows and macOS when system code changes; the full matrix on Monday and on demand; binaries at tags and on Monday.
 
 Two workflows of Bonk run on Monday and when their own file changes. Coverage runs the workspace tests under cargo llvm-cov, writes the line, function and region rates to the run summary, and fails below 80 % of lines. The repeatable build builds the linux-x86_64 release executable twice from a clean tree and fails when the two SHA-256 differ.
 

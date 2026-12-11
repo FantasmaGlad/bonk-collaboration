@@ -24,7 +24,7 @@ The window refuses to start with --proxy.
 
 ## Tor
 
-Bonk never installs Tor. Incognito uses a Tor client already listening on the device, on port 9050 or 9150, and nothing reaches the network until it answers.
+Bonk never installs Tor. Incognito uses a Tor client already listening on the device, on port 9050, 9150 or one of 9051 to 9059, and nothing reaches the network until it answers.
 
 ## Certificates
 

@@ -28,6 +28,10 @@ A Windows ISO is not copied raw: Bonk writes its own partition table and a FAT32
 
 The default table is MBR, which boots in UEFI, and in BIOS with 512-byte sectors and an x86 boot manager. GPT is written on request and boots in UEFI only. An MBR table cannot address a drive beyond 2 TiB, and asking for one there is an error.
 
+## Optical disc
+
+bonk burn writes an image to a blank CD, DVD or BD, then reads the disc back, on Linux. bonk list gives the stable identifier of the drive. --yes confirms the burn, --dry-run describes it without writing, --sha256 checks the file first, and --no-verify leaves out the read-back. A drive without a disc, a pressed disc and a disc already written are refused with E2006. The MMC commands are sent by Bonk's own code (crates/bonk-optical) through SG_IO, with no host tool.
+
 ## Format
 
 bonk format returns a drive to storage use. The default table is GPT; the filesystem is FAT32 up to 32 GiB and exFAT above. FAT32 and exFAT are written by Bonk, and are the only filesystems written to an image file. NTFS and ext4 go through the host's own tools; when a tool is missing, the format fails with E7002, and bonk capabilities says what the host allows.

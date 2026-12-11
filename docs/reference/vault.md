@@ -16,7 +16,7 @@ In BIOS, Bonk writes boot.img in the MBR and core.img in the free sectors after 
 
 ## Families
 
-A family tells GRUB how to boot the ISOs of one system: the files that recognize it, the label prefix, the kernel, the initrd, the options and where they live. Families are data, in crates/bonk-core/src/vault/families.json; the catalog serves that file as it is at the tag of the latest Bonk release (17 families at v0.1.13). When the served families cannot be read, Bonk uses its own copy.
+A family tells GRUB how to boot the ISOs of one system: the files that recognize it, the label prefix, the kernel, the initrd, the options and where they live. Families are data, in crates/bonk-core/src/vault/families.json; the catalog serves that file as it is at the tag of the latest Bonk release. When the served families cannot be read, Bonk uses its own copy.
 
 A value that would escape a menu string or the kernel line is refused. A path may hold one wildcard (*) in its file name, for a kernel named by its version; it must match exactly one file. --families replaces the served families with a local file, checked by the same rules, so a family is proved before the catalog serves it.
 

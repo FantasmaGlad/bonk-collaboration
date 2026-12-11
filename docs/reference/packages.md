@@ -18,10 +18,12 @@
 | rpm/ and rpm/bonk.repo | DNF and zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
 | arch/x86_64, arch/aarch64, arch/pentium4, arch/riscv64 | pacman |
 | termux/ | pkg under Termux, aarch64 and x86_64 |
-| scoop/bonk.json | Scoop |
+| freebsd/amd64, freebsd/aarch64, freebsd/i386, freebsd/riscv64 | pkg on FreeBSD |
+| scoop/bonk.json, scoop/bonk-cli.json | Scoop |
 | download/ | stable address of each file of the latest release, see [downloads.md](downloads.md#paths) |
 | install.sh, install.ps1 | command line without a window, checksum and signature checked |
 | bonk.gpg, bonk.asc | public package key |
+| bonk-pkg.pub | public key of the FreeBSD repositories |
 
 ## Two products
 
@@ -32,9 +34,11 @@ bonk carries the window and the command line; bonk-cli carries the command line 
 | Key | Signs | Fingerprint |
 | :--- | :--- | :--- |
 | package, RSA 4096 | APT, DNF, pacman, Termux | 8DE680FFBE475B663E8B019A757866E34D67014B |
-| release, ed25519 | SHA256SUMS of a release | 9F67B75803CE75260FB0D8952F20472E7865EDF1 |
+| release, ed25519 | SHA256SUMS and the tag of a release | 9F67B75803CE75260FB0D8952F20472E7865EDF1 |
 | report, ed25519 | security.txt, reports | A782AC57321A862C2ED8F0FB34F15332E2A07A30 |
 | catalog, Ed25519 | catalog.json | trusted-keys.txt in Bonk |
+
+The FreeBSD repositories are signed by an RSA 4096 key of their own; the SHA-256 of bonk-pkg.pub is b89dbd59658bdd42cb3adb6e526527d0b32651e592966712dc12b9425582f792, and install.sh carries it.
 
 Private keys live only in protected CI environments or offline. A new package key would make every user import it again, so the package key is extended rather than replaced.
 
@@ -42,4 +46,4 @@ Expiry dates: package key 2031-10-30, release key 2028-11-26, report key 2028-10
 
 ## Install script
 
-install.sh checks the signature of SHA256SUMS with gpg, and the provenance of the file with gh, signed in, or with cosign and jq. When a tool is missing, it warns and names what was not checked; with none of them, it stops unless BONK_INSECURE=1 is set.
+install.sh checks the signature of SHA256SUMS with gpg, and the provenance of the file with gh, signed in, or with cosign and jq. When a tool is missing, it warns and names what was not checked; with none of them, it stops unless BONK_INSECURE=1 is set. Under Termux, and as root on FreeBSD, it adds Bonk's signed repository to pkg and installs from it.
