@@ -32,7 +32,7 @@ The [documentation map](docs/) lists every file and what it owns.
 
 ## Changes
 
-Questions and reports go through an issue, changes through a pull request, one subject each. See [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+Questions and reports go through an issue, changes through a pull request, one subject each. See [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 
 ## License
 

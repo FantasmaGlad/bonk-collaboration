@@ -32,4 +32,5 @@ Reference: docs/reference/README.md
 # Rules
 Collaboration rules: docs/COLLABORATION.md
 Contributing: docs/CONTRIBUTING.md
+Code of conduct: docs/CODE_OF_CONDUCT.md
 Security: docs/SECURITY.md

@@ -15,4 +15,5 @@ One fact lives in one file; the others link to it.
 | [reference/](reference/) | lasting technical facts, one file per subject |
 | [COLLABORATION.md](COLLABORATION.md) | rules every change follows, in every repository |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to propose a change to this repository |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | the code of conduct this repository follows |
 | [SECURITY.md](SECURITY.md) | how to report a vulnerability, and its scope |
