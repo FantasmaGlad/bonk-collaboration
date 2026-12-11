@@ -16,7 +16,11 @@ A proxy that does not answer is an error, never a direct connection. A configura
 
 A user name and a password each hold 255 bytes at most (RFC 1929). The password never goes in a process argument: bonk config set proxy, with no value, reads the address from standard input. Every output masks the password, and secrets are wiped from memory when they are dropped.
 
-The configuration file is private to its user (mode 0600 on Unix), written atomically under an exclusive lock. The window refuses to start with --proxy.
+A saved proxy keeps its login apart from the settings. config.json holds the address alone; the file proxy-credentials, beside it, holds one line, the address with its user name and password. Both files are private to their user (mode 0600 on Unix) and replaced by rename under one exclusive lock; on Android they are in the application's private storage, which its backups leave out.
+
+The login is replaced by bonk config set proxy or by editing proxy-credentials, and removed with the proxy. It is used only when its address equals the one in config.json, so it is never sent to another proxy. A config.json that still holds a login is read as before, and split at the next change of a setting.
+
+The window refuses to start with --proxy.
 
 ## Tor
 
