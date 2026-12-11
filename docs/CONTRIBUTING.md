@@ -12,7 +12,7 @@ A new page gets its line in `site/pages.txt`, or the site build fails. Link to a
 
 A decision is one paragraph in [decisions.md](decisions.md), under its category: the rule, then its reason. The discussion stays in its issue. Who decides is on [governance.md](governance.md).
 
-No secret, password, token, local path or personal data enters this repository. See [SECURITY.md](SECURITY.md).
+No secret, password, token, local path or personal data enters this repository. See [SECURITY.md](SECURITY.md). Conduct follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 The site [docs.bonk-os.app](https://docs.bonk-os.app) is built by mdBook from main after each merge. To preview it, with [mdBook](https://github.com/rust-lang/mdBook) installed:
 
