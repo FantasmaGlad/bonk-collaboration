@@ -52,7 +52,7 @@ Bonk reads an image inside a compressed stream, an archive or a virtual machine 
 
 ## Platforms and distribution
 
-Bonk runs on every system it writes drives for: Linux with glibc 2.17 or later on x86_64, aarch64 and i686, with glibc 2.27 or later on riscv64 since 0.1.11, and with musl; Windows on x86_64, ARM64 and x86; macOS on ARM64 and Intel; FreeBSD 14 or later on x86_64, aarch64, i686 and riscv64 since 0.1.14. One binary is built per architecture and libc, never per distribution, and the command line is the common base of every host: [reference/platforms.md](reference/platforms.md). A drive can be made from whatever system is at hand, and a package only wraps the same tested binary.
+Bonk runs on every system it writes drives for; the hosts, their architectures and their floors are on [reference/platforms.md](reference/platforms.md#hosts). One binary is built per architecture and libc, never per distribution, and the command line is the common base of every host. A drive can be made from whatever system is at hand, and a package only wraps the same tested binary.
 
 The Android application is built with minSdk 26, targetSdk 36 and compileSdk 37.2, and writes to USB drives without root. A phone writes a drive with the same rules as a computer, without changes to its system.
 
