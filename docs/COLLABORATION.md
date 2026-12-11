@@ -10,7 +10,7 @@ Sentences are short and factual, without filler, superlatives or marketing words
 
 ## Git
 
-One working branch at a time, named type/short-topic. Every change reaches main through a pull request; main takes no direct commit and no force push.
+One working branch at a time, named type/short-topic. Every change reaches main through a pull request; main takes no direct commit and no force push. The formulas of homebrew-bonk and the ebuilds of bonk-overlay are the exception: a bot pushes them ([repositories.md](repositories.md)).
 
 Commits follow Conventional Commits, lowercase, with a scope, in the imperative: fix(parser): reject truncated headers. Types: feat, fix, perf, test, docs, build, ci, chore, revert. The body lists the root causes fixed, the mechanisms added and the checks run. One commit is one coherent change: a restructuring and a behavior change never share a commit.
 
@@ -60,7 +60,7 @@ Validate at the boundaries (user input, network, files, system calls) and handle
 
 ## Platforms
 
-Bonk runs on Linux, Windows, macOS, Android and ChromeOS. Any change that touches the system (files, disks, processes, privileges, network, hardware, windowing) is checked and implemented for every host, or the host left out is named in the pull request and in [status.md](status.md). Platform code lives behind a common interface.
+Bonk runs on Linux, Windows, macOS, Android, ChromeOS and FreeBSD. Any change that touches the system (files, disks, processes, privileges, network, hardware, windowing) is checked and implemented for every host, or the host left out is named in the pull request and in [status.md](status.md). Platform code lives behind a common interface.
 
 ## Security
 

@@ -1,8 +1,6 @@
 # Overview
 
-Bonk writes bootable drives (USB keys, SD cards, external disks) from Linux, Windows, macOS, Android and ChromeOS. One binary holds the window and the command line; a command-line-only build serves servers and terminals; an Android application covers phones. The command line is the common base: nothing exists only in the window.
-
-Bonk is designed to be fast, convenient and reliable.
+Bonk writes bootable drives (USB keys, SD cards, external disks) from Linux, Windows, macOS, Android, ChromeOS and FreeBSD, and burns optical discs from Linux. One binary holds the window and the command line; a command-line-only build serves servers and terminals; an Android application covers phones. The command line is the common base: nothing exists only in the window.
 
 ## Principles
 
@@ -28,7 +26,8 @@ Rust, in a Cargo workspace, edition 2024; the compiler version is pinned in rust
 | :--- | :--- |
 | bonk | the only binary: window without a command, command line otherwise |
 | bonk-core | pure code over a BlockDevice trait: partition tables, FAT32, exFAT, BIOS boot code, ISO 9660, UDF, WIM, write, read back, GPT repair, image analysis, route choice, vault |
-| bonk-hal | safety filter and the Platform trait: enumeration, raw access, unmount, privileges; all system-specific code |
+| bonk-hal | safety filter and the Platform trait: enumeration, raw access, unmount, privileges; the system-specific code of disks |
+| bonk-optical | optical drives: MMC commands, burn and read back; SG_IO on Linux |
 | bonk-ops | the single write gate and the stable error codes; no network |
 | bonk-net | the single network route: http, https and socks5h proxies, Tor detection, HTTP client |
 | bonk-catalog | resumable downloads through bonk-net, signed catalog, vault GRUB assembly |
@@ -44,7 +43,7 @@ bonk-core depends on nothing in the workspace and on no system API. bonk-cli and
 These do not change without a decision in [decisions.md](decisions.md).
 
 1. A host system disk is never listed nor writable. An internal disk is listed only on request, with --show-internal or the view.show_internal setting, and written only with --force or after a confirmation in the window. The target's identity is checked again immediately before the write. Command line: --yes is required, --dry-run exists, the target is named by a stable identifier.
-2. The interface never runs as root or administrator. Only disk operations are elevated: UDisks2 and polkit, a UAC helper, authopen.
+2. The interface never runs as root or administrator. Only disk operations are elevated: UDisks2 and polkit, a UAC helper, authopen. FreeBSD has no such elevation: there the command line writes as root, through doas or sudo.
 3. The image is checked before writing and the drive read back after.
 4. No telemetry.
 5. No image is ever hosted or redistributed: official addresses and checksums only.
@@ -55,4 +54,4 @@ These do not change without a decision in [decisions.md](decisions.md).
 
 ## Hosts
 
-Bonk is published for Linux, Windows, macOS, Android and ChromeOS. The validation of each host is on [status.md](status.md). Builds and system floors are on [reference/platforms.md](reference/platforms.md).
+Bonk is published for Linux, Windows, macOS, Android, ChromeOS and FreeBSD. The validation of each host is on [status.md](status.md). Builds and system floors are on [reference/platforms.md](reference/platforms.md).

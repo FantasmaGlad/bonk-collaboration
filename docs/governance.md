@@ -8,7 +8,7 @@ The owner decides. A decision is proposed in an issue labeled decision, on the r
 
 A decision in force wins over [COLLABORATION.md](COLLABORATION.md). The invariants on [overview.md](overview.md#invariants) and the stable contracts (error codes, exit codes, JSON schemas, service protocol) change only by a decision.
 
-A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTING.md): an issue agrees on it, then a pull request carries it. No one, the owner included, commits to a main branch directly: each main branch is protected, administrators included, and takes only pull requests whose required checks pass ([repositories.md](repositories.md)).
+A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTING.md): an issue agrees on it, then a pull request carries it. No one, the owner included, commits to a main branch directly: each main branch is protected, administrators included, and takes only pull requests whose required checks pass, except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds ([repositories.md](repositories.md)).
 
 ## Roles
 

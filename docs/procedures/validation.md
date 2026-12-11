@@ -21,12 +21,21 @@ export CC_aarch64_linux_android=true
 export AR_aarch64_linux_android=true
 export CC_riscv64gc_unknown_linux_gnu=true
 export AR_riscv64gc_unknown_linux_gnu=true
+export CC_x86_64_unknown_freebsd=true
+export AR_x86_64_unknown_freebsd=true
+export CC_i686_unknown_freebsd=true
+export AR_i686_unknown_freebsd=true
+export CC_aarch64_unknown_freebsd=true
+export AR_aarch64_unknown_freebsd=true
 rustup target add x86_64-pc-windows-gnu \
   i686-pc-windows-gnu x86_64-apple-darwin \
-  aarch64-linux-android riscv64gc-unknown-linux-gnu
+  aarch64-linux-android riscv64gc-unknown-linux-gnu \
+  x86_64-unknown-freebsd i686-unknown-freebsd \
+  aarch64-unknown-freebsd
 for target in x86_64-pc-windows-gnu \
   i686-pc-windows-gnu x86_64-apple-darwin \
-  riscv64gc-unknown-linux-gnu; do
+  riscv64gc-unknown-linux-gnu x86_64-unknown-freebsd \
+  i686-unknown-freebsd aarch64-unknown-freebsd; do
   cargo clippy --workspace --all-targets --locked \
     --target "$target" -- -D warnings
 done
@@ -37,6 +46,6 @@ cargo clippy -p bonk-core -p bonk-ops -p bonk-cli \
 
 Workflows: actionlint and zizmor on .github, no finding.
 
-Boot code: after a change under crates/bonk-core/src/boot, run crates/bonk-core/boot/assemble.sh and check that git diff shows nothing; the BIOS boot workflow must pass.
+Boot code: after a change to a source under crates/bonk-core/boot, run crates/bonk-core/boot/assemble.sh, which writes crates/bonk-core/src/boot, and check that git diff shows nothing else; the BIOS boot workflow must pass.
 
 Tests never open a real disk and never depend on the clock.

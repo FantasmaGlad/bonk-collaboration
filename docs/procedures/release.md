@@ -11,7 +11,7 @@ Release notes: English, for the people who use Bonk. What changes for them, in s
 3. Create the tag vX.Y.Z on the merged commit, signed by the release key (git tag -s; fingerprint on [../reference/packages.md](../reference/packages.md#keys)), check it with git tag -v, then push it. The binaries workflow checks the tagged commit first (format, lint, tests, CodeQL); a failure stops everything. It then builds every target, the packages and the SBOM, and creates a draft release with SHA256SUMS.
 4. Check the draft: same file list as the previous release apart from the version; attestations with gh attestation verify.
 5. Write the release notes from the pull requests merged since the previous tag, one note for each change a user sees.
-6. Publishing starts the distribution workflow: Scoop, Homebrew, AUR and winget manifests attached, then the signed copy on GitLab.
+6. Publishing starts the distribution workflow: Scoop, Homebrew, AUR, Gentoo and winget manifests attached, then the signed copy on GitLab.
 7. Package repositories, the tap, the Gentoo overlay and the site follow within the hour.
 8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the overlay ebuilds, the site's version and links, the GitLab release and its signature.
 

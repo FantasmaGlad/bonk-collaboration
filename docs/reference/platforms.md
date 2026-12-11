@@ -21,8 +21,11 @@ No build uses target-cpu=native nor AVX2.
 | macOS | ARM64, Intel (x86_64), universal; one .dmg each | macOS 12; Intel Macs up to macOS 26, their last |
 | Android | one APK per CPU, ARM64 and x86_64; Termux | Android 8 |
 | ChromeOS | Android application; Linux build in Crostini | the Android and Linux floors above |
+| FreeBSD | x86_64, aarch64, i686, riscv64 | FreeBSD 14 |
 
 The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there. The validation of each host is on [status.md](../status.md).
+
+bonk burn burns a CD, DVD or BD on Linux ([write.md](write.md#optical-disc)).
 
 --notify shows each step and the end of a long command in the system's notifications, on Linux and Windows.
 

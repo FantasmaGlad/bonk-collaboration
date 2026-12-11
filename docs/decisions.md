@@ -14,7 +14,7 @@ Commit co-authors are limited to dependabot[bot], github-actions[bot] and the Fa
 
 Bonk uses as few libraries, host tools and third-party binaries as possible, even if it means rewriting them. Each dependency is code to audit and a supply chain to trust.
 
-CI runs Linux on every pull request, Windows and macOS when system code changes, the full matrix every Monday and on demand, and builds the binaries at each tag and every Monday: [procedures/ci.md](procedures/ci.md#when-workflows-run). A macOS minute costs ten Linux minutes, and the Linux job already lints Windows and macOS by cross-compiling.
+CI runs Linux and FreeBSD, in a virtual machine, on every pull request that changes the code or its build, Windows and macOS when system code changes, the full matrix every Monday and on demand, and builds the binaries at each tag and every Monday: [procedures/ci.md](procedures/ci.md#when-workflows-run). A macOS minute costs ten Linux minutes, and the Linux job already lints Windows and macOS by cross-compiling.
 
 The Rust compiler is pinned in rust-toolchain.toml and raised by Dependabot 7 days after each stable release. A release is built with the compiler its CI used.
 
@@ -52,7 +52,7 @@ Bonk reads an image inside a compressed stream, an archive or a virtual machine 
 
 ## Platforms and distribution
 
-Bonk runs on every system it writes drives for: Linux with glibc 2.17 or later on x86_64, aarch64 and i686, with glibc 2.27 or later on riscv64 since 0.1.11, and with musl; Windows on x86_64, ARM64 and x86; macOS on ARM64 and Intel. One binary is built per architecture and libc, never per distribution, and the command line is the common base of every host: [reference/platforms.md](reference/platforms.md). A drive can be made from whatever system is at hand, and a package only wraps the same tested binary.
+Bonk runs on every system it writes drives for: Linux with glibc 2.17 or later on x86_64, aarch64 and i686, with glibc 2.27 or later on riscv64 since 0.1.11, and with musl; Windows on x86_64, ARM64 and x86; macOS on ARM64 and Intel; FreeBSD 14 or later on x86_64, aarch64, i686 and riscv64 since 0.1.14. One binary is built per architecture and libc, never per distribution, and the command line is the common base of every host: [reference/platforms.md](reference/platforms.md). A drive can be made from whatever system is at hand, and a package only wraps the same tested binary.
 
 The Android application is built with minSdk 26, targetSdk 36 and compileSdk 37.2, and writes to USB drives without root. A phone writes a drive with the same rules as a computer, without changes to its system.
 
