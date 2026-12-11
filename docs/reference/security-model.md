@@ -53,7 +53,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Crafted image | memory-safe readers, bounded sizes, typed errors, fuzzing in CI with a kept corpus, no elevated rights while reading |
 | Tampered download | signature, expiry and sequence of the catalog; SHA-256 and size of each image |
 | Observed traffic | socks5h, https proxy or Tor only; names resolved by the proxy; no fallback to a direct connection; HTTPS_PROXY and ALL_PROXY ignored |
-| Proxy password | configuration file private to its user (mode 0600 on Unix); password never in a process argument, masked in every output, wiped from memory when dropped |
+| Proxy password | kept in proxy-credentials, apart from the settings, private to its user (mode 0600 on Unix) and used only with the address it was saved for; never in a process argument, masked in every output, wiped from memory when dropped |
 | Web page | bonk:// carries an identifier only; a write needs a confirmation in the window |
 | Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys only in jobs that run no code of the repository |
 | Replaced release | attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
@@ -98,7 +98,7 @@ The CWE Top 25 of 2025, in its order. A weakness that needs a component Bonk doe
 | CWE-122 | heap-based buffer overflow: all code | see CWE-787 |
 | CWE-863 | incorrect authorization: disk access | the elevated side filters the disk again and serves one disk; the safety filter is pure code tested on captures |
 | CWE-20 | improper input validation: every boundary | typed parse at the boundary; release builds keep integer overflow checks (overflow-checks in Cargo.toml) |
-| CWE-284 | improper access control: configuration, helper | configuration file mode 0600, written atomically under an exclusive lock; the UAC helper checks that its pipe belongs to the process that started it |
+| CWE-284 | improper access control: configuration, helper | configuration and proxy credentials files mode 0600, replaced by rename under an exclusive lock; the UAC helper checks that its pipe belongs to the process that started it |
 | CWE-200 | exposure of sensitive information: logs, diagnose | bonk diagnose masks serial numbers and the user name; the proxy password is masked in every output; nothing is sent |
 | CWE-306 | missing authentication for a critical function: write, service | --yes or a confirmation for every write; bonk serve has no network listener |
 | CWE-918 | server-side request forgery: not applicable | Bonk is not a server; it requests only the catalog host and the https addresses of the signed catalog or of the user |
