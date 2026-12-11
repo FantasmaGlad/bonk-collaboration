@@ -24,6 +24,14 @@ Vault, with a Debian live ISO among others: the GRUB menu is shown and each syst
 
 Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
+## Optical disc
+
+bonk burn burns an image to a blank disc in a real drive, on Linux, and the read-back matches the image.
+
+## FreeBSD
+
+On FreeBSD the checks run in virtual machines: on x86_64 and i686 a key is written as root, read back, then booted; the window opens under X11 and under Wayland.
+
 ## Android
 
 Write and read-back from the APK of the release; the key is then checked on a PC with bonk verify.
