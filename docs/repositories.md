@@ -22,7 +22,7 @@ The website [bonk-os.app](https://bonk-os.app): downloads, the catalog of system
 
 The signed catalog of the system images Bonk writes, [catalog.bonk-os.app](https://catalog.bonk-os.app). No image is hosted.
 
-[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours. Required checks: sources and generator, CodeQL (Python) and actionlint. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
+[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours, as static files on GitHub Pages behind Cloudflare, without cache or challenge. Required checks: sources and generator, CodeQL (Python) and actionlint. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
 
 ## bonk-packages
 
