@@ -8,14 +8,14 @@ The owner decides. A decision is proposed in an issue labeled decision, on the r
 
 A decision in force wins over [COLLABORATION.md](COLLABORATION.md). The invariants on [overview.md](overview.md#invariants) and the stable contracts (error codes, exit codes, JSON schemas, service protocol) change only by a decision.
 
-A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTING.md): an issue agrees on it, then a pull request carries it. No one, the owner included, commits to a main branch directly: each main branch is protected, administrators included, and takes only pull requests whose required checks pass, except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds ([repositories.md](repositories.md)).
+A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTING.md): a pull request carries it, after an issue has agreed on it when it goes beyond a small fix. No one, the owner included, commits to a main branch directly: each main branch is protected, administrators included, and takes only pull requests whose required checks pass, except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds ([repositories.md](repositories.md)).
 
 ## Roles
 
 | Role | Held by | Rights and duties |
 | :--- | :--- | :--- |
 | Owner | FantasmaGlad | administers the repositories, the bonk-os.app domain and the signing keys; takes decisions; reviews and merges pull requests; publishes releases as described in [procedures/release.md](procedures/release.md); answers vulnerability reports within the goals of [SECURITY.md](SECURITY.md); enforces the code of conduct |
-| Author of a change | anyone | opens an issue, then a pull request from a fork; follows [COLLABORATION.md](COLLABORATION.md); states what was checked and what was not; holds no write access |
+| Author of a change | anyone | opens a pull request from a fork, after an issue for anything beyond a small fix; follows [COLLABORATION.md](COLLABORATION.md); states what was checked and what was not; holds no write access |
 | Reporter | anyone | reports a bug in an issue, and a vulnerability privately as [SECURITY.md](SECURITY.md) describes |
 | Automation | dependabot[bot], github-actions[bot] | opens dependency updates every Monday; builds, signs and publishes from main and from release tags, with keys limited to those jobs |
 

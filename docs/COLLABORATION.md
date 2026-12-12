@@ -1,6 +1,6 @@
 # Collaboration rules
 
-These rules apply to every Bonk repository. A decision in force in [decisions.md](decisions.md) wins over a rule here. In every repository, a pull request is accepted only when an issue agreed on the change first.
+These rules apply to every Bonk repository. A decision in force in [decisions.md](decisions.md) wins over a rule here. In every repository, a change beyond a small fix, such as a new feature, a behavior change or a new dependency, is agreed on in an issue before its pull request.
 
 ## Language and writing
 
