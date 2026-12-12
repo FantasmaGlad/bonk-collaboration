@@ -66,7 +66,7 @@ Every repository and every Bonk release is copied to gitlab.com, and each GitLab
 
 Downloads are counted without telemetry, as one total: [reference/downloads.md](reference/downloads.md). Tags are never deleted, and every GitHub release from 0.1.7 stays published, since GitHub drops the download count of a deleted release.
 
-Signing keys are read only in environments limited to main or to release tags, and the catalog key in a job that runs no code of its repository; the data branches proofs and counters are protected by a ruleset. A change proposed to a repository never reaches a private key, nor rewrites a published proof or count.
+Signing keys are read only in environments limited to main or to release tags. The catalog key, the release key and the Android keystore are read in jobs that run no code of their repository; the package repositories are signed by the job that builds them. The data branches proofs and counters are protected by a ruleset. A change proposed to a repository never reaches a private key, nor rewrites a published proof or count.
 
 ## Interfaces
 
