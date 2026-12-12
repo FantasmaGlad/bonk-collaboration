@@ -1,6 +1,6 @@
 # Contributing
 
-A change starts as an issue; its pull request to main is accepted once the issue has agreed on the change. Every change follows [COLLABORATION.md](COLLABORATION.md).
+A small fix goes straight to a pull request to main. Anything beyond it, such as a new feature, a behavior change or a new dependency, starts as an issue, and its pull request is accepted once the issue has agreed on the change. Every change follows [COLLABORATION.md](COLLABORATION.md).
 
 One subject per pull request, on a branch named type/short-topic.
 
