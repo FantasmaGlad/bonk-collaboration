@@ -55,7 +55,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Observed traffic | socks5h, https proxy or Tor only; names resolved by the proxy; no fallback to a direct connection; HTTPS_PROXY and ALL_PROXY ignored |
 | Proxy password | kept in proxy-credentials, apart from the settings, private to its user (mode 0600 on Unix) and used only with the address it was saved for; never in a process argument, masked in every output, wiped from memory when dropped |
 | Web page | bonk:// carries an identifier only; a write needs a confirmation in the window |
-| Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys read only in environments limited to main or to release tags, the catalog key in a job that runs no code of its repository |
+| Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys read only in environments limited to main or to release tags; the catalog key, the release key and the Android keystore in jobs that run no code of their repository |
 | Replaced release | attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
 
 ## Design principles
