@@ -12,7 +12,7 @@ bonk-ops depends on bonk-core, bonk-hal and bonk-optical, never on bonk-catalog:
 
 bonk-cli and bonk-gui do not know each other.
 
-System-specific code lives in bonk-hal, behind the Platform trait, and bonk_hal::platform::current() is the one place that picks the system. Known exceptions: the display variables and the bonk:// link that bonk-gui reads before the window opens, accepted by the test; the SG_IO code of bonk-optical; bonk-android.
+System-specific code lives in bonk-hal, behind the Platform trait, and bonk_hal::platform::current() is the one place that picks the system. Known exceptions: the display variables and the bonk:// link that bonk-gui reads before the window opens, accepted by the test; the transports of bonk-optical, SG_IO on Linux and the USB drive that termux-usb hands over on Linux and Android; bonk-android.
 
 bonk-gui and bonk-android both build on bonk-ui, which holds screen state and rules without drawing.
 
