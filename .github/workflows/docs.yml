@@ -24,7 +24,6 @@ jobs:
     timeout-minutes: 10
     env:
       MDBOOK_VERSION: "0.5.4"
-      # mdBook publishes no checksum: this one was taken from the release file and pins it.
       MDBOOK_SHA256: 3f28de05dafca9d0f2eab99c662116b0e37b89b1d96a08f8f430b9eeae958cd7
       LYCHEE_VERSION: "0.24.2"
       LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
@@ -80,7 +79,6 @@ jobs:
     permissions:
       deployments: write
     steps:
-      # The API lists deployments newest first.
       - name: Keep the three latest deployments of each environment
         env:
           GH_TOKEN: ${{ github.token }}
