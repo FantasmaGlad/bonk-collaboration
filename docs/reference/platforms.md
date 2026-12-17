@@ -33,7 +33,7 @@ A CD, DVD or BD is burned on Linux, from the window and the command line, and on
 
 ## Sleep
 
-On Linux, the operations that [write.md](write.md#sleep) names hold a logind lock that keeps the system awake. The Android application holds a partial wake lock while it writes, burns, changes a vault or downloads. Under Termux, Bonk holds no lock, and bonk burn advises running termux-wake-lock before the operation. On Windows, macOS and FreeBSD, Bonk does not keep the system awake.
+On Linux, Bonk keeps the system awake as [write.md](write.md#sleep) describes. The Android application holds a partial wake lock while it writes, burns, changes a vault or downloads. Under Termux, Bonk holds no lock, and bonk burn advises running termux-wake-lock before the operation. On Windows, macOS and FreeBSD, Bonk does not keep the system awake.
 
 ## Targets
 

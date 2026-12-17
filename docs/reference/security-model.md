@@ -56,7 +56,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Proxy password | kept in proxy-credentials, apart from the settings, private to its user (mode 0600 on Unix) and used only with the address it was saved for; never in a process argument, masked in every output, wiped from memory when dropped |
 | Web page | bonk:// carries an identifier only; a write needs a confirmation in the window |
 | Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys read only in environments limited to main or to release tags; the catalog key, the release key, the Android keystore and the package keys in jobs that run no code of their repository |
-| Replaced release | binaries built only from a tag signed by the release key on a commit of main ([release.md](../procedures/release.md#steps)); attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
+| Replaced release | a release built only from a tag signed by the release key on a commit of main ([release.md](../procedures/release.md#steps)); attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
 
 ## Design principles
 
