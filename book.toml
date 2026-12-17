@@ -1,7 +1,7 @@
 [book]
 title = "Bonk documentation"
 language = "en"
-description = "Public documentation of Bonk, the bootable USB drive writer: status, decisions, procedures and technical reference."
+description = "Public documentation of Bonk, which writes bootable drives (USB keys, SD cards, external disks) and burns optical discs: status, decisions, procedures and technical reference."
 src = "."
 
 [build]

@@ -27,12 +27,16 @@ Linux riscv64 is published since 0.1.11, FreeBSD since 0.1.14.
 
 The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there. The validation of each host is on [status.md](../status.md).
 
-bonk burn burns a CD, DVD or BD on Linux ([write.md](write.md#optical-disc)).
+A CD, DVD or BD is burned on Linux, from the window and the command line, and on Android, by the application and by bonk burn under Termux, through a USB drive ([write.md](write.md#optical-disc)).
 
 --notify shows each step and the end of a long command in the system's notifications, on Linux and Windows.
 
+## Sleep
+
+On Linux, Bonk keeps the system awake as [write.md](write.md#sleep) describes. The Android application holds a partial wake lock while it writes, burns, changes a vault or downloads. Under Termux, Bonk holds no lock, and bonk burn advises running termux-wake-lock before the operation. On Windows, macOS and FreeBSD, Bonk does not keep the system awake.
+
 ## Targets
 
-x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. RISC-V has no Windows and no BIOS. The vault boots in BIOS and UEFI on x86_64 and in UEFI on ARM64 and RISC-V, RISC-V under QEMU emulation only ([vault.md](vault.md)).
+x86_64 drives boot in BIOS and UEFI; Secure Boot depends on the image's loader. RISC-V has no Windows and no BIOS. The vault boots in BIOS and UEFI on x86_64 and in UEFI on ARM64 and RISC-V ([vault.md](vault.md)).
 
 An architecture is offered for a system only if its publisher ships an official image for it.

@@ -39,7 +39,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Web page | a bonk://install/ID link | the link carries a catalog identifier, checked as lowercase ASCII of 128 bytes at most; the window opens with the image chosen and writes nothing |
 | Network | catalog, checksum files, images | TLS 1.2 or 1.3 through rustls, system trusted roots; signature and checksum checked on what was received; every response read under a size limit |
 | Catalog | manifest fields | signature first, then a strict parse: https addresses only, http admitted for an onion mirror, relative paths without .. for vault files, plain file names, 64 hexadecimal digits per checksum |
-| Image file | partition tables, ISO 9660, UDF, WIM, zip, vhd, vhdx, qcow2, vmdk, compressed streams | readers in bonk-core, which forbids unsafe code; sizes and offsets bounded before any allocation; one fuzz target per reader |
+| Image file | partition tables, ISO 9660, UDF, WIM, zip, 7z, vhd, vhdx, qcow2, vmdk, compressed streams | readers in bonk-core, which forbids unsafe code; sizes and offsets bounded before any allocation; one fuzz target per reader |
 | Elevated side | one disk handle | Bonk never starts elevated; UDisks2 and polkit, authopen or the UAC helper open the one disk asked for; the helper filters the disk again and serves only that disk; image readers never run elevated |
 | Target disk | sectors written, sectors read back | exclusive open, unmount, identity checked again, read back compared |
 | Service client | JSON lines on standard input | bonk serve listens on no socket; it applies the safeguards of the command line and runs one write at a time |
@@ -55,8 +55,8 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Observed traffic | socks5h, https proxy or Tor only; names resolved by the proxy; no fallback to a direct connection; HTTPS_PROXY and ALL_PROXY ignored |
 | Proxy password | kept in proxy-credentials, apart from the settings, private to its user (mode 0600 on Unix) and used only with the address it was saved for; never in a process argument, masked in every output, wiped from memory when dropped |
 | Web page | bonk:// carries an identifier only; a write needs a confirmation in the window |
-| Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys read only in environments limited to main or to release tags; the catalog key, the release key and the Android keystore in jobs that run no code of their repository |
-| Replaced release | attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
+| Supply chain | Cargo.lock and --locked builds; cargo deny on advisories, licenses and sources; pinned compiler; actions pinned by commit; zizmor, actionlint and CodeQL required on every pull request; signing keys read only in environments limited to main or to release tags; the catalog key, the release key, the Android keystore and the package keys in jobs that run no code of their repository |
+| Replaced release | a release built only from a tag signed by the release key on a commit of main ([release.md](../procedures/release.md#steps)); attestation, signed SHA256SUMS, signed repositories; the install scripts check signature and checksum before installing |
 
 ## Design principles
 
@@ -112,7 +112,7 @@ Release builds keep integer overflow checks (overflow-checks in Cargo.toml).
 
 The build workflow reads the headers of every executable it produces. It refuses a Linux or FreeBSD executable that is not position independent, lacks full RELRO or has an executable stack, the static musl ones included, and a Windows executable without ASLR, DEP or Control Flow Guard (.github/workflows/build.yml).
 
-The sites bonk-os.app, packages.bonk-os.app, docs.bonk-os.app and security.bonk-os.app send Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options: nosniff and X-Frame-Options. catalog.bonk-os.app serves the signed catalog read by Bonk, and no page.
+The sites bonk-os.app, packages.bonk-os.app, docs.bonk-os.app, security.bonk-os.app and catalog.bonk-os.app send Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options: nosniff and X-Frame-Options. catalog.bonk-os.app serves the signed catalog read by Bonk and one HTML page.
 
 ## Verification
 

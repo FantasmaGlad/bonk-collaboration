@@ -1,6 +1,6 @@
 # Overview
 
-Bonk writes bootable drives (USB keys, SD cards, external disks) from Linux, Windows, macOS, Android, ChromeOS and FreeBSD, and burns optical discs from Linux. One binary holds the window and the command line; a command-line-only build serves servers and terminals; an Android application covers phones. The command line is the common base: nothing exists only in the window.
+Bonk writes bootable drives (USB keys, SD cards, external disks) from Linux, Windows, macOS, Android, ChromeOS and FreeBSD, and burns optical discs from Linux, in the window and on the command line, and from Android, in the application and under Termux. One binary holds the window and the command line; bonk-cli, command line only, serves servers and terminals; an Android application covers phones. The command line is the common base: nothing exists only in the window.
 
 ## Principles
 
