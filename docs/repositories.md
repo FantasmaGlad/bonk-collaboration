@@ -26,7 +26,7 @@ The signed catalog of the system images Bonk writes, [catalog.bonk-os.app](https
 
 ## bonk-packages
 
-Signed APT, DNF, Zypper, pacman, FreeBSD pkg and Termux repositories, install scripts and the Scoop manifests, [packages.bonk-os.app](https://packages.bonk-os.app).
+Signed APT, DNF, Zypper, pacman and FreeBSD pkg repositories, Scoop manifests, a signed Termux repository and install scripts, [packages.bonk-os.app](https://packages.bonk-os.app).
 
 [github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: publish result (the decide, site, pkg tool, build, sign, check, script and verification jobs of the publish workflow), actionlint and zizmor. The publish workflow installs the packages for real in Linux images and on Windows, and the FreeBSD packages from the built tree before it is published. A daily job counts downloads on a data branch.
 
