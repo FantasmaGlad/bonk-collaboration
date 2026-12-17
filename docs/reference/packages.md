@@ -24,6 +24,7 @@ Each name links to its install command on packages.bonk-os.app.
 | [Homebrew](https://packages.bonk-os.app/#homebrew) (macOS 12+, Linux) | bonk, bonk-cli | x86_64, ARM64 |
 | [Scoop](https://packages.bonk-os.app/#scoop) (Windows 10+) | bonk, bonk-cli | x86, x86_64, ARM64 |
 | [Termux](https://packages.bonk-os.app/#termux) | bonk, command line only | x86_64, ARM64 |
+| winget (Windows 10+) | bonk, coming: [request to winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/483307) | x86, x86_64, ARM64 |
 | [install.sh, install.ps1](https://packages.bonk-os.app/#scripts) | bonk-cli; bonk through pkg under Termux and on FreeBSD | see [downloads.md](downloads.md) |
 
 Archives, the macOS .dmg, the Windows installer and the Android APK are attached to each release: [downloads.md](downloads.md).
