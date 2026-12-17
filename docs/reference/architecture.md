@@ -12,7 +12,7 @@ bonk-ops depends on bonk-core, bonk-hal and bonk-optical, never on bonk-catalog:
 
 bonk-cli and bonk-gui do not know each other.
 
-System-specific code lives in bonk-hal, behind the Platform trait, and bonk_hal::platform::current() is the one place that picks the system. Known exceptions: the display variables and the bonk:// link that bonk-gui reads before the window opens, accepted by the test; the transports of bonk-optical, SG_IO on Linux and the USB drive that termux-usb hands over on Linux and Android; bonk-android.
+System-specific code lives in bonk-hal, behind the Platform trait, and bonk_hal::platform::current() is the one place that picks the system. Known exceptions: the display variables and the bonk:// link that bonk-gui reads before the window opens, accepted by the test; the transports of bonk-optical, SG_IO on Linux and the USB bulk-only transport over a drive that termux-usb hands over under Termux or that the Android API hands to the application; bonk-android.
 
 bonk-gui and bonk-android both build on bonk-ui, which holds screen state and rules without drawing.
 
@@ -20,7 +20,7 @@ bonk-gui and bonk-android both build on bonk-ui, which holds screen state and ru
 
 1. With --image, the signed catalog gives the address, the checksum and the size.
 2. An address is downloaded into the cache, after the target and the confirmation are checked.
-3. The write job opens the image once, through its reader when it is compressed or inside a zip archive or a virtual machine disk (vhd, vhdx, qcow2, vmdk), analyzes it, chooses the route (raw, Windows extraction, hybrid, or a refusal that names the alternative), and checks the checksum.
+3. The write job opens the image once, through its reader when it is compressed or inside a zip or 7z archive or a virtual machine disk (vhd, vhdx, qcow2, vmdk), analyzes it, chooses the route (raw, Windows extraction, hybrid, or a refusal that names the alternative), and checks the checksum.
 4. The target is opened with the right elevation (UDisks2, UAC helper, authopen; as root on FreeBSD), unmounted, its identity checked again.
 5. Write in 4 MiB blocks, flushed every 16 MiB so the progress follows the drive and not the system cache, read back with the cache dropped, or with a warning when it cannot be, GPT repair, read the table again. A cancel stops between two blocks.
 

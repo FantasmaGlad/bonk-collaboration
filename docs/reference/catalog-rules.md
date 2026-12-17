@@ -6,12 +6,18 @@ The catalog format is defined by the reader in Bonk (crates/bonk-catalog/src/man
 
 1. Any bootable system: a distribution, a modified build of another system, a rescue compilation, a paid system. A third-party build carries a non-affiliation notice, the not_affiliated_with field, shown by the window, the Android application and the website.
 2. Source of the author: a file served by its author or by a mirror the author names. Published checksum, or one computed once and stated as such. No third-party relay. An image behind an account or a payment gets its official page only, never written.
-3. Bootable from a key: otherwise listed, never written, unless a route is proved under QEMU (vault, hybrid). The media field of an image names what it is made for: usb, sd or optical.
+3. Bootable from a key: otherwise listed, and written only through a route proved under QEMU (vault, hybrid) or with --anyway ([routes](#routes)). The media field of an image names what it is made for: usb, sd or optical.
 4. Logo: always the official logo, its source recorded in icon_source, a 96 px square PNG. Without a square logo, the icon of the official installer. Never invented.
 5. Release date read from the publisher: a system whose publisher gives none stays out.
 6. Desktop confirmed at the source or left empty, never guessed; minimum memory only when the publisher states it.
 7. A page behind an anti-robot check is not crossed: the source is read from an address the publisher gives elsewhere, or the system is not admitted.
 8. End of life included: an old, abandoned or development release enters with the channel that says so and a note. Only a technical or source block keeps a system out.
+
+## Routes
+
+Where a catalog image goes is decided once, in crates/bonk-catalog/src/search, and read by bonk write, bonk vault add, the window and the Android application. An image starts from a drive when the catalog says usb_boot or hybrid; from a vault when it starts from a drive or the catalog says vault; from a disc when its media is optical or its file is an ISO image.
+
+bonk catalog list --for TARGET, and the for parameter of catalog.list in bonk serve, keep the images a target takes. A disk keeps those that start from a drive or from a vault. An optical drive keeps the disc images that fit on its disc, counting what an erasure frees on a rewritable one, or on the largest disc it records when it holds no usable disc; an image or a disc of unknown size is kept. A target that is neither a disk nor an optical drive is refused with E1003. An image outside its route is written only with --anyway ([write.md](write.md#write-anyway)).
 
 ## Refused
 

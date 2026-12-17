@@ -28,9 +28,9 @@ Every public text is reference documentation: what the software does, guarantees
 
 ## Safety and writing
 
-Every image has a proved route to a drive, or a refusal that names the alternative. An image that does not boot from a key is listed, and refused by the automatic mode (E3006), unless a route is proved under QEMU. A hybrid write happens only when the catalog says so, after a proved boot; an ISO made for DVD only reaches a key through the vault. A drive that does not boot would have been erased for nothing.
+Every image has a proved route to a drive, or a refusal that names the alternative. An image that does not boot from a key is listed, and refused by the automatic mode (E3006), unless a route is proved under QEMU. A hybrid write happens only when the catalog says so, after a proved boot; an ISO made for DVD only reaches a key through the vault. A catalog image outside its route is copied as it is only on an explicit request (bonk write --anyway, bonk burn --anyway, Write anyway or Burn anyway on screen), after its signed hash is checked and with a warning that the target may not start ([reference/write.md](reference/write.md#write-anyway)). A drive that does not boot would have been erased for nothing.
 
-The window never offers --no-verify. The read back after a write proves that the drive holds the image; only an explicit command-line option skips it.
+The window never offers --no-verify for a write to a drive. The read back after a write proves that the drive holds the image; only an explicit command-line option skips it. A burn offers it in the window, with the warning that the disc is then neither read back nor compared with the image.
 
 The catalog offers only what Bonk writes: a Windows installation whose install.esd holds solid resources over 4 GiB leaves the catalog. Bonk refuses such a file (E3002), since FAT32 caps a file at 4 GiB and a solid resource cannot be split into .swm parts; Microsoft's ISO of the same Windows is the alternative.
 
@@ -40,7 +40,7 @@ The vault boots with Secure Boot disabled, without a third-party shim. Its GRUB 
 
 The aarch64 vault boot is checked with boot-qemu.py --arch aarch64 before each release that touches the vault, outside CI, since the hosted runners offer no arm64 machine with KVM.
 
-The riscv64 GRUB image is published after a boot under qemu-system-riscv64 -M virt with the edk2 firmware, since the project has no RISC-V machine or runner.
+The riscv64 GRUB image is published after a boot under qemu-system-riscv64 -M virt with the edk2 firmware, outside CI, since the hosted runners offer no RISC-V machine.
 
 A vault family that needs a change to Bonk's code is served by the catalog only after the release that carries that code. A published Bonk could not boot it otherwise.
 
@@ -66,7 +66,7 @@ Every repository and every Bonk release is copied to gitlab.com, and each GitLab
 
 Downloads are counted without telemetry, as one total: [reference/downloads.md](reference/downloads.md). Tags are never deleted, and every GitHub release from 0.1.7 stays published, since GitHub drops the download count of a deleted release.
 
-Signing keys are read only in environments limited to main or to release tags. The catalog key, the release key and the Android keystore are read in jobs that run no code of their repository; the package repositories are signed by the job that builds them. The data branches proofs and counters are protected by a ruleset. A change proposed to a repository never reaches a private key, nor rewrites a published proof or count.
+Signing keys are read only in environments limited to main or to release tags. The catalog key, the release key, the Android keystore and the package keys are read in jobs that run no code of their repository; the package repositories are signed by the sign job of bonk-packages, in the packages environment, without a checkout. The data branches proofs and counters are protected by a ruleset. A change proposed to a repository never reaches a private key, nor rewrites a published proof or count.
 
 ## Interfaces
 

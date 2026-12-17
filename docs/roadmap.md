@@ -6,10 +6,9 @@ What Bonk intends to add during 2027, and what it does not intend to do. The tab
 
 | Subject | Intended result |
 | :--- | :--- |
-| Optical discs | bonk burn, published on Linux, burns a CD, DVD or BD on every other host through the same MMC engine, with no host tool |
+| Optical discs | bonk burn burns a CD, DVD or BD on Windows, macOS and FreeBSD through the same MMC engine, with no host tool |
 | Catalog coverage | every image of the catalog has a route proved by a boot under QEMU, or a refusal that names the alternative; i686 ISO files and more families boot from the vault |
 | Catalog signature | an offline root key signs a short-lived signing key, so a signing key is replaced without a release of Bonk |
-| Archives | bzip2 and 7z sources read in place, like gzip, xz, zstd and zip |
 | Command line | one progress display and one desktop notification for every long operation |
 | Commands | bonk clone copies a drive to another; bonk check finds bad blocks and false capacities; bonk dos writes a FreeDOS key |
 | RISC-V | the vault booted under qemu-system-riscv64 by the boot bench, with riscv64 images in the catalog |

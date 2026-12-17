@@ -16,19 +16,19 @@ QEMU boot tests run before each release: Windows, Linux in BIOS, UEFI and Secure
 
 The website [bonk-os.app](https://bonk-os.app): downloads, the catalog of systems, install guides, commands.
 
-[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), view-only license. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required checks: the site build and tests, and actionlint.
+[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), view-only license. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required checks: check (lint, tests and build of the site), actionlint and zizmor.
 
 ## bonk-catalog
 
 The signed catalog of the system images Bonk writes, [catalog.bonk-os.app](https://catalog.bonk-os.app). No image is hosted.
 
-[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours, as static files on GitHub Pages behind Cloudflare, without cache or challenge. Required checks: sources and generator, CodeQL (Python) and actionlint. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
+[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours, as static files on GitHub Pages behind Cloudflare, without cache or challenge. Required checks: check (tests of the generator, sources read, catalog read by the published Bonk), actionlint, CodeQL (Python) and zizmor. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
 
 ## bonk-packages
 
 Signed APT, DNF, Zypper, pacman, FreeBSD pkg and Termux repositories, install scripts and the Scoop manifests, [packages.bonk-os.app](https://packages.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: the build and actionlint. The publish workflow installs the packages for real in Linux images and on Windows, and the FreeBSD packages from the built tree before it is published. A daily job counts downloads on a data branch.
+[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: publish result (the jobs of the publish workflow), actionlint and zizmor. The publish workflow installs the packages for real in Linux images and on Windows, and the FreeBSD packages from the built tree before it is published. A daily job counts downloads on a data branch.
 
 ## homebrew-bonk
 
@@ -46,13 +46,13 @@ The Gentoo overlay: `emerge --autounmask sys-apps/bonk-bin`.
 
 The security contact page [security.bonk-os.app](https://security.bonk-os.app): policy, public key, signed security.txt.
 
-[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Static files on GitHub Pages behind Cloudflare. Required checks: key fingerprint and security.txt signature, and actionlint.
+[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Static files on GitHub Pages behind Cloudflare. Required checks: site result (key fingerprint, security.txt signature, site build) and workflow-security result (actionlint and zizmor).
 
 ## bonk-collaboration
 
 This repository: project documentation, published at [docs.bonk-os.app](https://docs.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed from main to GitHub Pages, behind Cloudflare. Required checks: the site build, which also fails when a page is missing from site/pages.txt, and actionlint.
+[github.com/FantasmaGlad/bonk-collaboration](https://github.com/FantasmaGlad/bonk-collaboration), MIT. Built by mdBook on every pull request and deployed from main to GitHub Pages, behind Cloudflare. Required checks: docs result (site build, which also fails when a page is missing from site/pages.txt, and links between pages) and workflow-security result (actionlint and zizmor).
 
 ## GitLab copies
 

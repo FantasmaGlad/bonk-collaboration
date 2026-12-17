@@ -26,11 +26,15 @@ Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
 ## Optical disc
 
-bonk burn burns an image to a blank disc in a real drive, on Linux, and the read-back matches the image.
+bonk burn burns an image to a blank disc in a real drive, on Linux from the window and from the command line, and the read-back matches the image.
+
+A disc is burned through a USB drive from the Android application and with bonk burn under Termux, and read back.
+
+bonk verify compares a burned disc with its image file and with the signed hash of its catalog image; bonk backup copies the disc to a file whose SHA-256 is that of the image.
 
 ## FreeBSD
 
-On FreeBSD the checks run in virtual machines: on x86_64 and i686 a key is written as root, read back, then booted; the window opens under X11 and under Wayland.
+On FreeBSD a key is written as root, read back, then booted; the window opens under X11 and under Wayland. CI runs the same write and boot in FreeBSD x86_64 and i686 virtual machines.
 
 ## Android
 
