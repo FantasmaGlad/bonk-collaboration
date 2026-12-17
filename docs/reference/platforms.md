@@ -21,7 +21,7 @@ No build uses target-cpu=native nor AVX2.
 | macOS | ARM64, Intel (x86_64), universal; one .dmg each | macOS 12; Intel Macs up to macOS 26, their last |
 | Android | one APK per CPU, ARM64 and x86_64; Termux | Android 8 |
 | ChromeOS | Android application; Linux build in Crostini | the Android and Linux floors above |
-| FreeBSD | x86_64, aarch64, i686, riscv64 | FreeBSD 14 |
+| FreeBSD | x86_64, aarch64, i686, riscv64 | FreeBSD 14; i686 on FreeBSD 14 only |
 
 Linux riscv64 is published since 0.1.11, FreeBSD since 0.1.14.
 

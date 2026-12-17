@@ -10,12 +10,31 @@
 | homebrew-bonk | formulas for bonk and bonk-cli | tap fantasmaglad/bonk |
 | bonk-overlay | ebuilds bonk-bin, bonk-cli-bin and the live bonk | Portage repository bonk |
 
+## Channels
+
+Each name links to its install command on packages.bonk-os.app.
+
+| Channel | Products | Architectures |
+| :--- | :--- | :--- |
+| [APT](https://packages.bonk-os.app/#apt) (Debian, Ubuntu) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
+| [DNF](https://packages.bonk-os.app/#dnf), [Zypper](https://packages.bonk-os.app/#zypper) (Fedora, RHEL, openSUSE) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
+| [pacman](https://packages.bonk-os.app/#pacman) (Arch Linux) | bonk, bonk-cli | x86 (pentium4), x86_64, ARM64, RISC-V |
+| [pkg](https://packages.bonk-os.app/#freebsd) (FreeBSD 14+) | bonk, bonk-cli | x86 (FreeBSD 14), x86_64, ARM64, RISC-V |
+| [Portage](https://packages.bonk-os.app/#portage) (Gentoo, overlay bonk) | bonk-bin, bonk-cli-bin, live bonk | amd64, arm64, x86 (SSE2), riscv |
+| [Homebrew](https://packages.bonk-os.app/#homebrew) (macOS 12+, Linux) | bonk, bonk-cli | x86_64, ARM64 |
+| [Scoop](https://packages.bonk-os.app/#scoop) (Windows 10+) | bonk, bonk-cli | x86, x86_64, ARM64 |
+| [Termux](https://packages.bonk-os.app/#termux) | bonk, command line only | x86_64, ARM64 |
+| winget (Windows 10+) | bonk, coming: [request to winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/483307) | x86, x86_64, ARM64 |
+| [install.sh, install.ps1](https://packages.bonk-os.app/#scripts) | bonk-cli; bonk through pkg under Termux and on FreeBSD | see [downloads.md](downloads.md) |
+
+Archives, the macOS .dmg, the Windows installer and the Android APK are attached to each release: [downloads.md](downloads.md).
+
 ## Published tree
 
 | Path | For |
 | :--- | :--- |
 | debian/ | APT, amd64, arm64, i386 and riscv64, signed InRelease |
-| rpm/ and rpm/bonk.repo | DNF and zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
+| rpm/ and rpm/bonk.repo | DNF and Zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
 | arch/x86_64, arch/aarch64, arch/pentium4, arch/riscv64 | pacman |
 | termux/ | pkg under Termux, aarch64 and x86_64 |
 | freebsd/amd64, freebsd/aarch64, freebsd/i386, freebsd/riscv64 | pkg on FreeBSD |
