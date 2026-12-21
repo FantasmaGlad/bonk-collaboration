@@ -43,7 +43,7 @@ The pages under [reference/](reference/) describe the main branch of Bonk. It ho
 | :--- | :--- |
 | Burning | from the window on Linux; from the Android application and under Termux, through a USB drive ([write.md](reference/write.md#optical-disc)) |
 | bonk burn | --image, --erase, --test, --speed, --copies and --anyway |
-| Discs | bonk verify and bonk backup read the disc in a drive; bonk list gives its volume name |
+| Discs | bonk verify and bonk backup read the disc in a drive; bonk serve offers disc.verify and disc.backup; bonk list gives its volume name |
 | Sources | bzip2 streams and 7z archives ([write.md](reference/write.md#sources)) |
 | Catalog | bonk catalog list --for, and the same filter in the window and the Android application; bonk write --anyway |
 | Sleep | on Linux, a write to a drive and a vault add keep the system awake |

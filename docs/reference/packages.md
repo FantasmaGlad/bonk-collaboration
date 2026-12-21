@@ -35,7 +35,7 @@ Archives, the macOS .dmg, the Windows installer and the Android APK are attached
 | Path | For |
 | :--- | :--- |
 | debian/ | APT, amd64, arm64, i386 and riscv64, signed InRelease |
-| rpm/ and rpm/bonk.repo | DNF and Zypper, x86_64, aarch64, riscv64 and i386 (32-bit x86) |
+| rpm/ and rpm/bonk.repo | DNF and Zypper, x86_64, aarch64, riscv64; i386 (32-bit x86) for Zypper |
 | arch/x86_64, arch/aarch64, arch/pentium4, arch/riscv64 | pacman |
 | termux/ | pkg under Termux, aarch64 and x86_64 |
 | freebsd/amd64, freebsd/aarch64, freebsd/i386, freebsd/riscv64 | pkg on FreeBSD |
