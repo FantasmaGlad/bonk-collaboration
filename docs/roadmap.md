@@ -11,7 +11,7 @@ What Bonk intends to add during 2027, and what it does not intend to do. The tab
 | Catalog signature | an offline root key signs a short-lived signing key, so a signing key is replaced without a release of Bonk |
 | Command line | one progress display and one desktop notification for every long operation |
 | Commands | bonk clone copies a drive to another; bonk check finds bad blocks and false capacities; bonk dos writes a FreeDOS key |
-| RISC-V | the vault booted under qemu-system-riscv64 by the boot bench, with riscv64 images in the catalog |
+| RISC-V | the vault booted under qemu-system-riscv64 by the boot bench |
 | Portable keys | a key that runs a system and keeps its data: Linux live with persistence, Windows To Go |
 | Mac | a Windows key for Intel Macs, and a macOS installer key |
 | Windows setup | bonk customize windows writes an answer file for an unattended installation |
