@@ -1,6 +1,6 @@
 # Status
 
-Last update: 2026-12-17.
+Last update: 2026-12-22.
 
 Bonk 0.1.14 was released on 2026-12-11, on GitHub and on GitLab, which keeps the latest two releases. Its tag is signed by the release key. Packages, the Homebrew tap and the Gentoo overlay follow it; SHA256SUMS is signed and the build is attested. Its notes are on the [release page](https://github.com/FantasmaGlad/Bonk/releases/tag/v0.1.14). Tags are never deleted; every release from 0.1.7 stays on GitHub.
 
@@ -14,14 +14,14 @@ Every published host is verified on real hardware, FreeBSD included. The checks 
 | Windows | window and command line, UAC helper; x86_64, ARM64, x86 | real keys; VHD writes in CI |
 | macOS | window and command line, authopen; ARM64 and Intel | real Mac; RAM disk writes in CI |
 | Android | application, ARM64 and x86_64; Termux | real phones |
-| ChromeOS | Android application; command line in Crostini | Chromebook |
+| ChromeOS | Android application; Linux build in Crostini | Chromebook |
 | FreeBSD | window and command line; x86_64, aarch64, i686, riscv64 | real machine; CI writes and boots a key in x86_64 and i686 virtual machines |
 
 ## Online
 
 Downloads are counted each day as described in [reference/downloads.md](reference/downloads.md); the current total is at [bonk-os.app/api/downloads.json](https://bonk-os.app/api/downloads.json).
 
-On 2026-12-11, the signed catalog at catalog.bonk-os.app/v2/catalog.json, sequence 1796989365, lists 135 systems and 693 images, 345 of them with a vault family, and serves 17 vault families and GRUB 2.14.
+The signed catalog is at catalog.bonk-os.app/v2/catalog.json; its number of systems and images, their status and their vault families are on [catalog.bonk-os.app](https://catalog.bonk-os.app).
 
 The package repositories, the Homebrew tap and the Gentoo overlay follow each release, see [reference/packages.md](reference/packages.md). The workflows and required checks of each repository are on [repositories.md](repositories.md).
 
@@ -33,4 +33,17 @@ Android: an image written from an address must fit in the free space of the appl
 
 Vault: an i686 ISO of a known family is taken for x86_64.
 
-Optical discs: bonk burn runs on Linux.
+Optical discs: Bonk 0.1.14 burns on Linux, from the command line, an image given as a file.
+
+## On main, after 0.1.14
+
+The pages under [reference/](reference/) describe the main branch of Bonk. It holds these changes, which 0.1.14 does not have:
+
+| Subject | Change |
+| :--- | :--- |
+| Burning | from the window on Linux; from the Android application and under Termux, through a USB drive ([write.md](reference/write.md#optical-disc)) |
+| bonk burn | --image, --erase, --test, --speed, --copies and --anyway |
+| Discs | bonk verify and bonk backup read the disc in a drive; bonk list gives its volume name |
+| Sources | bzip2 streams and 7z archives ([write.md](reference/write.md#sources)) |
+| Catalog | bonk catalog list --for, and the same filter in the window and the Android application; bonk write --anyway |
+| Sleep | on Linux, a write to a drive and a vault add keep the system awake |

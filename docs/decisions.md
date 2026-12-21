@@ -76,7 +76,7 @@ A bonk://install/ID link carries an identifier of the signed catalog, never a wr
 
 ## Catalog, network and sites
 
-Consumer Windows is listed with its official page only, never through a relay. Bonk takes an image from its publisher only.
+Consumer Windows is listed with its official page only, never through a relay. Bonk takes an image from its publisher, or from a mirror the publisher names.
 
 The catalog is open to any bootable system, with a non-affiliation notice for a third-party build; a system whose image is served only behind an account gets its official page only ([reference/catalog-rules.md](reference/catalog-rules.md#admission)).
 

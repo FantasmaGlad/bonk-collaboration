@@ -28,7 +28,7 @@ Raspberry Pi OS written to an SD card boots on a Raspberry Pi.
 
 bonk burn burns an image to a blank disc in a real drive, on Linux, and the read-back matches the image.
 
-Before the release that publishes them, these checks run as well: a disc is burned from the window and with bonk burn on Linux, and through a USB drive from the Android application and with bonk burn under Termux, and the read-back matches the image; bonk verify compares the burned disc with its image file and with the signed hash of its catalog image; bonk backup copies the disc to a file whose SHA-256 is that of the image.
+Before the release that publishes them, these checks run as well: a disc is burned from the window and with bonk burn on Linux, and through a USB drive from the Android application and with bonk burn under Termux, and the read-back matches the image; bonk verify compares the burned disc with its image file and with the signed hash of its catalog image; bonk backup copies the disc to a file whose SHA-256 is that of the image; --erase burns a rewritable disc that holds data, --test leaves the disc blank, --speed and --copies burn at the speed and in the number asked, and --anyway burns a catalog image that is not a disc image.
 
 ## FreeBSD
 

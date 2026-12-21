@@ -17,7 +17,7 @@ The catalog format is defined by the reader in Bonk (crates/bonk-catalog/src/man
 
 Where a catalog image goes is decided once, in crates/bonk-catalog/src/search, and read by bonk write, bonk vault add, the window and the Android application. An image starts from a drive when the catalog says usb_boot or hybrid; from a vault when it starts from a drive or the catalog says vault; from a disc when its media is optical or its file is an ISO image.
 
-bonk catalog list --for TARGET, and the for parameter of catalog.list in bonk serve, keep the images a target takes. A disk keeps those that start from a drive or from a vault. An optical drive keeps the disc images that fit on its disc, counting what an erasure frees on a rewritable one; when the disc cannot be measured, the room is the largest capacity of its kind, if that kind is known and not pressed, otherwise of the largest kind the drive records; an image or a disc of unknown size is kept. A target that is neither a disk nor an optical drive is refused with E1003. An image outside its route is written only with --anyway ([write.md](write.md#write-anyway)).
+bonk catalog list --for TARGET, and the for parameter of catalog.list in bonk serve, keep the images a target takes. A disk keeps those that start from a drive or from a vault. An optical drive keeps the disc images that fit on its disc, counting what an erasure frees on a rewritable one; when the disc cannot be measured, the room is the largest capacity of its kind, if that kind is known and not pressed, otherwise of the largest kind the drive records; an image or a disc of unknown size is kept. A target that is neither a disk nor an optical drive is refused with E1003. The window and the Android application apply the same filter to the drive or burner chosen, and Whole list shows every image. An image outside its route is written only with --anyway ([write.md](write.md#write-anyway)).
 
 ## Refused
 
@@ -33,7 +33,7 @@ bonk catalog list --for TARGET, and the for parameter of catalog.list in bonk se
 | System | Reason |
 | :--- | :--- |
 | Parabola | its server closes the connection |
-| Rocky Linux 10 riscv64, AlmaLinux live aarch64 | no partition table, and no vault route proved under QEMU |
+| Rocky Linux 10 riscv64 (ISO), AlmaLinux live aarch64 | no partition table, and no vault route proved under QEMU |
 | deepin riscv64 | no correct checksum file from the publisher |
 | Trisquel 11 | no published end-of-maintenance date |
 

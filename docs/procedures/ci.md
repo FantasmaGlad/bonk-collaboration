@@ -26,6 +26,8 @@ Read the log before running again.
 
 Linux and FreeBSD, in a virtual machine, run on every pull request that changes the code or its build; Windows and macOS when system code changes; the full matrix on Monday and on demand; binaries at tags and on Monday.
 
+The QEMU boot tests run on Wednesday, at tags, and when the vault or their scripts change; the Android build on Wednesday and when the application or a crate it uses changes; the fuzz targets on Saturday and when bonk-core or a target changes; the license and advisory check on Monday and when a dependency file changes.
+
 Two workflows of Bonk run on Monday and when their own file changes. Coverage runs the workspace tests under cargo llvm-cov, writes the line, function and region rates to the run summary, and fails below 80 % of lines. The repeatable build builds the linux-x86_64 release executable twice from a clean tree and fails when the two SHA-256 differ.
 
 ## Packages

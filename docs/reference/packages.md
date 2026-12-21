@@ -17,9 +17,9 @@ Each name links to its install command on packages.bonk-os.app.
 | Channel | Products | Architectures |
 | :--- | :--- | :--- |
 | [APT](https://packages.bonk-os.app/#apt) (Debian, Ubuntu, Mint) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
-| [DNF](https://packages.bonk-os.app/#dnf) (Fedora, RHEL, Rocky, Alma) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
+| [DNF](https://packages.bonk-os.app/#dnf) (Fedora, RHEL, Rocky, Alma) | bonk, bonk-cli | x86_64, ARM64, RISC-V |
 | [Zypper](https://packages.bonk-os.app/#zypper) (openSUSE, SLES) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
-| [pacman](https://packages.bonk-os.app/#pacman) (Arch, Manjaro) | bonk, bonk-cli | x86, x86_64, ARM64, RISC-V |
+| [pacman](https://packages.bonk-os.app/#pacman) (Arch, Manjaro) | bonk, bonk-cli | x86 (Arch Linux 32), x86_64, ARM64, RISC-V |
 | [pkg](https://packages.bonk-os.app/#freebsd) (FreeBSD 14+) | bonk, bonk-cli | x86 (FreeBSD 14), x86_64, ARM64, RISC-V |
 | [Portage](https://packages.bonk-os.app/#portage) (Gentoo, overlay bonk) | bonk-bin, bonk-cli-bin, live bonk | x86 (SSE2), x86_64, ARM64, RISC-V |
 | [Homebrew](https://packages.bonk-os.app/#homebrew) (macOS 12+, Linux) | bonk, bonk-cli | x86_64, ARM64 |
