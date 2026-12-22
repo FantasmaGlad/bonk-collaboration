@@ -40,10 +40,19 @@ Archives, the macOS .dmg, the Windows installer and the Android APK are attached
 | termux/ | pkg under Termux, aarch64 and x86_64 |
 | freebsd/amd64, freebsd/aarch64, freebsd/i386, freebsd/riscv64 | pkg on FreeBSD |
 | scoop/bonk.json, scoop/bonk-cli.json | Scoop |
+| media/ | icons of the application listing |
 | download/ | stable address of each file of the latest release, see [downloads.md](downloads.md#paths) |
 | install.sh, install.ps1 | command line without a window, checksum and signature checked |
 | bonk.gpg, bonk.asc | public package key |
 | bonk-pkg.pub | public key of the FreeBSD repositories |
+
+## Application listing
+
+The bonk packages for deb, rpm, pacman and Gentoo carry /usr/share/metainfo/app.bonk_os.bonk.metainfo.xml: name, summary and description in English and French, screenshots, links and releases, in the AppStream format that GNOME Software, KDE Discover and Ubuntu App Center read. bonk-cli has none, since it has no window.
+
+The APT repository serves the same data as a DEP-11 catalog listed in the signed Release file, and the RPM repositories as appstream and appdata records of the signed repomd.xml, so the listing shows before the installation. The icons named by address are under media/. pacman has no field for such a catalog.
+
+The releases of that file give the Debian changelog and the dates of the packages. The packages workflow fails on an error or a warning of lintian or rpmlint, and on a metainfo or a desktop entry that its validator refuses.
 
 ## Two products
 

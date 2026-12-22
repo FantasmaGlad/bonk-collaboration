@@ -1,6 +1,6 @@
 # Documentation map
 
-One fact lives in one file; the others link to it. The reference describes the main branch of Bonk; [status.md](status.md#on-main-after-0114) lists the main changes the published release does not have.
+One fact lives in one file; the others link to it. The reference describes the main branch of Bonk, which can be ahead of the release named on [status.md](status.md).
 
 | File | Owns |
 | :--- | :--- |
