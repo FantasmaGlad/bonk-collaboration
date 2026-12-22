@@ -23,7 +23,7 @@ No build uses target-cpu=native nor AVX2.
 | ChromeOS | Android application; Linux build in Crostini | the Android and Linux floors above |
 | FreeBSD | x86_64, aarch64, i686, riscv64 | FreeBSD 14; i686 on FreeBSD 14 only |
 
-Linux riscv64 is published since 0.1.11, FreeBSD since 0.1.14.
+Linux riscv64 is published since 0.1.11, FreeBSD since 0.1.14. Burning is published since 0.1.14 on the Linux command line, since 0.1.16 in the window and on Android.
 
 The command line is the common base on every host; the window is added where it is possible. A host counts as covered when list, write and verify work there. The validation of each host is on [status.md](../status.md).
 
