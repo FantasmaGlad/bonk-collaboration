@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Each listed page gets its public address in its head and in the sitemap; a
-# listed page missing from the output fails the build, so no address is dead.
 set -euo pipefail
 
 out=${1:?usage: site/addresses.sh BUILT_SITE_DIR}
