@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+shopt -s inherit_errexit
 
 out=${1:?usage: site/addresses.sh BUILT_SITE_DIR}
 cd "$(git rev-parse --show-toplevel)"
