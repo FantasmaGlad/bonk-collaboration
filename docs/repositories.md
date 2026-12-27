@@ -1,6 +1,6 @@
 # Repositories
 
-Nine public repositories on GitHub, each copied to GitLab by its mirror workflow, BonkDiscord excepted. GitHub is the source; the GitLab copies have no issues nor merge requests, and a push made there is overwritten.
+Nine public repositories on GitHub, each copied to GitLab by its mirror workflow. GitHub is the source; the GitLab copies have no issues nor merge requests, and a push made there is overwritten.
 
 Every main branch is protected, administrators included: force push and deletion are blocked, and a pull request is required except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds. Each repository runs zizmor and actionlint on its workflows, reported by every pull request, and Dependabot every Monday with a seven-day cooldown.
 
@@ -50,9 +50,9 @@ The security contact page [security.bonk-os.app](https://security.bonk-os.app): 
 
 ## BonkDiscord
 
-The Discord bot [discord.bonk-os.app](https://discord.bonk-os.app): commands of Bonk played on simulated machines, search of the signed catalog, error codes, and the status site of the bot.
+The Discord bot [discord.bonk-os.app](https://discord.bonk-os.app): Bonk commands on simulated machines, search of the signed catalog, error codes, and the status site of the bot.
 
-[github.com/FantasmaGlad/BonkDiscord](https://github.com/FantasmaGlad/BonkDiscord), MIT. Written in Rust, packaged for Debian on x86_64 and ARM64. Required checks: ci result (format, lint, tests, load, package installed for real), actionlint and zizmor. Its host installs a release after it checks the signature and rehearses it.
+[github.com/FantasmaGlad/BonkDiscord](https://github.com/FantasmaGlad/BonkDiscord), MIT. Written in Rust, packaged for Debian on x86_64 and ARM64. Required checks: ci result (format, lint, tests, load, package installed and service started), CodeQL (Rust), actionlint and zizmor. Its host installs a release after it checks the signature and rehearses it.
 
 ## bonk-collaboration
 

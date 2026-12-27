@@ -27,7 +27,7 @@ The goals are an acknowledgment within 7 days, a first assessment within 30 days
 
 ## Scope
 
-The latest release of Bonk (window, command line, Android application), the image catalog and its signature at catalog.bonk-os.app, the package repositories and install scripts at packages.bonk-os.app, the websites bonk-os.app, docs.bonk-os.app and security.bonk-os.app, the Homebrew tap, the Gentoo overlay, the GitLab copies at gitlab.com/FantasmaGlad, and the workflows of every repository with their secrets.
+The latest release of Bonk (window, command line, Android application), the image catalog and its signature at catalog.bonk-os.app, the package repositories and install scripts at packages.bonk-os.app, the websites bonk-os.app, docs.bonk-os.app and security.bonk-os.app, the Discord bot with its site discord.bonk-os.app, the Homebrew tap, the Gentoo overlay, the GitLab copies at gitlab.com/FantasmaGlad, and the workflows of every repository with their secrets.
 
 Out of scope: older releases, systems Bonk writes (report those to their publishers), denial of service against the hosting providers, social engineering, and findings from automated scanners with no demonstrated effect.
 
