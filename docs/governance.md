@@ -1,6 +1,6 @@
 # Governance
 
-Bonk is held by one account, FantasmaGlad, owner of the eight repositories listed on [repositories.md](repositories.md) and holder of the license. This page says who decides, how a decision is made, and what each role may and must do.
+Bonk is held by one account, FantasmaGlad, owner of the nine repositories listed on [repositories.md](repositories.md) and holder of the license. This page says who decides, how a decision is made, and what each role may and must do.
 
 ## Decisions
 
@@ -19,7 +19,7 @@ A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTI
 | Reporter | anyone | reports a bug in an issue, and a vulnerability privately as [SECURITY.md](SECURITY.md) describes |
 | Automation | dependabot[bot], github-actions[bot] | opens dependency updates every Monday; builds, signs and publishes from main and from release tags, with keys limited to those jobs |
 
-Write access to a repository is given by the owner. On 2026-12-11, the owner's account is the only one with write access to the eight repositories.
+Write access to a repository is given by the owner. On 2026-12-11, the owner's account is the only one with write access to them.
 
 ## Conduct
 
