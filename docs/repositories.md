@@ -16,37 +16,37 @@ QEMU boot tests run before each release: Windows, Linux in BIOS, UEFI and Secure
 
 The website [bonk-os.app](https://bonk-os.app): downloads, the catalog of systems, install guides, commands.
 
-[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), view-only license. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required checks: check (lint, tests and build of the site), actionlint and zizmor.
+[github.com/FantasmaGlad/BonkWeb](https://github.com/FantasmaGlad/BonkWeb), MIT. Built with React, TypeScript, Vite and pnpm; static files on GitHub Pages behind Cloudflare. Required checks: check (lint, tests and build of the site), actionlint and zizmor.
 
 ## bonk-catalog
 
 The signed catalog of the system images Bonk writes, [catalog.bonk-os.app](https://catalog.bonk-os.app). No image is hosted.
 
-[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), view-only license. Python standard library only; signed and published every six hours, as static files on GitHub Pages behind Cloudflare, without cache or challenge. Required checks: check (tests of the generator, sources read, catalog read by the published Bonk), actionlint, CodeQL (Python) and zizmor. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
+[github.com/FantasmaGlad/bonk-catalog](https://github.com/FantasmaGlad/bonk-catalog), MIT. Python standard library only; signed and published every six hours, as static files on GitHub Pages behind Cloudflare, without cache or challenge. Required checks: check (tests of the generator, sources read, catalog read by the published Bonk), actionlint, CodeQL (Python) and zizmor. A weekly bench boots images under QEMU and writes its results to the proofs data branch.
 
 ## bonk-packages
 
 Signed APT, DNF, Zypper, pacman and FreeBSD pkg repositories, Scoop manifests, a signed Termux repository and install scripts, [packages.bonk-os.app](https://packages.bonk-os.app).
 
-[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), view-only license. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: publish result (the decide, site, pkg tool, build, sign, check, script and verification jobs of the publish workflow), actionlint and zizmor. The publish workflow installs the packages for real in Linux images and on Windows, and the FreeBSD packages from the built tree before it is published. A daily job counts downloads on a data branch.
+[github.com/FantasmaGlad/bonk-packages](https://github.com/FantasmaGlad/bonk-packages), MIT. No binary is versioned: everything is rebuilt from the latest releases of Bonk. Required checks: publish result (the decide, site, pkg tool, build, sign, check, script and verification jobs of the publish workflow), actionlint and zizmor. The publish workflow installs the packages for real in Linux images and on Windows, and the FreeBSD packages from the built tree before it is published. A daily job counts downloads on a data branch.
 
 ## homebrew-bonk
 
 The Homebrew tap: `brew install fantasmaglad/bonk/bonk`.
 
-[github.com/FantasmaGlad/homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk), view-only license. Formulas are taken from the latest release every hour.
+[github.com/FantasmaGlad/homebrew-bonk](https://github.com/FantasmaGlad/homebrew-bonk), MIT. Formulas are taken from the latest release every hour.
 
 ## bonk-overlay
 
 The Gentoo overlay: `emerge --autounmask sys-apps/bonk-bin`.
 
-[github.com/FantasmaGlad/bonk-overlay](https://github.com/FantasmaGlad/bonk-overlay), view-only license. The ebuilds of bonk-bin and bonk-cli-bin are taken from the latest release every hour and installed in a Gentoo container before they are published; the live ebuild builds the main branch.
+[github.com/FantasmaGlad/bonk-overlay](https://github.com/FantasmaGlad/bonk-overlay), MIT. The ebuilds of bonk-bin and bonk-cli-bin are taken from the latest release every hour and installed in a Gentoo container before they are published; the live ebuild builds the main branch.
 
 ## bonk-security
 
 The security contact page [security.bonk-os.app](https://security.bonk-os.app): policy, public key, signed security.txt.
 
-[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), view-only license. Static files on GitHub Pages behind Cloudflare. Required checks: site result (key fingerprint, security.txt signature, site build) and workflow-security result (actionlint and zizmor).
+[github.com/FantasmaGlad/bonk-security](https://github.com/FantasmaGlad/bonk-security), MIT. Static files on GitHub Pages behind Cloudflare. Required checks: site result (key fingerprint, security.txt signature, site build) and workflow-security result (actionlint and zizmor).
 
 ## BonkDiscord
 

@@ -1,12 +1,12 @@
 # Downloads
 
-Downloads are counted without telemetry: nothing is sent by Bonk. One total, computed once a day by bonk-packages and read by the site, the badges and bonk-os.app/api/downloads.json.
+Downloads are counted without telemetry: nothing is sent by Bonk. bonk-packages computes the counts once a day and publishes them at bonk-os.app/api/downloads.json: `total` adds the program files taken from GitHub, the package repositories and the redirected channels; `github.all_files` is every file of the GitHub releases, signatures and manifests included, and is the number the site shows.
 
 ## What is counted
 
 | Source | Counted by | Content |
 | :--- | :--- | :--- |
-| GitHub releases | GitHub API | program files only, no sums, signatures, keys nor manifests |
+| GitHub releases | GitHub API | program files in `total`; every file in `github.all_files` |
 | packages.bonk-os.app repositories | Cloudflare, by path | deb, rpm, pacman, Termux and FreeBSD packages |
 | redirected channels | Cloudflare, by path | Homebrew, install scripts, Scoop, Gentoo ebuilds, site buttons |
 

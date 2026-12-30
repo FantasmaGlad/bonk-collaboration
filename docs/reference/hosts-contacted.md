@@ -1,11 +1,12 @@
 # Hosts contacted
 
-Bonk's code names three hosts and connects to one of them. The test only_known_hosts_are_written_in_the_code, in crates/bonk/tests/architecture.rs, reads the production Rust and the Android Kotlin and refuses any http or https address whose host is not in the known list.
+Bonk's code names four hosts and connects to one of them. The test only_known_hosts_are_written_in_the_code, in crates/bonk/tests/architecture.rs, reads the production Rust and the Android Kotlin and refuses any http or https address whose host is not in the known list.
 
 | Host | Use |
 | :--- | :--- |
 | catalog.bonk-os.app | catalog, signature, logos, vault GRUB; BONK_CATALOG_URL replaces it |
 | www.torproject.org | link shown on a computer when no Tor client answers; opened by the browser, never fetched by Bonk |
+| bonk-os.app | link to the site and its privacy policy; opened by the browser, never fetched by Bonk |
 | orbot.app | link shown on Android when no Tor client answers; opened by the browser, never fetched by Bonk |
 
 Bonk downloads neither Tor nor Orbot: it names where to get them and uses the client once it listens on the device.
