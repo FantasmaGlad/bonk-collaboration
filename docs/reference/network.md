@@ -26,13 +26,17 @@ The window refuses to start with --proxy.
 
 Bonk never installs Tor. Incognito uses a Tor client already listening on the device, on port 9050, 9150 or one of 9051 to 9059, and nothing reaches the network until it answers.
 
+The relay proves that it is Tor before each connection, resumed downloads included: Bonk asks it for the RESOLVE extension on a numeric address, which Tor answers itself, without a circuit, and another SOCKS5 relay refuses.
+
+Incognito lasts for the whole session, through offline mode, a change of language or theme that opens the window again, and an Android screen made again. Asked for while a connection is open outside Tor, it closes the network, stops that connection, waits for its end, then reads the catalog through Tor. When Tor stops, the network closes.
+
 ## Certificates
 
 HTTPS goes through ureq with rustls and ring. Certificates are checked against the system's trusted roots, read locally; no request checks revocation.
 
 ## Offline mode
 
-With network.offline set, the window and the Android application read neither the catalog nor any address, and write only local image files.
+With network.offline set, the window and the Android application read neither the catalog nor any address, and write only local image files. Turning it on stops a catalog read or a proxy test under way, and a transfer already started goes to its end; the route reads as going offline until nothing leaves.
 
 ## Android
 

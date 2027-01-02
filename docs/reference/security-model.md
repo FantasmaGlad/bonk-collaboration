@@ -6,7 +6,7 @@ What Bonk guarantees, what it does not, and why each guarantee holds: the trust 
 
 | Subject | Guarantee and mechanism | Proof |
 | :--- | :--- | :--- |
-| System disks | a system disk of the host is never listed nor written: the safety filter of bonk-hal marks each disk Offered, Hidden or Excluded; the identity of the target is checked again immediately before the write, and a change gives E2002 | bonk debug filter; filter tests replayed on captures of real systems |
+| System disks | a system disk of the host is never listed nor written: the safety filter of bonk-hal marks each disk Offered, Hidden or Excluded; the identity of the target is checked again immediately before the write, and a change gives E2002; beside a disk with the same serial number, or none, and the same size, a write needs a known port for each, otherwise it gives E2001 | bonk debug filter; filter tests replayed on captures of real systems |
 | Write gate | every write passes the same safeguards: one write gate, crates/bonk-ops/src/job, used by the command line, the service and the window | crates/bonk/tests/architecture.rs |
 | Drive content | the drive holds the image that was asked for: SHA-256 of the image checked before the write; drive read back and compared after, with the system cache dropped | exit code 4 on a read-back mismatch |
 | Catalog | the catalog is the one that was published: Ed25519 signature checked before the manifest is parsed, against two keys compiled into Bonk; expiry date; sequence number that refuses an older catalog | crates/bonk-catalog/src/manifest/verify.rs |
@@ -49,7 +49,7 @@ The drive itself is not trusted hardware. A key that reports a false capacity or
 | Threat | Countermeasure |
 | :--- | :--- |
 | Wrong disk | system disks are excluded; internal disks are hidden unless asked for and need --force or a confirmation; the target is named by a stable identifier; --dry-run prints the plan |
-| Swapped disk | the disk behind a name changes between the choice and the write: identity checked again immediately before the write (E2002) |
+| Swapped disk | the disk behind a name changes between the choice and the write: identity checked again immediately before the write (E2002), and a twin without a port of its own is refused (E2001); in the window and the application, the button that erases waits three seconds after a change of drive or page and ignores a press during the second after it moved |
 | Crafted image | memory-safe readers, bounded sizes, typed errors, fuzzing in CI with a kept corpus, no elevated rights while reading |
 | Tampered download | signature, expiry and sequence of the catalog; SHA-256 and size of each image |
 | Observed traffic | socks5h, https proxy or Tor only; names resolved by the proxy; no fallback to a direct connection; HTTPS_PROXY and ALL_PROXY ignored |

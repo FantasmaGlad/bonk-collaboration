@@ -4,7 +4,7 @@ A vault is a drive that carries several ISO images and boots them from a GRUB me
 
 ## Layout
 
-The data partition comes first, in exFAT written by Bonk and labeled BonkVault; the EFI partition, labeled BonkEFI, sits at the end. The default table is MBR, which boots in BIOS and in UEFI up to 2 TiB; --table gpt writes a GPT instead. bonk vault update rewrites only the EFI partition.
+The data partition comes first, in exFAT written by Bonk and labeled BonkVault; the EFI partition, labeled BonkEFI, sits at the end. The default table is MBR, which boots in BIOS and in UEFI up to 2 TiB; --table gpt writes a GPT instead. bonk vault update rewrites only the EFI partition. On an internal disk, init, add, remove and update need --force.
 
 ## GRUB
 
