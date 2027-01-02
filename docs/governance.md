@@ -1,30 +1,41 @@
 # Governance
 
-Bonk is held by one account, FantasmaGlad, owner of the nine repositories listed on [repositories.md](repositories.md) and holder of the license. This page says who decides, how a decision is made, and what each role may and must do.
+## Roles
+
+| Role | Held by | Duties |
+| :--- | :--- | :--- |
+| Owner | FantasmaGlad | decides; reviews and merges pull requests; publishes releases; administers the repositories, the domain and the signing keys; answers vulnerability reports; enforces the code of conduct |
+| Second maintainer | one person, not named here | replaces the owner when the owner cannot act ([Continuity](#continuity)) |
+| Author of a change | anyone | opens a pull request from a fork, under [COLLABORATION.md](COLLABORATION.md); has no write access |
+| Reporter | anyone | reports a bug in an issue, and a vulnerability as [SECURITY.md](SECURITY.md) describes |
+| Automation | dependabot[bot], github-actions[bot] | opens dependency updates; builds, signs and publishes from main and from release tags |
+
+On 2027-01-02, the owner's account is the only one with write access to the [repositories](repositories.md).
 
 ## Decisions
 
-The owner decides. A decision is proposed in an issue labeled decision, on the repository it concerns, where anyone may argue for or against it. Once taken, it is written as one paragraph in [decisions.md](decisions.md), the rule then its reason, and the issue is closed. A replaced decision leaves that page; its history stays in git.
+1. A decision is proposed in an issue labeled `decision`.
+2. The owner decides, and closes the issue.
+3. The decision is recorded in [decisions.md](decisions.md): the rule, then its reason.
 
-A decision in force wins over [COLLABORATION.md](COLLABORATION.md). The invariants on [overview.md](overview.md#invariants) and the stable contracts (error codes, exit codes, JSON schemas, service protocol) change only by a decision.
+A decision overrides [COLLABORATION.md](COLLABORATION.md). The [invariants](overview.md#invariants) and the stable contracts (error codes, exit codes, JSON schemas, service protocol) change only by a decision.
 
-A change that needs no decision follows the path of [CONTRIBUTING.md](CONTRIBUTING.md): a pull request carries it, after an issue has agreed on it when it goes beyond a small fix. No one, the owner included, commits to a main branch directly: each main branch is protected, administrators included, and takes only pull requests whose required checks pass, except on homebrew-bonk and bonk-overlay, where a bot pushes the formulas and the ebuilds ([repositories.md](repositories.md)).
+## Changes
 
-## Roles
+Every change goes through a pull request. Each main branch is protected, administrators included, and requires its checks to pass. On homebrew-bonk and bonk-overlay, a bot pushes the formulas and the ebuilds.
 
-| Role | Held by | Rights and duties |
-| :--- | :--- | :--- |
-| Owner | FantasmaGlad | administers the repositories, the bonk-os.app domain and the signing keys; takes decisions; reviews and merges pull requests; publishes releases as described in [procedures/release.md](procedures/release.md); answers vulnerability reports within the goals of [SECURITY.md](SECURITY.md); enforces the code of conduct |
-| Author of a change | anyone | opens a pull request from a fork, after an issue for anything beyond a small fix; follows [COLLABORATION.md](COLLABORATION.md); states what was checked and what was not; holds no write access |
-| Reporter | anyone | reports a bug in an issue, and a vulnerability privately as [SECURITY.md](SECURITY.md) describes |
-| Automation | dependabot[bot], github-actions[bot] | opens dependency updates every Monday; builds, signs and publishes from main and from release tags, with keys limited to those jobs |
+## Continuity
 
-Write access to a repository is given by the owner. On 2026-12-11, the owner's account is the only one with write access to them.
+If the owner cannot act, the second maintainer handles issues, merges changes and publishes a release within one week. The second maintainer knows the code and has, or can open without the owner:
+
+| Item | Scope |
+| :--- | :--- |
+| Accounts | GitHub, GitLab, domain and DNS |
+| Keys and passphrases | release, catalog, package repositories, Android |
+| Instructions | [release procedure](procedures/release.md), and the location of each item above |
+
+The repositories are under the MIT license and mirrored on [GitLab](procedures/gitlab-mirror.md).
 
 ## Conduct
 
-Every space of the project follows the [code of conduct](https://github.com/FantasmaGlad/Bonk/blob/main/docs/CODE_OF_CONDUCT.md), the Contributor Covenant 2.1. A report goes to security@bonk-os.app and is handled by the owner.
-
-## Changes to this page
-
-This page changes by a pull request to this repository, after a decision.
+[Contributor Covenant 2.1](https://github.com/FantasmaGlad/Bonk/blob/main/docs/CODE_OF_CONDUCT.md). Reports: security@bonk-os.app.
