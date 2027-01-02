@@ -20,7 +20,19 @@ An image taken from the catalog with its signed checksum is downloaded no furthe
 
 The image is written in blocks of 4 MiB, and a cancel stops between two blocks. MBR, GPT, FAT32 and exFAT are written by Bonk's own code over the BlockDevice trait, so every host writes the same bytes.
 
-After the write, GPT repair puts the backup table at the end of the drive and rewrites a damaged or missing header, at the address the image gave its primary table. The verify that follows leaves out the ranges the repair rewrote. An ISO, hybrid or not, keeps its tables as published, since the media check of Fedora or RHEL hashes its first sectors too.
+After the write, GPT repair puts the backup table at the end of the drive and rewrites a damaged or missing header, at the address the image gave its primary table, and the MBR of an image written in hybrid mode replaces its first sector. The verify comes last and compares these sectors too, each with what was written there. An ISO, hybrid or not, keeps its tables as published, since the media check of Fedora or RHEL hashes its first sectors too.
+
+The bytes written are compared with the image that was checked, by size, and by SHA-256 when one was given. For a virtual machine disk, a compressed image, a Windows ISO and a burn, the file is hashed again after the write. An image that changed in between gives E4002.
+
+## Stop
+
+A stop before the drive is opened leaves it unchanged. During the write it leaves the drive incomplete, to be written again in full; during the read-back, written but not checked. The result says which. A burn that has begun is not interrupted: the stop takes effect at its end, or between two discs.
+
+Closing the window during a write, a download or a vault action asks first, then stops the work and waits for its end. After ten seconds without an answer, a second request closes the window while the stop goes on.
+
+## Repair of a GPT
+
+bonk repair-gpt restores a damaged table from the other copy, and writes the primary copy first, so that a power cut leaves one valid table. It refuses when a partition covers a sector it would write, when the first sectors hold anything but the remains of the table the backup describes, and when an ISO 9660 volume reaches the backup table. RAID metadata of version 1.0, at the end of the drive, is not recognized.
 
 ## Write anyway
 
