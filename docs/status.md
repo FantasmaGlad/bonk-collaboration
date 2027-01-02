@@ -23,7 +23,7 @@ Downloads are counted each day as described in [reference/downloads.md](referenc
 
 The signed catalog is at catalog.bonk-os.app/v2/catalog.json; its number of systems and images, their status and their vault families are on [catalog.bonk-os.app](https://catalog.bonk-os.app).
 
-The package repositories, the Homebrew tap and the Gentoo overlay follow each release, see [reference/packages.md](reference/packages.md). The workflows and required checks of each repository are on [repositories.md](repositories.md).
+The package repositories, the Homebrew tap and the Gentoo overlay follow each release; winget follows once Microsoft has merged the manifests, see [reference/packages.md](reference/packages.md). The workflows and required checks of each repository are on [repositories.md](repositories.md).
 
 ## Known limits
 

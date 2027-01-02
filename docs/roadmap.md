@@ -15,7 +15,7 @@ What Bonk intends to add during 2027, and what it does not intend to do. The tab
 | Portable keys | a key that runs a system and keeps its data: Linux live with persistence, Windows To Go |
 | Mac | a Windows key for Intel Macs, and a macOS installer key |
 | Windows setup | bonk customize windows writes an answer file for an unattended installation |
-| Channels | winget and AUR packages, built from the files of the release |
+| Channels | AUR packages, built from the files of the release |
 | UEFI loader | a loader written in Rust replaces GRUB in UEFI on x86_64 and ARM64; GRUB stays for BIOS |
 
 ## Not planned

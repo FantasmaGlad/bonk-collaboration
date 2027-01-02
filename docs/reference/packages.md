@@ -12,7 +12,7 @@
 
 ## Channels
 
-Each name links to its install command on packages.bonk-os.app.
+Each name links to its install command, on bonk-os.app for winget and on packages.bonk-os.app for the others.
 
 | Channel | Products | Architectures |
 | :--- | :--- | :--- |
@@ -25,8 +25,10 @@ Each name links to its install command on packages.bonk-os.app.
 | [Homebrew](https://packages.bonk-os.app/#homebrew) (macOS 12+, Linux) | bonk, bonk-cli | x86_64, ARM64 |
 | [Scoop](https://packages.bonk-os.app/#scoop) (Windows 10+) | bonk, bonk-cli | x86, x86_64, ARM64 |
 | [Termux](https://packages.bonk-os.app/#termux) (Android) | bonk, command line only | x86_64, ARM64 |
-| winget (Windows 10+) | bonk, coming: [request to winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/483307) | x86, x86_64, ARM64 |
+| [winget](https://bonk-os.app/install/#winget) (Windows 10+) | bonk | x86, x86_64, ARM64 |
 | [install.sh, install.ps1](https://packages.bonk-os.app/#scripts) | bonk-cli; bonk through pkg under Termux and on FreeBSD | see [downloads.md](downloads.md) |
+
+The winget package FantasmaGlad.Bonk is the Windows .zip archive of the release, installed as a portable program under the command bonk. winget serves a version once Microsoft has merged its manifests into [winget-pkgs](https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/FantasmaGlad/Bonk).
 
 Archives, the macOS .dmg, the Windows installer and the Android APK are attached to each release: [downloads.md](downloads.md).
 

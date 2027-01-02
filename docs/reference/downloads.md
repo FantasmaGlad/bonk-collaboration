@@ -14,7 +14,7 @@ GitHub drops the counts of a deleted release, so the highest count read for each
 
 ## Paths
 
-packages.bonk-os.app/dl/CHANNEL/TAG/FILE answers with a 302 redirect to the GitHub release file, and the count reads its channel: site, homebrew, script, scoop or gentoo. The AUR and winget manifests attached to each release keep the GitHub address.
+packages.bonk-os.app/dl/CHANNEL/TAG/FILE answers with a 302 redirect to the GitHub release file, and the count reads its channel: site, homebrew, script, scoop or gentoo. The AUR and winget manifests keep the GitHub address, so a download by winget counts among the GitHub releases.
 
 packages.bonk-os.app/download/FILE/, with the version left out of the file name, is the stable address of that file in the latest release. It is an HTML page that redirects: a browser follows it, while curl -L receives the page. The count reads these pages as the readme channel.
 

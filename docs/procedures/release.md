@@ -12,8 +12,8 @@ Release notes: English, for the people who use Bonk. What changes for them, in s
 4. Check the draft: same file list as the previous release apart from the version; attestations with gh attestation verify. Build the package repositories from the files of the draft with a throwaway key and install from them: a metainfo the repositories refuse would stop their publication.
 5. Write the release notes from the pull requests merged since the previous tag, one note for each change a user sees.
 6. Publishing starts the distribution workflow: Scoop, Homebrew, AUR, Gentoo and winget manifests attached; SHA256SUMS-distribution, which holds the sums of those manifests, attached with the signatures of SHA256SUMS and of SHA256SUMS-distribution; then the signed copy on GitLab.
-7. Package repositories, the tap, the Gentoo overlay and the site follow within the hour.
-8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the overlay ebuilds, the site's version and links, the GitLab release and its signature.
+7. Package repositories, the tap, the Gentoo overlay and the site follow within the hour. The winget manifests attached to the release go to microsoft/winget-pkgs in a pull request; winget serves the version once Microsoft has merged it.
+8. Check online: packages.bonk-os.app/version.txt, the tap formulas, the overlay ebuilds, the version folder under manifests/f/FantasmaGlad/Bonk in winget-pkgs, the site's version and links, the GitLab release and its signature.
 
 Tags are never deleted; every release from 0.1.7 stays on GitHub. They tie each version to its source, attestations and download counts.
 
