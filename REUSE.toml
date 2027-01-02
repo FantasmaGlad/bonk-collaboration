@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 FantasmaGlad"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "docs/icons/*.svg"
+SPDX-FileCopyrightText = "The owner of each file"
+SPDX-License-Identifier = "LicenseRef-Others"
